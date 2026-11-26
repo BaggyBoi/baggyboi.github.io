@@ -1,6 +1,7 @@
 const themes = [
   { id: "pirate", name: "Pirate waters" },
-  { id: "medieval", name: "Moonlit realms" }
+  { id: "medieval", name: "Moonlit realms" },
+  { id: "cyberpunk", name: "Cyberpunk" }
 ];
 const themeStorageKey = "akaviri-portfolio-theme";
 const storedTheme = localStorage.getItem(themeStorageKey);
@@ -9,27 +10,36 @@ const activeTheme = themes.some((theme) => theme.id === storedTheme) ? storedThe
 function updateThemeCopy(themeId) {
   const textAttribute = themeId === "medieval" ? "data-medieval-text" : "data-pirate-text";
   for (const element of document.querySelectorAll("[data-pirate-text][data-medieval-text]")) {
-    element.textContent = element.getAttribute(textAttribute);
+    const cyberpunkText = themeId === "cyberpunk" ? element.getAttribute("data-cyberpunk-text") : null;
+    element.textContent = cyberpunkText ?? element.getAttribute(textAttribute);
   }
 
   const labelAttribute = themeId === "medieval" ? "data-medieval-aria-label" : "data-pirate-aria-label";
   for (const element of document.querySelectorAll("[data-pirate-aria-label][data-medieval-aria-label]")) {
-    element.setAttribute("aria-label", element.getAttribute(labelAttribute));
+    const cyberpunkLabel = themeId === "cyberpunk" ? element.getAttribute("data-cyberpunk-aria-label") : null;
+    element.setAttribute("aria-label", cyberpunkLabel ?? element.getAttribute(labelAttribute));
   }
 
   const combatLog = document.querySelector("[data-combat-log]");
   if (combatLog) {
-    const previousName = themeId === "medieval" ? "Pirate Captain" : "Dragon";
-    const nextName = themeId === "medieval" ? "Dragon" : "Pirate Captain";
+    const opponentNames = ["Pirate Captain", "Dragon", "Neon Sentinel"];
+    const nextName = themeId === "medieval"
+      ? "Dragon"
+      : themeId === "cyberpunk" ? "Neon Sentinel" : "Pirate Captain";
     for (const line of combatLog.querySelectorAll("p")) {
       for (const node of line.childNodes) {
         if (node.nodeType === Node.TEXT_NODE) {
-          node.textContent = node.textContent
-            .split(`The ${previousName}`).join(`The ${nextName}`)
-            .split(previousName).join(nextName);
+          for (const previousName of opponentNames) {
+            node.textContent = node.textContent.split(previousName).join(nextName);
+          }
         }
       }
     }
+  }
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) {
+    themeColor.content = themeId === "cyberpunk" ? "#080c10" : themeId === "medieval" ? "#111a24" : "#173a8b";
   }
 }
 
@@ -357,7 +367,10 @@ if (game) {
   const enemyBar = game.querySelector("[data-enemy-hp-bar]");
 
   function opponentName() {
-    return document.body.dataset.theme === "medieval" ? "The Dragon" : "The Pirate Captain";
+    if (document.body.dataset.theme === "medieval") {
+      return "The Dragon";
+    }
+    return document.body.dataset.theme === "cyberpunk" ? "The Neon Sentinel" : "The Pirate Captain";
   }
 
   function writeLog(message, kind = "") {

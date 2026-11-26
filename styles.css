@@ -5797,3 +5797,707 @@ h2 em,
     grid-column: 1;
   }
 }
+
+.pirate-site[data-theme="cyberpunk"] {
+  color-scheme: dark;
+  --paper: #080c10;
+  --paper-light: #11191e;
+  --ink: #d7fcff;
+  --ink-soft: #8dbfc5;
+  --rule: #ff4058;
+  --acid: #ff4058;
+  --orange: #54f5ff;
+  --blue: #54f5ff;
+  --page-width: 1280px;
+  --mono: "Share Tech Mono", "Courier New", monospace;
+  --display: "Share Tech Mono", "Courier New", monospace;
+  --cyber-red: #ff4058;
+  --cyber-cyan: #54f5ff;
+  --cyber-yellow: #ecff72;
+  --cyber-panel: rgba(8, 14, 19, 0.96);
+  --cyber-shadow: #020407;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(84, 245, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(84, 245, 255, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 8%, rgba(255, 64, 88, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 88% 40%, rgba(84, 245, 255, 0.11), transparent 38rem);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+.pirate-site[data-theme="cyberpunk"]::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.018) 0,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] ::selection {
+  background: var(--cyber-cyan);
+  color: #061014;
+}
+
+.pirate-site[data-theme="cyberpunk"] *,
+.pirate-site[data-theme="cyberpunk"] *::before,
+.pirate-site[data-theme="cyberpunk"] *::after {
+  border-radius: 0 !important;
+}
+
+.pirate-site[data-theme="cyberpunk"] .sea-ship,
+.pirate-site[data-theme="cyberpunk"] .fantasy-figure {
+  display: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-header {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  min-height: 82px;
+  border-top: 3px solid var(--cyber-red);
+  border-bottom: 1px solid var(--cyber-cyan);
+  background: rgba(6, 10, 14, 0.97);
+  box-shadow: 0 6px 0 rgba(2, 4, 7, 0.8), 0 7px 0 rgba(84, 245, 255, 0.35);
+}
+
+.pirate-site[data-theme="cyberpunk"] .brand {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: center;
+}
+
+.pirate-site[data-theme="cyberpunk"] .github-link {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.pirate-site[data-theme="cyberpunk"] .brand-mark {
+  border: 2px solid var(--cyber-cyan);
+  background: #080d11;
+  color: var(--cyber-cyan);
+  box-shadow: 3px 3px 0 var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .brand-mark img {
+  display: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] .brand-mark::after {
+  content: "AK";
+  font: 16px var(--mono);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.pirate-site[data-theme="cyberpunk"] .brand-copy,
+.pirate-site[data-theme="cyberpunk"] .hero h1,
+.pirate-site[data-theme="cyberpunk"] .section-heading h2,
+.pirate-site[data-theme="cyberpunk"] .play-heading h2,
+.pirate-site[data-theme="cyberpunk"] .statement,
+.pirate-site[data-theme="cyberpunk"] .about-intro h1,
+.pirate-site[data-theme="cyberpunk"] .projects-intro h1,
+.pirate-site[data-theme="cyberpunk"] .shelf-heading h2,
+.pirate-site[data-theme="cyberpunk"] .course-card h3,
+.pirate-site[data-theme="cyberpunk"] .github-project-copy h3,
+.pirate-site[data-theme="cyberpunk"] .facts-strip strong {
+  color: var(--cyber-cyan);
+  font-family: var(--display);
+  font-weight: 400;
+  text-shadow: 2px 2px 0 rgba(255, 64, 88, 0.42);
+}
+
+.pirate-site[data-theme="cyberpunk"] .brand-copy small {
+  color: var(--cyber-red);
+  font-family: var(--mono);
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav {
+  gap: 7px;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav a,
+.pirate-site[data-theme="cyberpunk"] .github-link {
+  border: 1px solid rgba(84, 245, 255, 0.72);
+  background: #0c1419;
+  box-shadow: 3px 3px 0 rgba(255, 64, 88, 0.68);
+  color: var(--cyber-cyan);
+  text-decoration: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav a:hover,
+.pirate-site[data-theme="cyberpunk"] .github-link:hover {
+  background: #162329;
+  box-shadow: 4px 4px 0 var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav a span {
+  color: var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav a[aria-current="page"] {
+  border-color: var(--cyber-red);
+  background: var(--cyber-red);
+  color: #080c10;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-nav a[aria-current="page"] span {
+  color: #080c10;
+}
+
+.pirate-site[data-theme="cyberpunk"] .github-dot {
+  background: var(--cyber-cyan);
+  box-shadow: 0 0 10px var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .sea-ticker {
+  min-height: 42px;
+  margin-top: 10px;
+  border: 1px solid var(--cyber-red);
+  background: #070b0f;
+  box-shadow: 4px 4px 0 rgba(2, 4, 7, 0.75);
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .ticker-label {
+  border-right: 1px solid var(--cyber-red);
+  background: var(--cyber-red);
+  color: #080c10;
+}
+
+.pirate-site[data-theme="cyberpunk"] .ticker-track {
+  column-gap: 32px;
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .eyebrow,
+.pirate-site[data-theme="cyberpunk"] .page-kicker,
+.pirate-site[data-theme="cyberpunk"] .shelf-count,
+.pirate-site[data-theme="cyberpunk"] .fact-label,
+.pirate-site[data-theme="cyberpunk"] .portrait-topline,
+.pirate-site[data-theme="cyberpunk"] .portrait-sheet figcaption,
+.pirate-site[data-theme="cyberpunk"] .list-footnote {
+  color: var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .issue-tag,
+.pirate-site[data-theme="cyberpunk"] .eyebrow-mark {
+  border: 1px solid var(--cyber-red);
+  background: rgba(255, 64, 88, 0.12);
+  color: var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero,
+.pirate-site[data-theme="cyberpunk"] .work-section,
+.pirate-site[data-theme="cyberpunk"] .interior-page,
+.pirate-site[data-theme="cyberpunk"] .course-shelf,
+.pirate-site[data-theme="cyberpunk"] .github-shelf,
+.pirate-site[data-theme="cyberpunk"] .about-colophon,
+.pirate-site[data-theme="cyberpunk"] .page-kicker,
+.pirate-site[data-theme="cyberpunk"] .about-intro,
+.pirate-site[data-theme="cyberpunk"] .projects-intro,
+.pirate-site[data-theme="cyberpunk"] .facts-strip,
+.pirate-site[data-theme="cyberpunk"] .play-heading,
+.pirate-site[data-theme="cyberpunk"] .game-panel,
+.pirate-site[data-theme="cyberpunk"] .course-card,
+.pirate-site[data-theme="cyberpunk"] .github-project-card,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard,
+.pirate-site[data-theme="cyberpunk"] .browser-game-frame {
+  border: 1px solid var(--cyber-red);
+  background-color: var(--cyber-panel);
+  box-shadow: 5px 5px 0 var(--cyber-shadow), 6px 6px 0 rgba(84, 245, 255, 0.42);
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero,
+.pirate-site[data-theme="cyberpunk"] .work-section,
+.pirate-site[data-theme="cyberpunk"] .github-shelf,
+.pirate-site[data-theme="cyberpunk"] .game-panel {
+  border-width: 2px;
+  border-left: 7px solid var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero {
+  min-height: 620px;
+  padding: clamp(28px, 5vw, 64px);
+  background:
+    linear-gradient(125deg, rgba(84, 245, 255, 0.055), transparent 48%),
+    repeating-linear-gradient(90deg, transparent 0 44px, rgba(84, 245, 255, 0.04) 44px 45px),
+    #080e13;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero::before {
+  inset: 12px;
+  border: 1px solid rgba(84, 245, 255, 0.34);
+  background: repeating-linear-gradient(0deg, transparent 0 32px, rgba(84, 245, 255, 0.035) 33px 34px);
+  opacity: 1;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero > *,
+.pirate-site[data-theme="cyberpunk"] .about-intro > *,
+.pirate-site[data-theme="cyberpunk"] .projects-intro > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero h1,
+.pirate-site[data-theme="cyberpunk"] .about-intro h1,
+.pirate-site[data-theme="cyberpunk"] .projects-intro h1 {
+  color: var(--cyber-cyan);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+.pirate-site[data-theme="cyberpunk"] h1 em,
+.pirate-site[data-theme="cyberpunk"] h2 em,
+.pirate-site[data-theme="cyberpunk"] .statement em,
+.pirate-site[data-theme="cyberpunk"] .github-shelf-heading h2 em {
+  color: var(--cyber-red);
+  font-style: normal;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero-intro,
+.pirate-site[data-theme="cyberpunk"] .about-copy,
+.pirate-site[data-theme="cyberpunk"] .projects-intro > p:last-child,
+.pirate-site[data-theme="cyberpunk"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="cyberpunk"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="cyberpunk"] .course-card-copy > p:not(.eyebrow) {
+  color: var(--ink);
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero-intro strong,
+.pirate-site[data-theme="cyberpunk"] .about-copy strong {
+  color: var(--cyber-yellow);
+}
+
+.pirate-site[data-theme="cyberpunk"] .text-link,
+.pirate-site[data-theme="cyberpunk"] .github-project-copy .text-link {
+  border-bottom: 1px solid var(--cyber-cyan);
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .portrait-sheet {
+  border: 2px solid var(--cyber-cyan);
+  background: #0b1116;
+  box-shadow: 7px 7px 0 var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .portrait-frame {
+  border: 1px solid var(--cyber-red);
+  background: #10191e;
+}
+
+.pirate-site[data-theme="cyberpunk"] .portrait-frame img {
+  filter: saturate(0.55) contrast(1.12);
+}
+
+.pirate-site[data-theme="cyberpunk"] .portrait-label,
+.pirate-site[data-theme="cyberpunk"] .hero-index,
+.pirate-site[data-theme="cyberpunk"] .index-stamp,
+.pirate-site[data-theme="cyberpunk"] .index-number,
+.pirate-site[data-theme="cyberpunk"] .portrait-side-note,
+.pirate-site[data-theme="cyberpunk"] .portrait-sheet figcaption a {
+  border-color: var(--cyber-cyan);
+  background-color: #080d11;
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .work-section,
+.pirate-site[data-theme="cyberpunk"] .interior-page,
+.pirate-site[data-theme="cyberpunk"] .course-shelf,
+.pirate-site[data-theme="cyberpunk"] .github-shelf {
+  padding: clamp(18px, 3vw, 36px);
+}
+
+.pirate-site[data-theme="cyberpunk"] .section-heading,
+.pirate-site[data-theme="cyberpunk"] .shelf-heading,
+.pirate-site[data-theme="cyberpunk"] .github-shelf-heading,
+.pirate-site[data-theme="cyberpunk"] .page-kicker,
+.pirate-site[data-theme="cyberpunk"] .game-topline,
+.pirate-site[data-theme="cyberpunk"] .loadout-heading {
+  border-bottom: 1px solid var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .project-row,
+.pirate-site[data-theme="cyberpunk"] .course-card,
+.pirate-site[data-theme="cyberpunk"] .github-project-card {
+  border: 1px solid rgba(84, 245, 255, 0.72);
+  background: #0a1116;
+  box-shadow: 4px 4px 0 rgba(255, 64, 88, 0.55);
+  color: var(--ink);
+}
+
+.pirate-site[data-theme="cyberpunk"] .project-row:hover,
+.pirate-site[data-theme="cyberpunk"] .course-card:hover,
+.pirate-site[data-theme="cyberpunk"] .github-project-card:hover {
+  border-color: var(--cyber-red);
+  background: #11191e;
+  box-shadow: 5px 5px 0 var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .project-num,
+.pirate-site[data-theme="cyberpunk"] .row-arrow,
+.pirate-site[data-theme="cyberpunk"] .course-number {
+  border: 1px solid var(--cyber-red);
+  background: #10171c;
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .project-name,
+.pirate-site[data-theme="cyberpunk"] .project-blurb,
+.pirate-site[data-theme="cyberpunk"] .course-card h3,
+.pirate-site[data-theme="cyberpunk"] .github-project-copy h3,
+.pirate-site[data-theme="cyberpunk"] .facts-strip strong {
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .project-name small,
+.pirate-site[data-theme="cyberpunk"] .project-blurb,
+.pirate-site[data-theme="cyberpunk"] .list-footnote,
+.pirate-site[data-theme="cyberpunk"] .about-colophon p,
+.pirate-site[data-theme="cyberpunk"] .facts-strip small {
+  color: var(--ink-soft);
+}
+
+.pirate-site[data-theme="cyberpunk"] .statement-band {
+  border: 2px solid var(--cyber-red);
+  border-left: 8px solid var(--cyber-cyan);
+  background:
+    linear-gradient(110deg, rgba(255, 64, 88, 0.09), transparent 45%),
+    #080d11;
+  box-shadow: 7px 7px 0 var(--cyber-shadow);
+}
+
+.pirate-site[data-theme="cyberpunk"] .statement-seal,
+.pirate-site[data-theme="cyberpunk"] .colophon-mark {
+  border: 2px solid var(--cyber-cyan);
+  background: #0b1217;
+  box-shadow: 4px 4px 0 var(--cyber-red);
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .facts-strip {
+  gap: 0;
+  padding: 0;
+}
+
+.pirate-site[data-theme="cyberpunk"] .facts-strip > div,
+.pirate-site[data-theme="cyberpunk"] .facts-strip > div:first-child {
+  border: 1px solid rgba(84, 245, 255, 0.55);
+  background: #0a1116;
+}
+
+.pirate-site[data-theme="cyberpunk"] .play-section {
+  align-items: stretch;
+  gap: 18px;
+}
+
+.pirate-site[data-theme="cyberpunk"] .play-heading {
+  background:
+    linear-gradient(135deg, rgba(84, 245, 255, 0.06), transparent 60%),
+    #0a1116;
+}
+
+.pirate-site[data-theme="cyberpunk"] .game-panel {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(84, 245, 255, 0.035) 28px 29px),
+    #080d11;
+}
+
+.pirate-site[data-theme="cyberpunk"] .game-topline,
+.pirate-site[data-theme="cyberpunk"] .loadout-heading,
+.pirate-site[data-theme="cyberpunk"] .fighter-label,
+.pirate-site[data-theme="cyberpunk"] .hp-text,
+.pirate-site[data-theme="cyberpunk"] .combat-log p span {
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .fighter,
+.pirate-site[data-theme="cyberpunk"] .loadout,
+.pirate-site[data-theme="cyberpunk"] .combat-log {
+  border: 1px solid rgba(84, 245, 255, 0.62);
+  background: #0c1419;
+  box-shadow: inset 0 0 0 1px rgba(255, 64, 88, 0.16);
+}
+
+.pirate-site[data-theme="cyberpunk"] .fighter-enemy {
+  border-color: var(--cyber-red);
+  background: #180e13;
+}
+
+.pirate-site[data-theme="cyberpunk"] .versus {
+  border: 1px solid var(--cyber-red);
+  background: #100e12;
+  color: var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .step-button,
+.pirate-site[data-theme="cyberpunk"] .action-button,
+.pirate-site[data-theme="cyberpunk"] .reset-button,
+.pirate-site[data-theme="cyberpunk"] .browser-game-player-form button {
+  border: 1px solid var(--cyber-red);
+  background: #151116;
+  box-shadow: 3px 3px 0 rgba(255, 64, 88, 0.55);
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .step-button:hover:not(:disabled),
+.pirate-site[data-theme="cyberpunk"] .action-button:hover:not(:disabled),
+.pirate-site[data-theme="cyberpunk"] .reset-button:hover,
+.pirate-site[data-theme="cyberpunk"] .browser-game-player-form button:hover {
+  background: var(--cyber-red);
+  color: #080c10;
+}
+
+.pirate-site[data-theme="cyberpunk"] .step-button:focus-visible,
+.pirate-site[data-theme="cyberpunk"] .action-button:focus-visible,
+.pirate-site[data-theme="cyberpunk"] .reset-button:focus-visible,
+.pirate-site[data-theme="cyberpunk"] .browser-game-player-form button:focus-visible,
+.pirate-site[data-theme="cyberpunk"] .browser-game-player-form input:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: 3px;
+}
+
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard {
+  padding: 16px;
+  background: #090f14;
+}
+
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard h4,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-name,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-score {
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-list li,
+.pirate-site[data-theme="cyberpunk"] .browser-game-player-form input {
+  border: 1px solid rgba(84, 245, 255, 0.5);
+  background: #080d11;
+  color: var(--ink);
+}
+
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-rank,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-date,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-status,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-heading > p {
+  color: var(--cyber-red);
+}
+
+.pirate-site[data-theme="cyberpunk"] .course-placeholder,
+.pirate-site[data-theme="cyberpunk"] .project-footnote {
+  border: 1px dashed var(--cyber-cyan);
+  background: #0a1116;
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .github-project-art {
+  border: 1px solid var(--cyber-cyan);
+  box-shadow: 4px 4px 0 rgba(255, 64, 88, 0.55);
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero-index-mark {
+  color: transparent;
+  font-size: 0;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero-index-mark::after {
+  color: var(--cyber-red);
+  content: "NODE / 01";
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="cyberpunk"] .site-footer {
+  border: 1px solid var(--cyber-red);
+  border-top: 4px solid var(--cyber-red);
+  background: #070b0f;
+  box-shadow: 0 -4px 0 rgba(84, 245, 255, 0.42);
+}
+
+.pirate-site[data-theme="cyberpunk"] .footer-brand,
+.pirate-site[data-theme="cyberpunk"] .site-footer > a:last-child,
+.pirate-site[data-theme="cyberpunk"] .retro-stamp {
+  border-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .theme-jar {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--cyber-red);
+  background: #080d11;
+  box-shadow: 3px 3px 0 var(--cyber-cyan), 0 0 18px rgba(84, 245, 255, 0.18);
+}
+
+.pirate-site[data-theme="cyberpunk"] .theme-jar svg {
+  display: none;
+}
+
+.pirate-site[data-theme="cyberpunk"] .theme-jar::before {
+  color: var(--cyber-cyan);
+  content: "//";
+  font: 22px var(--mono);
+}
+
+.pirate-site[data-theme="cyberpunk"] .theme-jar::after {
+  border-color: var(--cyber-red);
+  background: #080d11;
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] button:focus-visible,
+.pirate-site[data-theme="cyberpunk"] a:focus-visible {
+  outline-color: var(--cyber-cyan);
+}
+
+@media (max-width: 900px) {
+  .pirate-site[data-theme="cyberpunk"] .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: stretch;
+    gap: 10px 18px;
+    padding: 18px 24px;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .github-link {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 40px;
+    border-top: 1px solid rgba(84, 245, 255, 0.32);
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .pirate-site[data-theme="cyberpunk"] .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 28px 20px;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .portrait-sheet {
+    width: min(100%, 460px);
+    justify-self: center;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .project-row {
+    grid-template-columns: 38px minmax(0, 1fr) 24px;
+    align-items: start;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .project-blurb {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .row-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .facts-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .site-footer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .theme-jar {
+    width: 48px;
+    height: 48px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pirate-site[data-theme="cyberpunk"] .site-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .brand,
+  .pirate-site[data-theme="cyberpunk"] .github-link,
+  .pirate-site[data-theme="cyberpunk"] .site-nav {
+    grid-column: 1;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .brand {
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .github-link {
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .site-nav {
+    grid-row: 3;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .play-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .play-heading,
+  .pirate-site[data-theme="cyberpunk"] .game-panel {
+    min-width: 0;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .play-heading h2 {
+    font-size: clamp(36px, 12vw, 58px);
+  }
+}
+
+@media (max-width: 360px) {
+  .pirate-site[data-theme="cyberpunk"] .fighters {
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .fighter {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .pirate-site[data-theme="cyberpunk"] .fighter-name {
+    font-size: 16px;
+  }
+}
