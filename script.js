@@ -462,45 +462,231 @@ if (game) {
 for (const browserGame of document.querySelectorAll("[data-browser-game]")) {
   const launchButton = browserGame.querySelector("[data-browser-game-launch]");
   const frameContainer = browserGame.querySelector("[data-browser-game-frame]");
-  const status = browserGame.querySelector("[data-browser-game-status]");
-  const highScoreValue = browserGame.querySelector("[data-browser-game-high-score]");
-  const highScoreStorageKey = "fruit-collector-high-score";
-  const scoreMessagePrefix = "fruit-collector-score:";
-  const savedHighScore = window.localStorage.getItem(highScoreStorageKey);
-  let highScore = 0;
-  if (savedHighScore !== null) {
-    const parsedHighScore = Number(savedHighScore);
-    if (Number.isSafeInteger(parsedHighScore) && parsedHighScore >= 0) {
-      highScore = parsedHighScore;
-    } else {
-      console.warn("Invalid saved Fruit Collector high score; resetting it.");
-      window.localStorage.removeItem(highScoreStorageKey);
+  const gameStatus = browserGame.querySelector("[data-browser-game-status]");
+  const playerForm = browserGame.querySelector("[data-browser-game-player-form]");
+  const playerNameInput = browserGame.querySelector("#fruit-leaderboard-name");
+  const leaderboardList = browserGame.querySelector("[data-browser-game-leaderboard-list]");
+  const leaderboardStatus = browserGame.querySelector("[data-browser-game-leaderboard-status]");
+  const playerNameStorageKey = "fruit-collector-player-name";
+  const playerIdStorageKey = "fruit-collector-player-id";
+  const finalScoreMessagePrefix = "fruit-collector-final-score:";
+  const config = window.fruitCollectorLeaderboardConfig || {};
+  const rawSupabaseUrl = typeof config.supabaseUrl === "string" ? config.supabaseUrl.trim() : "";
+  const supabasePublishableKey = typeof config.supabasePublishableKey === "string"
+    ? config.supabasePublishableKey.trim()
+    : "";
+  let supabaseUrl = "";
+  if (rawSupabaseUrl) {
+    try {
+      const parsedUrl = new URL(rawSupabaseUrl);
+      if (parsedUrl.protocol === "https:" && parsedUrl.pathname === "/" && !parsedUrl.search && !parsedUrl.hash) {
+        supabaseUrl = parsedUrl.origin;
+      }
+    } catch (error) {
+      console.error("Invalid Supabase URL for the Fruit Collector leaderboard.", error);
     }
   }
-  highScoreValue.textContent = String(highScore);
+  const hasLeaderboardConfig = Boolean(supabaseUrl && supabasePublishableKey);
+  const hasAnyLeaderboardConfig = Boolean(rawSupabaseUrl || supabasePublishableKey);
+  const configurationMessage = hasAnyLeaderboardConfig
+    ? "Supabase settings are incomplete or invalid. Check leaderboard-config.js."
+    : "Connect a free Supabase project to enable worldwide scores.";
+  let pendingScore = null;
   let frame;
+
+  function createPlayerId() {
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  function getPlayerId() {
+    let playerId = window.localStorage.getItem(playerIdStorageKey);
+    if (!/^[\da-f]{8}-([\da-f]{4}-){3}[\da-f]{12}$/i.test(playerId || "")) {
+      playerId = createPlayerId();
+      window.localStorage.setItem(playerIdStorageKey, playerId);
+    }
+    return playerId;
+  }
+
+  function renderLeaderboard(entries) {
+    leaderboardList.replaceChildren();
+    for (const [index, entry] of entries.entries()) {
+      if (
+        typeof entry.username !== "string"
+        || !Number.isSafeInteger(entry.score)
+        || entry.score < 1
+        || typeof entry.achieved_at !== "string"
+        || !Number.isFinite(Date.parse(entry.achieved_at))
+      ) {
+        throw new TypeError("The leaderboard returned an invalid score entry.");
+      }
+
+      const item = document.createElement("li");
+      const rank = document.createElement("span");
+      const username = document.createElement("span");
+      const score = document.createElement("strong");
+      const date = document.createElement("time");
+      rank.className = "browser-game-leaderboard-rank";
+      username.className = "browser-game-leaderboard-name";
+      score.className = "browser-game-leaderboard-score";
+      date.className = "browser-game-leaderboard-date";
+      rank.textContent = String(index + 1).padStart(2, "0");
+      username.textContent = entry.username;
+      score.textContent = String(entry.score);
+      date.dateTime = entry.achieved_at;
+      date.textContent = new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+      }).format(new Date(entry.achieved_at));
+      item.append(rank, username, score, date);
+      leaderboardList.append(item);
+    }
+
+    if (entries.length === 0) {
+      const emptyState = document.createElement("li");
+      emptyState.className = "browser-game-leaderboard-empty";
+      emptyState.textContent = "No scores yet. Be the first to play.";
+      leaderboardList.append(emptyState);
+    }
+  }
+
+  async function loadLeaderboard() {
+    const response = await window.fetch(
+      `${supabaseUrl}/rest/v1/fruit_collector_leaderboard?select=username,score,achieved_at&order=score.desc,achieved_at.asc&limit=10`,
+      {
+        cache: "no-store",
+        headers: {
+          apikey: supabasePublishableKey
+        }
+      }
+    );
+    if (!response.ok) {
+      throw new Error(`Leaderboard request failed with status ${response.status}.`);
+    }
+
+    const entries = await response.json();
+    if (!Array.isArray(entries) || entries.length > 10) {
+      throw new TypeError("The leaderboard response has an invalid shape.");
+    }
+    renderLeaderboard(entries);
+    return entries.length;
+  }
+
+  async function submitScore(score) {
+    const storedUsername = window.localStorage.getItem(playerNameStorageKey);
+    if (!hasLeaderboardConfig) {
+      pendingScore = score;
+      leaderboardStatus.textContent = configurationMessage;
+      return;
+    }
+    const username = storedUsername ? storedUsername.trim() : "";
+    const usernameLength = [...username].length;
+    if (usernameLength < 1 || usernameLength > 24) {
+      pendingScore = score;
+      leaderboardStatus.textContent = "Choose a name above to put this score on the board.";
+      playerNameInput.focus();
+      return;
+    }
+
+    leaderboardStatus.textContent = "Sending your score to the global board…";
+    let response;
+    try {
+      response = await window.fetch(`${supabaseUrl}/rest/v1/rpc/submit_fruit_collector_score`, {
+        method: "POST",
+        headers: {
+          apikey: supabasePublishableKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_player_id: getPlayerId(),
+          p_username: username,
+          p_score: score
+        })
+      });
+      if (!response.ok) {
+        throw new Error(`Score submission failed with status ${response.status}.`);
+      }
+    } catch (error) {
+      console.error("Could not submit the Fruit Collector score.", error);
+      pendingScore = score;
+      leaderboardStatus.textContent = "Could not submit your score. Check the connection and try again.";
+      return;
+    }
+
+    pendingScore = null;
+    try {
+      const count = await loadLeaderboard();
+      leaderboardStatus.textContent = count
+        ? `Score recorded for ${username}.`
+        : "Score sent, but the leaderboard is currently empty.";
+    } catch (error) {
+      console.error("Score was submitted, but the leaderboard could not be refreshed.", error);
+      leaderboardStatus.textContent = "Score submitted, but the leaderboard could not refresh.";
+    }
+  }
+
+  const savedPlayerName = window.localStorage.getItem(playerNameStorageKey);
+  if (savedPlayerName) {
+    playerNameInput.value = savedPlayerName;
+  }
+
+  playerForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const username = playerNameInput.value.trim();
+    const usernameLength = [...username].length;
+    if (usernameLength < 1 || usernameLength > 24) {
+      leaderboardStatus.textContent = "Choose a name between 1 and 24 characters.";
+      playerNameInput.focus();
+      return;
+    }
+
+    window.localStorage.setItem(playerNameStorageKey, username);
+    if (!hasLeaderboardConfig) {
+      leaderboardStatus.textContent = `Name saved in this browser. ${configurationMessage}`;
+      return;
+    }
+
+    leaderboardStatus.textContent = "Name saved. Finish a run to submit your score.";
+    if (pendingScore !== null) {
+      void submitScore(pendingScore);
+    }
+  });
+
+  if (hasLeaderboardConfig) {
+    void loadLeaderboard().catch((error) => {
+      console.error("Could not load the Fruit Collector leaderboard.", error);
+      leaderboardStatus.textContent = "Could not load global scores. Reload the page to try again.";
+    });
+  } else {
+    leaderboardStatus.textContent = configurationMessage;
+    const unavailableMessage = document.createElement("li");
+    unavailableMessage.className = "browser-game-leaderboard-empty";
+    unavailableMessage.textContent = "Global scores will appear here.";
+    leaderboardList.replaceChildren(unavailableMessage);
+  }
 
   window.addEventListener("message", (event) => {
     if (!frame || event.origin !== window.location.origin || event.source !== frame.contentWindow) {
       return;
     }
-    if (typeof event.data !== "string" || !event.data.startsWith(scoreMessagePrefix)) {
+    if (typeof event.data !== "string" || !event.data.startsWith(finalScoreMessagePrefix)) {
       return;
     }
 
-    const score = Number(event.data.slice(scoreMessagePrefix.length));
-    if (!Number.isSafeInteger(score) || score < 0) {
-      console.warn("Ignored invalid Fruit Collector score message.");
+    const score = Number(event.data.slice(finalScoreMessagePrefix.length));
+    if (!Number.isSafeInteger(score) || score < 0 || score > 1000000) {
+      console.warn("Ignored invalid Fruit Collector final score.");
       return;
     }
-    if (score <= highScore) {
-      return;
+    if (score > 0) {
+      void submitScore(score);
     }
-
-    window.localStorage.setItem(highScoreStorageKey, String(score));
-    highScore = score;
-    highScoreValue.textContent = String(highScore);
-    status.textContent = `New local high score: ${highScore}!`;
   });
 
   launchButton.addEventListener("click", () => {
@@ -511,12 +697,12 @@ for (const browserGame of document.querySelectorAll("[data-browser-game]")) {
       frame.allow = "fullscreen";
       frame.allowFullscreen = true;
       frame.addEventListener("load", () => {
-        status.textContent = "Game page opened. Waiting for the Pygame runtime; click inside once the game appears.";
+        gameStatus.textContent = "Game page opened. Waiting for the Pygame runtime; click inside once the game appears.";
       });
       frameContainer.replaceChildren(frame);
     }
 
     frame.src = launchButton.dataset.gameSrc;
-    status.textContent = "Loading the Pygame runtime. The first launch may take a moment.";
+    gameStatus.textContent = "Loading the Pygame runtime. The first launch may take a moment.";
   });
 }

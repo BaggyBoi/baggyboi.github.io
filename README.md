@@ -10,7 +10,18 @@ A static, three-page portfolio for the SITE 1101 personal website project. The d
 
 ## Run locally
 
-Serve the repository over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. The embedded Pygame build uses Pygbag's Python 3.11 runtime from its 0.8 archive and needs an internet connection. Its loader fetches Pygame wheels from the corresponding raw GitHub archive to avoid a compressed `Content-Length` mismatch on GitHub Pages. `games/fruit-collector-web/main.py` is a browser-adapted copy; the linked upstream game source remains unchanged. The high score is displayed outside the game canvas and saved in the current browser's local storage.
+Serve the repository over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. The embedded Pygame build uses Pygbag's Python 3.11 runtime from its 0.8 archive and needs an internet connection. Its loader fetches Pygame wheels from the corresponding raw GitHub archive to avoid a compressed `Content-Length` mismatch on GitHub Pages. `games/fruit-collector-web/main.py` is a browser-adapted copy; the linked upstream game source remains unchanged.
+
+## Global leaderboard setup
+
+The global Fruit Collector leaderboard uses Supabase's free plan; GitHub Pages cannot safely accept global score submissions by itself.
+
+1. Create a Supabase project on the Free plan. No paid plan is needed for this setup.
+2. In the Supabase SQL Editor, run `supabase/fruit-collector-leaderboard.sql`.
+3. Copy the project's URL and **publishable** API key into `leaderboard-config.js`. Do not put a secret key or legacy `service_role` key in browser code.
+4. Publish the site and reload `projects.html`.
+
+Players enter only a display name. A random browser ID is generated automatically, the database adds the score date, and the leaderboard does not request or display location. Names, scores, and dates are public. This username-only board is casual: scores come from the browser game and can be spoofed. Clearing browser storage creates a new player ID.
 
 ## Before submitting
 

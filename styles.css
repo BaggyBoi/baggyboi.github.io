@@ -5524,26 +5524,144 @@ h2 em,
   font-size: 11px;
 }
 
-.browser-game-high-score {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 14px;
-  margin: 20px 0 0;
-  padding: 10px 14px;
+.browser-game-leaderboard {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  padding: clamp(14px, 2.5vw, 22px);
   border: 2px solid var(--blue);
-  background: rgba(8, 13, 26, 0.72);
+  background: rgba(8, 13, 26, 0.78);
   color: var(--paper-light);
-  font-size: 10px;
-  letter-spacing: 0.12em;
 }
 
-.browser-game-high-score strong {
+.browser-game-leaderboard-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.browser-game-leaderboard-heading .eyebrow {
+  margin: 0 0 6px;
+  color: var(--blue);
+  font-size: 9px;
+}
+
+.browser-game-leaderboard-heading h4 {
+  margin: 0;
+  color: var(--paper-light);
+  font-family: var(--display);
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 400;
+}
+
+.browser-game-leaderboard-heading > p {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--paper-light);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.browser-game-player-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 12px;
+  max-width: 560px;
+}
+
+.browser-game-player-form label {
+  grid-column: 1 / -1;
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.browser-game-player-form input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--blue);
+  border-radius: 0;
+  background: #080d1a;
+  color: var(--paper-light);
+  font: inherit;
+}
+
+.browser-game-player-form input:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 2px;
+}
+
+.browser-game-player-form button {
+  min-height: 44px;
+}
+
+.browser-game-leaderboard-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.browser-game-leaderboard-list li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto minmax(82px, auto);
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.browser-game-leaderboard-list li:first-child {
+  border-top: 2px solid var(--blue);
+}
+
+.browser-game-leaderboard-rank {
+  color: var(--blue);
+  font-size: 10px;
+}
+
+.browser-game-leaderboard-name {
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-game-leaderboard-score {
   color: var(--acid);
   font-family: var(--display);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1;
+}
+
+.browser-game-leaderboard-date {
+  color: var(--paper-light);
+  font-size: 9px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.browser-game-leaderboard-empty,
+.browser-game-leaderboard-status {
+  color: var(--blue);
+  font-size: 11px;
+}
+
+.browser-game-leaderboard-list .browser-game-leaderboard-empty {
+  display: block;
+  grid-column: 1 / -1;
+}
+
+.browser-game-leaderboard-status {
+  min-height: 1em;
+  margin: 0;
 }
 
 .browser-game-frame:not(:empty) {
@@ -5593,14 +5711,47 @@ h2 em,
   color: var(--folio-vellum);
 }
 
-.pirate-site[data-theme="medieval"] .browser-game-high-score {
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard {
   border: 4px double var(--folio-gold);
   background: rgba(7, 24, 27, 0.76);
   color: var(--folio-vellum);
 }
 
-.pirate-site[data-theme="medieval"] .browser-game-high-score strong {
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-heading .eyebrow,
+.pirate-site[data-theme="medieval"] .browser-game-player-form label,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-rank,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-empty,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-status {
+  color: var(--folio-jade);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-heading h4,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-heading > p,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-name,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-date {
+  color: var(--folio-vellum);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-score {
   color: var(--folio-gold);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-player-form input {
+  border-color: var(--folio-gold);
+  background: rgba(7, 24, 27, 0.88);
+  color: var(--folio-vellum);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-player-form input:focus-visible {
+  outline-color: var(--folio-jade);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-list li {
+  border-color: rgba(245, 210, 118, 0.35);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-list li:first-child {
+  border-color: var(--folio-gold);
 }
 
 .pirate-site[data-theme="medieval"] .browser-game-frame:not(:empty) {
@@ -5616,5 +5767,33 @@ h2 em,
 
   .browser-game-frame:not(:empty) {
     min-height: 0;
+  }
+
+  .browser-game-leaderboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .browser-game-leaderboard-heading > p {
+    text-align: left;
+  }
+
+  .browser-game-leaderboard-list li {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .browser-game-leaderboard-date {
+    grid-column: 2 / -1;
+    text-align: left;
+  }
+
+  .browser-game-player-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .browser-game-player-form label {
+    grid-column: 1;
   }
 }

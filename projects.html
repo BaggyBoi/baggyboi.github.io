@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Uncial+Antiqua&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="leaderboard-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="pirate-site">
@@ -120,17 +121,29 @@
             <div>
               <p class="eyebrow">PYTHON / PYGAME · BROWSER EDITION</p>
               <h3 id="fruit-game-title" data-pirate-text="Take the helm: Fruit Collector" data-medieval-text="Take up the harvest: Fruit Collector">Take the helm: Fruit Collector</h3>
-              <p class="browser-game-help">Click the game after it loads. Move with the left/right arrows; press Space to start or restart.</p>
+              <p class="browser-game-help">Click the game after it loads. Move with the left/right arrows; press Space to start or restart. Scores post when a run ends.</p>
             </div>
             <div class="browser-game-actions">
               <button class="action-button browser-game-launch" type="button" data-browser-game-launch data-game-src="games/fruit-collector-web/build/web/index.html" aria-controls="fruit-game-frame">Play in browser</button>
               <a class="browser-game-external" href="games/fruit-collector-web/build/web/index.html" target="_blank" rel="noreferrer">Open separately ↗</a>
             </div>
           </div>
-          <p class="browser-game-high-score" role="status" aria-live="polite">
-            <span>LOCAL HIGH SCORE</span>
-            <strong data-browser-game-high-score>0</strong>
-          </p>
+          <section class="browser-game-leaderboard" aria-labelledby="fruit-leaderboard-title">
+            <div class="browser-game-leaderboard-heading">
+              <div>
+                <p class="eyebrow">WORLDWIDE / TOP TEN</p>
+                <h4 id="fruit-leaderboard-title">Harvest champions</h4>
+              </div>
+              <p>Public scores · server-dated · location not requested</p>
+            </div>
+            <form class="browser-game-player-form" data-browser-game-player-form>
+              <label for="fruit-leaderboard-name">Name on the board</label>
+              <input id="fruit-leaderboard-name" name="username" type="text" autocomplete="nickname" maxlength="24" required>
+              <button class="action-button" type="submit">Save name</button>
+            </form>
+            <ol class="browser-game-leaderboard-list" data-browser-game-leaderboard-list aria-live="polite"></ol>
+            <p class="browser-game-leaderboard-status" data-browser-game-leaderboard-status role="status" aria-live="polite"></p>
+          </section>
           <div class="browser-game-frame" id="fruit-game-frame" data-browser-game-frame></div>
           <p class="browser-game-status" data-browser-game-status role="status" aria-live="polite"></p>
         </section>

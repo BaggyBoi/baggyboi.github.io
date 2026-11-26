@@ -15,9 +15,9 @@ async def main():
     score = 0
     browser_window = getattr(platform, "window")
 
-    def publish_score():
+    def publish_final_score():
         browser_window.parent.postMessage(
-            f"fruit-collector-score:{score}",
+            f"fruit-collector-final-score:{score}",
             browser_window.location.origin,
         )
 
@@ -51,6 +51,7 @@ async def main():
     bomb_rect = bomb_surf.get_rect(center=(randint(70, 1210), 0))
 
     x = 640
+    basket_half_width = basket_surf.get_width() // 2
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -75,6 +76,7 @@ async def main():
                 x -=25
             if userInput[pygame.K_RIGHT]:
                 x +=25
+            x = max(basket_half_width, min(x, screen.get_width() - basket_half_width))
 
         if game_running:
             screen.blit(background_surf, (0, 0))
@@ -96,7 +98,6 @@ async def main():
             if basket_rect.colliderect(apple_rect):
                 apple_rect.y = 0
                 score += 10
-                publish_score()
                 score_increase = 10
                 apple_rect = apple_surf.get_rect(center=(randint(70, 1210), 0))
                 bomb_start += 1
@@ -113,7 +114,6 @@ async def main():
                 if basket_rect.colliderect(grapes_rect):
                     grapes_rect.y = 0
                     score += 50
-                    publish_score()
                     score_increase = 50
                     grapes_rect = grapes_surf.get_rect(center=(randint(70, 1210), 0))
                     grape_start = 0
@@ -129,7 +129,6 @@ async def main():
                 if basket_rect.colliderect(melon_rect):
                     melon_rect.y = 0
                     score += 250
-                    publish_score()
                     score_increase = 250
                     melon_rect = melon_surf.get_rect(center=(randint(70, 1210), 0))
                     melon_start = 0
@@ -144,6 +143,7 @@ async def main():
                 if basket_rect.colliderect(bomb_rect):
                     bomb_rect.y = 0
                     game_running = False
+                    publish_final_score()
                     bomb_rect = bomb_surf.get_rect(center=(randint(70, 1210), 0))
             show_score()
         else:
