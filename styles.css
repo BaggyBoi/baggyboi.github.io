@@ -3101,30 +3101,30 @@ h2 em,
 }
 
 .pirate-site {
-  --paper: #bac8c5;
-  --paper-light: #dce4e1;
-  --ink: #293332;
-  --ink-soft: #53625f;
-  --rule: #748882;
-  --acid: #80b2a5;
-  --orange: #a45642;
-  --blue: #789994;
-  --sea: #384747;
-  --sea-deep: #293332;
-  --sea-glass: #91b8ae;
-  --chart-light: #dce4e1;
+  --paper: #b9bfd0;
+  --paper-light: #d7dbea;
+  --ink: #1d2541;
+  --ink-soft: #505570;
+  --rule: #737b9f;
+  --acid: #858fd0;
+  --orange: #b45544;
+  --blue: #857392;
+  --sea: #173a8b;
+  --sea-deep: #101f52;
+  --sea-glass: #a7afd1;
+  --chart-light: #d7dbea;
   background-color: var(--sea);
   color: var(--chart-light);
 }
 
 .pirate-site .site-header {
-  border-bottom-color: #617b77;
+  border-bottom-color: #56669c;
   color: var(--chart-light);
 }
 
 .pirate-site .brand-mark {
   background: var(--paper);
-  border-color: #617b77;
+  border-color: #56669c;
 }
 
 .pirate-site .brand-copy small {
@@ -3138,7 +3138,7 @@ h2 em,
 
 .pirate-site .site-nav a:hover,
 .pirate-site .site-nav a[aria-current="page"] {
-  color: #a0c9bf;
+  color: #b3b0d1;
 }
 
 .pirate-site .site-nav a span,
@@ -3155,12 +3155,12 @@ h2 em,
 }
 
 .pirate-site .github-link {
-  border-color: #718e88;
-  background: #344240;
+  border-color: #7580a8;
+  background: #202b60;
 }
 
 .sea-ticker {
-  border-color: rgba(128, 178, 165, 0.55);
+  border-color: rgba(133, 143, 208, 0.55);
   color: var(--chart-light);
 }
 
@@ -3205,7 +3205,7 @@ h2 em,
 .pirate-site .about-colophon p,
 .pirate-site .interior-page .about-colophon p,
 .pirate-site .github-project-copy > p:not(.eyebrow) {
-  color: #c1cfcb;
+  color: #c6cadd;
 }
 
 .pirate-site .hero-intro strong {
@@ -3234,30 +3234,30 @@ h2 em,
 .pirate-site .interior-page .facts-strip small,
 .pirate-site .interior-page .about-colophon p,
 .pirate-site .site-footer {
-  color: #aebfba;
+  color: #aab2d1;
 }
 
 .pirate-site .issue-tag,
 .pirate-site .action-button {
-  border-color: #80b2a5;
-  background: #80b2a5;
-  color: #293332;
+  border-color: #858fd0;
+  background: #858fd0;
+  color: #1d2541;
 }
 
 .pirate-site .text-link,
 .pirate-site .hero .text-link {
-  color: #a0c9bf;
-  border-color: #80b2a5;
+  color: #b3b0d1;
+  border-color: #858fd0;
 }
 
 .pirate-site .text-link:hover,
 .pirate-site .hero .text-link:hover {
-  color: #d28d77;
+  color: #d28d83;
   border-color: var(--orange);
 }
 
 .pirate-site .hero-index {
-  border-color: rgba(186, 200, 197, 0.42);
+  border-color: rgba(185, 191, 208, 0.42);
 }
 
 .pirate-site .hero-index .index-stamp,
@@ -3285,8 +3285,8 @@ h2 em,
 }
 
 .pirate-site .portrait-label {
-  border-color: #718e88;
-  background: #aebfba;
+  border-color: #7580a8;
+  background: #aab2d1;
 }
 
 .pirate-site .work-section,
@@ -3299,11 +3299,11 @@ h2 em,
 .pirate-site .about-colophon,
 .pirate-site .shelf-heading,
 .pirate-site .play-section {
-  border-color: rgba(128, 178, 165, 0.48);
+  border-color: rgba(133, 143, 208, 0.48);
 }
 
 .pirate-site .project-row:hover {
-  background: rgba(128, 178, 165, 0.1);
+  background: rgba(133, 143, 208, 0.1);
 }
 
 .pirate-site .statement-seal {
@@ -3317,7 +3317,7 @@ h2 em,
 
 .pirate-site .site-footer > a:last-child,
 .pirate-site .github-project-copy .text-link {
-  color: #a0c9bf;
+  color: #b3b0d1;
 }
 
 .pirate-site .retro-stamp {
@@ -3330,7 +3330,7 @@ h2 em,
 }
 
 .pirate-site .fighter {
-  border-color: rgba(142, 184, 174, 0.56);
+  border-color: rgba(167, 175, 209, 0.56);
 }
 
 .pirate-site .fighter-enemy {
@@ -3342,7 +3342,7 @@ h2 em,
 .pirate-site .game-topline,
 .pirate-site .loadout-heading,
 .pirate-site .combat-log p span {
-  color: #aebfba;
+  color: #aab2d1;
 }
 
 .pirate-site .fighter-enemy .fighter-label,
@@ -3358,15 +3358,15 @@ h2 em,
 
 .pirate-site .step-button {
   background: var(--sea);
-  color: #a0c9bf;
+  color: #b3b0d1;
 }
 
 .pirate-site .step-button:hover {
-  background: #53625f;
+  background: #505570;
 }
 
 .pirate-site .action-button:hover:not(:disabled) {
-  background: #a0c9bf;
+  background: #b3b0d1;
 }
 
 .pirate-site .reset-button {
@@ -3376,7 +3376,7 @@ h2 em,
 .pirate-site .game-status,
 .pirate-site .stat-row output,
 .pirate-site .combat-log .log-hit {
-  color: #a0c9bf;
+  color: #b3b0d1;
 }
 
 .pirate-site .github-project-card {
@@ -3384,7 +3384,7 @@ h2 em,
 }
 
 .pirate-site .github-project-copy .eyebrow {
-  color: #91b8ae;
+  color: #a7afd1;
 }
 
 .pirate-site .github-project-copy .text-link {
@@ -3413,7 +3413,7 @@ h2 em,
 
 .pirate-site .course-placeholder {
   border-color: var(--rule);
-  background: rgba(128, 178, 165, 0.12);
+  background: rgba(133, 143, 208, 0.12);
 }
 
 .pirate-site .project-footnote,
@@ -3428,4 +3428,1122 @@ h2 em,
 
 .pirate-site .skip-link {
   border-color: var(--rule);
+}
+
+.pirate-site .course-card {
+  background-color: var(--paper);
+  background-image: url("assets/course-barrel.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.pirate-site {
+  position: relative;
+  isolation: isolate;
+  background-image: url("assets/sea-tile.svg");
+  background-attachment: scroll;
+  background-position: 0 0;
+  background-repeat: repeat;
+  animation: current-drift 38s linear infinite;
+}
+
+.sea-ship {
+  position: absolute;
+  z-index: -1;
+  max-width: min(160px, 32vw);
+  height: auto;
+  pointer-events: none;
+}
+
+@keyframes current-drift {
+  to {
+    background-position: 160px 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pirate-site {
+    animation: none;
+  }
+}
+
+.theme-jar {
+  position: fixed;
+  z-index: 1000;
+  bottom: 20px;
+  left: 20px;
+  display: grid;
+  width: 62px;
+  height: 66px;
+  place-items: center;
+  padding: 8px;
+  border: 2px solid #bcae91;
+  border-radius: 48% 48% 42% 42%;
+  background: linear-gradient(145deg, #193947, #071c28);
+  color: #e6d9bb;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(210, 195, 166, 0.16);
+  cursor: pointer;
+  animation: jar-restless 13s ease-in-out infinite;
+}
+
+.theme-jar svg {
+  display: block;
+  width: 42px;
+  height: 50px;
+  overflow: visible;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.36));
+}
+
+.theme-jar:hover {
+  border-color: #e2d7bd;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.56), 0 0 0 3px rgba(210, 195, 166, 0.16);
+}
+
+.theme-jar::after {
+  position: absolute;
+  bottom: 9px;
+  left: 74px;
+  padding: 6px 9px;
+  border: 1px solid #bcae91;
+  background: #071c28;
+  color: #e6d9bb;
+  content: "THEME / " attr(data-current);
+  font: 10px "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  pointer-events: none;
+  text-transform: uppercase;
+  transform: translateX(-4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+  white-space: nowrap;
+}
+
+.theme-jar:hover::after,
+.theme-jar:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.theme-jar:focus-visible {
+  outline: 3px solid #d6c9a8;
+  outline-offset: 4px;
+}
+
+.theme-jar.is-shaking {
+  animation: jar-click-shake 500ms ease-in-out;
+}
+
+.theme-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.fantasy-figure {
+  position: absolute;
+  z-index: -1;
+  display: none;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: drop-shadow(0 8px 18px rgba(5, 11, 18, 0.58));
+}
+
+@keyframes jar-restless {
+  0%, 92%, 94%, 96%, 98%, 100% { transform: rotate(0); }
+  92.5%, 96.5% { transform: rotate(-8deg); }
+  93%, 97% { transform: rotate(7deg); }
+  93.5%, 97.5% { transform: rotate(-4deg); }
+}
+
+@keyframes jar-click-shake {
+  0%, 100% { transform: rotate(0) scale(1); }
+  20%, 60% { transform: rotate(-12deg) scale(1.04); }
+  40%, 80% { transform: rotate(12deg) scale(1.04); }
+}
+
+:root {
+  --theme-jar-origin: 51px calc(100% - 53px);
+  --theme-jar-clip: polygon(
+    37px calc(100% - 86px),
+    51px calc(100% - 86px),
+    65px calc(100% - 86px),
+    65px calc(100% - 79px),
+    71px calc(100% - 74px),
+    76px calc(100% - 68px),
+    82px calc(100% - 64px),
+    82px calc(100% - 27px),
+    75px calc(100% - 20px),
+    51px calc(100% - 20px),
+    27px calc(100% - 20px),
+    20px calc(100% - 27px),
+    20px calc(100% - 64px),
+    26px calc(100% - 68px),
+    31px calc(100% - 74px)
+  );
+  --theme-full-clip: polygon(
+    0 0, 50% 0, 100% 0, 100% 15%, 100% 30%,
+    100% 45%, 100% 60%, 100% 75%, 100% 90%,
+    100% 100%, 75% 100%, 50% 100%, 25% 100%, 0 100%, 0 50%
+  );
+}
+
+@media (max-width: 760px) {
+  :root {
+    --theme-jar-origin: 42px calc(100% - 44px);
+    --theme-jar-clip: polygon(
+      30px calc(100% - 74px),
+      42px calc(100% - 74px),
+      54px calc(100% - 74px),
+      54px calc(100% - 68px),
+      60px calc(100% - 64px),
+      66px calc(100% - 58px),
+      70px calc(100% - 54px),
+      70px calc(100% - 20px),
+      63px calc(100% - 14px),
+      42px calc(100% - 14px),
+      21px calc(100% - 14px),
+      14px calc(100% - 20px),
+      14px calc(100% - 54px),
+      18px calc(100% - 58px),
+      24px calc(100% - 64px)
+    );
+  }
+}
+
+::view-transition-old(root) {
+  transform-origin: var(--theme-jar-origin);
+  animation: theme-jar-shake-spin 1000ms ease-in-out both;
+}
+
+::view-transition-new(root) {
+  transform-origin: var(--theme-jar-origin);
+  animation: theme-jar-open 500ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+}
+
+@keyframes theme-jar-shake-spin {
+  0% {
+    opacity: 1;
+    clip-path: var(--theme-full-clip);
+    transform: scale(1) rotate(0);
+    filter: none;
+  }
+  18%, 24% {
+    clip-path: var(--theme-jar-clip);
+    transform: scale(0.5) rotate(0);
+    filter: drop-shadow(0 0 5px rgba(160, 219, 255, 0.86)) saturate(1.25);
+  }
+  29% { transform: translate(-5px, 2px) scale(0.5) rotate(-10deg); }
+  34% { transform: translate(6px, -3px) scale(0.5) rotate(11deg); }
+  39% { transform: translate(-5px, -2px) scale(0.5) rotate(-12deg); }
+  44% { transform: translate(5px, 3px) scale(0.5) rotate(9deg); }
+  49% { transform: translate(-3px, 1px) scale(0.5) rotate(-7deg); }
+  54%, 58% { transform: scale(0.5) rotate(0); }
+  72% { transform: scale(0.5) rotate(240deg); }
+  86% { transform: scale(0.5) rotate(480deg); }
+  100% {
+    opacity: 0;
+    clip-path: var(--theme-jar-clip);
+    transform: scale(0.5) rotate(720deg);
+  }
+}
+
+@keyframes theme-jar-open {
+  0% {
+    opacity: 0;
+    clip-path: var(--theme-jar-clip);
+    transform: scale(0.5) rotate(-720deg);
+    filter: drop-shadow(0 0 5px rgba(160, 219, 255, 0.86));
+  }
+  15% { opacity: 1; }
+  45% {
+    clip-path: var(--theme-jar-clip);
+    transform: scale(0.5) rotate(-360deg);
+  }
+  100% {
+    opacity: 1;
+    clip-path: var(--theme-full-clip);
+    transform: scale(1) rotate(0);
+    filter: none;
+  }
+}
+
+.pirate-site[data-theme="medieval"] {
+  --paper: #24382e;
+  --paper-light: #dce7dc;
+  --ink: #e8eee5;
+  --ink-soft: #c3d0c4;
+  --rule: #718b78;
+  --acid: #b7dc8c;
+  --orange: #d38b78;
+  --blue: #9fc9a8;
+  --mono: "IM Fell English", Georgia, serif;
+  --display: "Uncial Antiqua", "IM Fell English", Georgia, serif;
+  --page-width: 1160px;
+  position: relative;
+  isolation: isolate;
+  background-color: #111a24;
+  background-image: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  line-height: 1.75;
+  animation: none;
+}
+
+.pirate-site[data-theme="medieval"]::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: #111a24 url("assets/fantasy-landscape.svg") center / 100% 100% no-repeat;
+  content: "";
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.pirate-site[data-theme="medieval"]::selection {
+  color: #111a24;
+  background: #a7bdd1;
+}
+
+.pirate-site[data-theme="medieval"] .site-header {
+  min-height: 0;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  border: 0;
+  border-bottom: 1px solid rgba(187, 204, 214, 0.46);
+  background: rgba(13, 21, 31, 0.88);
+  box-shadow: 0 8px 24px rgba(4, 9, 15, 0.24);
+}
+
+.pirate-site[data-theme="medieval"] .brand {
+  gap: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .brand-mark {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #b7c5cf;
+  border-radius: 50% 50% 42% 42%;
+  background: #273846;
+  color: #d3d9d8;
+}
+
+.pirate-site[data-theme="medieval"] .brand-mark img {
+  display: none;
+}
+
+.pirate-site[data-theme="medieval"] .brand-mark::after {
+  content: "✦";
+  font: 24px Georgia, serif;
+}
+
+.pirate-site[data-theme="medieval"] .brand-copy {
+  color: #e2e5e5;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.pirate-site[data-theme="medieval"] .brand-copy small {
+  color: #aab9c1;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav {
+  gap: clamp(20px, 4vw, 48px);
+  min-height: 38px;
+  border: 0;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a,
+.pirate-site[data-theme="medieval"] .github-link {
+  color: #d8dedf;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a {
+  text-decoration-color: #a7bdd1;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a span {
+  color: #c27b70;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a[aria-current="page"]::after {
+  height: 2px;
+  background: #b7c8d0;
+}
+
+.pirate-site[data-theme="medieval"] .github-link {
+  padding: 7px 12px;
+  border: 1px solid #8295a1;
+  border-radius: 3px 14px 3px 14px;
+  background: rgba(36, 52, 65, 0.9);
+  text-decoration: none;
+}
+
+.pirate-site[data-theme="medieval"] .github-dot {
+  background: #9dcfbe;
+  box-shadow: 0 0 0 2px rgba(157, 207, 190, 0.18);
+}
+
+.pirate-site[data-theme="medieval"] .sea-ticker {
+  display: none;
+}
+
+.pirate-site[data-theme="medieval"] .hero {
+  min-height: 650px;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+  align-items: center;
+  padding: clamp(34px, 6vw, 76px);
+  border: 1px solid rgba(174, 193, 205, 0.56);
+  border-radius: 42px 8px 42px 8px;
+  background: linear-gradient(135deg, rgba(20, 31, 44, 0.94), rgba(31, 46, 57, 0.84));
+  box-shadow: 0 24px 60px rgba(3, 8, 14, 0.44), inset 0 0 0 8px rgba(160, 179, 192, 0.06);
+}
+
+.pirate-site[data-theme="medieval"] .hero h1,
+.pirate-site[data-theme="medieval"] .about-intro h1,
+.pirate-site[data-theme="medieval"] .projects-intro h1,
+.pirate-site[data-theme="medieval"] .section-heading h2,
+.pirate-site[data-theme="medieval"] .shelf-heading h2,
+.pirate-site[data-theme="medieval"] .play-heading h2 {
+  color: #e2e3e1;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: 0 3px 18px rgba(4, 8, 14, 0.8);
+}
+
+.pirate-site[data-theme="medieval"] .hero h1 {
+  font-size: clamp(54px, 6.7vw, 88px);
+  line-height: 1.03;
+}
+
+.pirate-site[data-theme="medieval"] h1 em,
+.pirate-site[data-theme="medieval"] h2 em,
+.pirate-site[data-theme="medieval"] .statement em {
+  color: #b7d891;
+}
+
+.pirate-site[data-theme="medieval"] .hero-intro,
+.pirate-site[data-theme="medieval"] .about-copy,
+.pirate-site[data-theme="medieval"] .projects-intro > p:last-child,
+.pirate-site[data-theme="medieval"] .play-heading > p:not(.eyebrow) {
+  color: #c2cbd0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.pirate-site[data-theme="medieval"] .projects-intro h1 {
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.12;
+}
+
+.pirate-site[data-theme="medieval"] .hero-intro strong,
+.pirate-site[data-theme="medieval"] .about-copy strong {
+  color: #f0ece4;
+}
+
+.pirate-site[data-theme="medieval"] .hero-index {
+  border-color: #778996;
+  color: #bdc9ce;
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="medieval"] .index-stamp,
+.pirate-site[data-theme="medieval"] .index-number,
+.pirate-site[data-theme="medieval"] .hero-index .index-stamp,
+.pirate-site[data-theme="medieval"] .portrait-label,
+.pirate-site[data-theme="medieval"] .course-number,
+.pirate-site[data-theme="medieval"] .colophon-mark {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-sheet {
+  border: 1px solid #9aabb4;
+  border-radius: 5px 28px 5px 28px;
+  background: #d9d9d2;
+  box-shadow: 12px 14px 0 rgba(87, 112, 129, 0.76);
+}
+
+.pirate-site[data-theme="medieval"] .portrait-frame {
+  background: #202e3a;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-label {
+  border-color: #6f8591;
+  background: #263a48;
+}
+
+.pirate-site[data-theme="medieval"] .eyebrow,
+.pirate-site[data-theme="medieval"] .page-kicker,
+.pirate-site[data-theme="medieval"] .shelf-count,
+.pirate-site[data-theme="medieval"] .fact-label {
+  color: #a9bac5;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.pirate-site[data-theme="medieval"] .issue-tag,
+.pirate-site[data-theme="medieval"] .eyebrow-mark {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .hero-index-mark {
+  color: rgba(206, 217, 220, 0.68);
+}
+
+.pirate-site[data-theme="medieval"] .work-section,
+.pirate-site[data-theme="medieval"] .interior-page,
+.pirate-site[data-theme="medieval"] .course-shelf,
+.pirate-site[data-theme="medieval"] .github-shelf {
+  color: var(--ink);
+}
+
+.pirate-site[data-theme="medieval"] .work-section {
+  padding-block: 92px;
+}
+
+.pirate-site[data-theme="medieval"] .section-heading {
+  grid-template-columns: 0.5fr 1fr;
+  align-items: end;
+}
+
+.pirate-site[data-theme="medieval"] .section-heading h2,
+.pirate-site[data-theme="medieval"] .shelf-heading h2,
+.pirate-site[data-theme="medieval"] .play-heading h2 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.18;
+}
+
+.pirate-site[data-theme="medieval"] .project-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .project-row {
+  grid-template-columns: 58px minmax(170px, 0.9fr) minmax(180px, 1.2fr) 24px;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 1px solid rgba(158, 177, 190, 0.4);
+  border-radius: 18px 4px 18px 4px;
+  background: rgba(20, 31, 42, 0.76);
+}
+
+.pirate-site[data-theme="medieval"] .project-row:hover {
+  background: rgba(48, 65, 77, 0.9);
+}
+
+.pirate-site[data-theme="medieval"] .project-num,
+.pirate-site[data-theme="medieval"] .row-arrow {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .project-name,
+.pirate-site[data-theme="medieval"] .course-card h3,
+.pirate-site[data-theme="medieval"] .github-project-copy h3,
+.pirate-site[data-theme="medieval"] .facts-strip strong {
+  color: #e0e4e5;
+  font-family: var(--display);
+}
+
+.pirate-site[data-theme="medieval"] .project-name small,
+.pirate-site[data-theme="medieval"] .project-blurb,
+.pirate-site[data-theme="medieval"] .list-footnote,
+.pirate-site[data-theme="medieval"] .about-colophon p {
+  color: #bdc8ce;
+}
+
+.pirate-site[data-theme="medieval"] .statement-band {
+  border-block: 1px solid rgba(178, 195, 204, 0.42);
+  background: rgba(14, 23, 33, 0.9);
+}
+
+.pirate-site[data-theme="medieval"] .statement-seal {
+  border-color: #a7bdd1;
+  color: #e0e5e8;
+}
+
+.pirate-site[data-theme="medieval"] .page-kicker,
+.pirate-site[data-theme="medieval"] .facts-strip,
+.pirate-site[data-theme="medieval"] .facts-strip > div,
+.pirate-site[data-theme="medieval"] .about-colophon,
+.pirate-site[data-theme="medieval"] .shelf-heading {
+  border-color: rgba(158, 177, 190, 0.44);
+}
+
+.pirate-site[data-theme="medieval"] .page-kicker span:first-child,
+.pirate-site[data-theme="medieval"] .facts-strip strong {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .about-intro {
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding-block: 68px 54px;
+}
+
+.pirate-site[data-theme="medieval"] .about-intro h1 {
+  font-size: clamp(54px, 7.5vw, 88px);
+  line-height: 1.12;
+}
+
+.pirate-site[data-theme="medieval"] .about-copy {
+  max-width: 760px;
+  padding: 22px 26px;
+  border-left: 2px solid #a7bdd1;
+  background: rgba(17, 28, 39, 0.72);
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip {
+  border-top: 1px solid rgba(158, 177, 190, 0.44);
+  border-bottom: 1px solid rgba(158, 177, 190, 0.44);
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip > div {
+  padding: 20px;
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip strong {
+  display: block;
+  margin-block: 8px;
+  font-size: 19px;
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip small {
+  color: #bdc8ce;
+}
+
+.pirate-site[data-theme="medieval"] .play-section {
+  align-items: start;
+  padding-block: 82px;
+}
+
+.pirate-site[data-theme="medieval"] .play-heading {
+  position: sticky;
+  top: 24px;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel {
+  border: 1px solid #8397a4;
+  border-radius: 22px 5px 22px 5px;
+  background: rgba(17, 27, 38, 0.92);
+  box-shadow: 0 18px 40px rgba(3, 8, 13, 0.34);
+}
+
+.pirate-site[data-theme="medieval"] .fighter {
+  border-color: rgba(167, 189, 209, 0.5);
+  border-radius: 12px 3px 12px 3px;
+  background: rgba(48, 63, 76, 0.44);
+}
+
+.pirate-site[data-theme="medieval"] .fighter-enemy {
+  border-color: rgba(194, 123, 112, 0.68);
+}
+
+.pirate-site[data-theme="medieval"] .fighter-label,
+.pirate-site[data-theme="medieval"] .hp-text,
+.pirate-site[data-theme="medieval"] .game-topline,
+.pirate-site[data-theme="medieval"] .loadout-heading,
+.pirate-site[data-theme="medieval"] .combat-log p span {
+  color: #b5c3cb;
+}
+
+.pirate-site[data-theme="medieval"] .fighter-enemy .fighter-label,
+.pirate-site[data-theme="medieval"] .fighter-enemy .hp-text,
+.pirate-site[data-theme="medieval"] .combat-log .log-miss {
+  color: #d69a8b;
+}
+
+.pirate-site[data-theme="medieval"] .step-button,
+.pirate-site[data-theme="medieval"] .reset-button {
+  border-color: #8ca2af;
+  border-radius: 4px 12px 4px 12px;
+}
+
+.pirate-site[data-theme="medieval"] .step-button {
+  background: #293d4b;
+  color: #e0e5e8;
+}
+
+.pirate-site[data-theme="medieval"] .step-button:hover {
+  background: #3c5260;
+}
+
+.pirate-site[data-theme="medieval"] .action-button {
+  border: 1px solid #b4c5cf;
+  border-radius: 4px 14px 4px 14px;
+  background: #405969;
+  color: #f0eeea;
+}
+
+.pirate-site[data-theme="medieval"] .action-button:hover:not(:disabled) {
+  background: #587282;
+}
+
+.pirate-site[data-theme="medieval"] .reset-button {
+  color: #d3dce0;
+}
+
+.pirate-site[data-theme="medieval"] .game-status,
+.pirate-site[data-theme="medieval"] .stat-row output,
+.pirate-site[data-theme="medieval"] .combat-log .log-hit {
+  color: #a9cdbf;
+}
+
+.pirate-site[data-theme="medieval"] .course-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  border: 0;
+}
+
+.pirate-site[data-theme="medieval"] .course-card {
+  min-height: 340px;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 16px;
+  padding: 38px 26px 28px;
+  border: 1px solid #8294a0;
+  border-radius: 48% 48% 14px 14px / 19% 19% 14px 14px;
+  background: linear-gradient(155deg, rgba(42, 58, 69, 0.96), rgba(17, 28, 38, 0.96));
+  box-shadow: inset 0 0 0 5px rgba(166, 187, 198, 0.08), 0 14px 30px rgba(3, 8, 13, 0.28);
+  text-align: center;
+}
+
+.pirate-site[data-theme="medieval"] .course-number {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid #a6b8c2;
+  border-radius: 50%;
+  color: #d69a8b;
+  font-family: var(--display);
+  font-size: 20px;
+}
+
+.pirate-site[data-theme="medieval"] .course-card h3 {
+  margin-top: 9px;
+  font-size: 23px;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy,
+.pirate-site[data-theme="medieval"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="medieval"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="medieval"] .course-placeholder {
+  color: #c5cfd2;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy .eyebrow {
+  font-size: 10px;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy > p:not(.eyebrow) {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="medieval"] .course-placeholder {
+  border-color: #718692;
+  border-radius: 4px 12px 4px 12px;
+  background: rgba(161, 185, 198, 0.08);
+  font-size: 10px;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf {
+  padding: 38px 32px 42px;
+  border: 1px solid rgba(167, 189, 209, 0.54);
+  border-radius: 34px 6px 34px 6px;
+  background: rgba(15, 24, 35, 0.94);
+  box-shadow: 0 22px 48px rgba(3, 8, 13, 0.36);
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf-heading h2 {
+  color: #e2e3e1;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf-heading h2 em {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf-heading .eyebrow,
+.pirate-site[data-theme="medieval"] .github-shelf-heading .shelf-count {
+  color: #adc0ca;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-card {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  border: 1px solid rgba(167, 189, 209, 0.42);
+  border-radius: 14px 3px 14px 3px;
+  background: rgba(37, 51, 63, 0.72);
+}
+
+.pirate-site[data-theme="medieval"] .github-project-art,
+.pirate-site[data-theme="medieval"] .github-project-art-fruit {
+  border: 1px solid #8497a4;
+  background: #d5d8d6;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-art figcaption,
+.pirate-site[data-theme="medieval"] .github-project-copy .eyebrow {
+  color: #bac8cf;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-copy > p:not(.eyebrow) {
+  color: #cad3d6;
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-copy h3 {
+  font-size: 23px;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-copy .text-link,
+.pirate-site[data-theme="medieval"] .text-link {
+  border-color: #a7bdd1;
+  color: #dfe6e8;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="medieval"] .text-link span {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .project-footnote {
+  border: 1px solid #738794;
+  border-radius: 10px 3px 10px 3px;
+  background: rgba(28, 41, 52, 0.9);
+  color: #d2dadd;
+}
+
+.pirate-site[data-theme="medieval"] .project-footnote strong {
+  color: #e3c2b5;
+}
+
+.pirate-site[data-theme="medieval"] .site-footer {
+  border-top: 1px solid rgba(158, 177, 190, 0.44);
+  color: #c3cdd1;
+}
+
+.pirate-site[data-theme="medieval"] .footer-brand,
+.pirate-site[data-theme="medieval"] .site-footer > a:last-child {
+  color: #e0e5e8;
+}
+
+.pirate-site[data-theme="medieval"] .footer-brand span,
+.pirate-site[data-theme="medieval"] .retro-stamp {
+  color: #b7c5cf;
+}
+
+.pirate-site[data-theme="medieval"] .retro-stamp {
+  border-color: #8799a5;
+}
+
+.pirate-site[data-theme="medieval"] .skip-link {
+  border: 1px solid #a7bdd1;
+  background: #1d2935;
+  color: #e0e5e8;
+}
+
+.pirate-site[data-theme="medieval"] .sea-ship {
+  display: none;
+}
+
+.pirate-site[data-theme="medieval"] .fantasy-figure {
+  display: block;
+}
+
+.pirate-site[data-theme="medieval"] .fantasy-knight {
+  animation: knight-drift 9s ease-in-out infinite;
+}
+
+.pirate-site[data-theme="medieval"] .fantasy-dragon {
+  animation: dragon-drift 13s ease-in-out infinite;
+}
+
+.pirate-site[data-theme="medieval"] .theme-jar {
+  border-color: #b7d2a4;
+  background: linear-gradient(145deg, #53805d, #183328);
+  color: #e3e5e0;
+}
+
+.pirate-site[data-theme="medieval"] .theme-jar::after {
+  border-color: #9fbd91;
+  background: #183328;
+  color: #e3e5e0;
+  font-family: var(--mono);
+}
+
+.pirate-site[data-theme="medieval"] .hero,
+.pirate-site[data-theme="medieval"] .game-panel,
+.pirate-site[data-theme="medieval"] .github-project-card {
+  border-color: #8cae91;
+}
+
+.pirate-site[data-theme="medieval"] .hero {
+  background: linear-gradient(135deg, rgba(33, 58, 43, 0.96), rgba(20, 38, 31, 0.9));
+}
+
+.pirate-site[data-theme="medieval"] .hero h1 em,
+.pirate-site[data-theme="medieval"] .section-heading h2 em,
+.pirate-site[data-theme="medieval"] .shelf-heading h2 em,
+.pirate-site[data-theme="medieval"] .play-heading h2 em {
+  color: #b7d891;
+}
+
+.pirate-site[data-theme="medieval"] .about-copy {
+  border-color: #a8cf8e;
+  background: rgba(31, 59, 42, 0.88);
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf {
+  border-color: #d5e0d1;
+  background: rgba(192, 210, 192, 0.96);
+  color: #183126;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf-heading,
+.pirate-site[data-theme="medieval"] .github-shelf-heading h2 {
+  border-color: #647d68;
+  color: #183126;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf-heading .eyebrow,
+.pirate-site[data-theme="medieval"] .github-shelf-heading .shelf-count {
+  color: #355342;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf-heading h2 em {
+  color: #8f4d45;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-card {
+  border-color: #718c77;
+  background: #1a3025;
+  color: #e5ece2;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-copy h3 {
+  color: #edf2e8;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-copy .eyebrow,
+.pirate-site[data-theme="medieval"] .github-project-copy > p:not(.eyebrow) {
+  color: #c6d5c7;
+}
+
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) {
+  border-color: #d4dfd0;
+  background: linear-gradient(150deg, #d7e2d4, #a9c1aa);
+  box-shadow: inset 0 0 0 5px rgba(38, 73, 48, 0.08), 0 14px 30px rgba(3, 8, 13, 0.28);
+}
+
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-number {
+  border-color: #527359;
+  color: #844b43;
+}
+
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-card-copy,
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-card-copy .eyebrow,
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-placeholder {
+  color: #203d2d;
+}
+
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) h3 {
+  color: #182d22;
+}
+
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-placeholder {
+  border-color: #58715b;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pirate-site[data-theme="medieval"] .play-heading {
+  padding: 22px;
+  border: 1px solid #d1ddce;
+  border-radius: 22px 4px 22px 4px;
+  background: rgba(196, 212, 196, 0.94);
+  color: #183126;
+  box-shadow: 0 12px 28px rgba(3, 8, 13, 0.2);
+}
+
+.pirate-site[data-theme="medieval"] .play-heading h2,
+.pirate-site[data-theme="medieval"] .play-heading > p:not(.eyebrow) {
+  color: #183126;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .play-heading .eyebrow,
+.pirate-site[data-theme="medieval"] .play-heading .eyebrow-mark {
+  color: #355342;
+}
+
+.pirate-site[data-theme="medieval"] .play-heading h2 em {
+  color: #8f4d45;
+}
+
+.pirate-site[data-theme="medieval"] .play-heading .text-link {
+  border-color: #355342;
+  color: #183126;
+}
+
+@keyframes knight-drift {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-13px) rotate(2deg); }
+}
+
+@keyframes dragon-drift {
+  0%, 100% { transform: translate(0, 0) rotate(1deg); }
+  50% { transform: translate(14px, -18px) rotate(-3deg); }
+}
+
+@media (max-width: 760px) {
+  .pirate-site[data-theme="medieval"] .site-header {
+    gap: 8px;
+    padding: 18px 12px 14px;
+  }
+
+  .pirate-site[data-theme="medieval"] .site-nav {
+    grid-row: auto;
+    grid-column: auto;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 28px);
+    width: 100%;
+  }
+
+  .pirate-site[data-theme="medieval"] .hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 34px 24px;
+    text-align: center;
+  }
+
+  .pirate-site[data-theme="medieval"] .hero-copy {
+    display: grid;
+    justify-items: center;
+  }
+
+  .pirate-site[data-theme="medieval"] .hero h1 {
+    font-size: clamp(42px, 12vw, 68px);
+  }
+
+  .pirate-site[data-theme="medieval"] .hero-index {
+    justify-self: center;
+    margin-top: 32px;
+    text-align: left;
+  }
+
+  .pirate-site[data-theme="medieval"] .portrait-sheet {
+    width: min(78%, 330px);
+  }
+
+  .pirate-site[data-theme="medieval"] .section-heading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pirate-site[data-theme="medieval"] .project-row {
+    grid-template-columns: 42px minmax(0, 1fr) 18px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .pirate-site[data-theme="medieval"] .project-blurb {
+    grid-column: 2;
+  }
+
+  .pirate-site[data-theme="medieval"] .row-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .pirate-site[data-theme="medieval"] .about-intro {
+    padding-block: 48px 38px;
+  }
+
+  .pirate-site[data-theme="medieval"] .about-intro h1 {
+    font-size: clamp(42px, 12vw, 66px);
+  }
+
+  .pirate-site[data-theme="medieval"] .projects-intro h1 {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+
+  .pirate-site[data-theme="medieval"] .facts-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .pirate-site[data-theme="medieval"] .facts-strip > div + div {
+    border-top: 1px solid rgba(158, 177, 190, 0.44);
+  }
+
+  .pirate-site[data-theme="medieval"] .play-section {
+    grid-template-columns: 1fr;
+    padding-block: 55px;
+  }
+
+  .pirate-site[data-theme="medieval"] .play-heading {
+    position: static;
+  }
+
+  .pirate-site[data-theme="medieval"] .course-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .pirate-site[data-theme="medieval"] .course-card {
+    min-height: 310px;
+  }
+
+  .pirate-site[data-theme="medieval"] .github-shelf {
+    padding-inline: 18px;
+  }
+
+  .pirate-site[data-theme="medieval"] .github-project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .pirate-site[data-theme="medieval"] .site-footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .theme-jar {
+    bottom: 14px;
+    left: 14px;
+    width: 56px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-jar,
+  .theme-jar.is-shaking,
+  .pirate-site[data-theme="medieval"] .fantasy-figure {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
