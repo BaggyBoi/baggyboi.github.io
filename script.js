@@ -77,17 +77,17 @@ if (game) {
 
       if (fighter.enemyHp <= 0) {
         fighter.finished = true;
-        writeLog("Barug-og Shub is down. Encounter over.", "log-hit");
+        writeLog("The D&D fighter is down. Encounter over.", "log-hit");
       } else {
         const enemyRoll = Math.ceil(Math.random() * 20);
         if (enemyRoll === 1) {
-          writeLog("Barug-og Shub rolls a natural 1 and misses.", "log-hit");
+          writeLog("The D&D fighter rolls a natural 1 and misses.", "log-hit");
         } else if (enemyRoll + 6 >= fighter.armor + 13) {
           const damage = Math.ceil(Math.random() * 6);
           fighter.playerHp = Math.max(0, fighter.playerHp - damage);
-          writeLog(`Barug-og Shub hits: d20 ${enemyRoll} + 6 deals ${damage}.`, "log-miss");
+          writeLog(`The D&D fighter hits: d20 ${enemyRoll} + 6 deals ${damage}.`, "log-miss");
         } else {
-          writeLog(`Barug-og Shub rolls ${enemyRoll} + 6 and misses.`, "log-hit");
+          writeLog(`The D&D fighter rolls ${enemyRoll} + 6 and misses.`, "log-hit");
         }
 
         if (fighter.playerHp <= 0) {
