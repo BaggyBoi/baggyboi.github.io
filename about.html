@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9e5d7">
+    <meta name="description" content="About akaviri-katana: a SITE 1101 student learning by building and testing small programs.">
+    <title>About — akaviri-katana</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="akaviri-katana, home">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span class="brand-copy">akaviri-katana<small>personal field log / 2026</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html"><span>01</span> index</a>
+        <a href="about.html" aria-current="page"><span>02</span> about</a>
+        <a href="projects.html"><span>03</span> projects</a>
+      </nav>
+      <a class="github-link" href="https://github.com/BaggyBoi" target="_blank" rel="noreferrer">
+        <span class="github-dot" aria-hidden="true"></span> GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="main" class="page-wrap interior-page">
+      <div class="page-kicker"><span>02 / ABOUT</span><span>PROFILE SHEET · SITE 1101</span><span>2026</span></div>
+      <section class="about-intro" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow"><span class="issue-tag">SUBJECT / AK</span> student, builder-in-progress</p>
+          <h1 id="about-title">A little less<br><em>talk. More tests.</em></h1>
+        </div>
+        <div class="about-copy">
+          <p>I’m <strong>akaviri-katana</strong>, a student in SITE 1101: Principles of Information Systems. This site is the course field log: the builds, the experiments, and the parts that need another pass.</p>
+          <p>The clearest starting point is a small Python combat game already on my GitHub. It gives a player eight points to split between attack and armor, then lets dice settle the argument. I like that the rules are visible enough to inspect—and simple enough to break in interesting ways.</p>
+        </div>
+      </section>
+
+      <section class="facts-strip" aria-label="Current study facts">
+        <div><span class="fact-label">STUDYING</span><strong>Information systems</strong><small>SITE 1101</small></div>
+        <div><span class="fact-label">BUILDING WITH</span><strong>HTML / CSS / JS</strong><small>static web · GitHub Pages</small></div>
+        <div><span class="fact-label">EARLIER BUILD</span><strong>Python</strong><small>turn-based combat prototype</small></div>
+      </section>
+
+      <section class="play-section" aria-labelledby="play-title">
+        <div class="play-heading">
+          <p class="eyebrow"><span class="eyebrow-mark">TRY IT</span> a browser-side remix of the Python prototype</p>
+          <h2 id="play-title">Choose a build.<br><em>Roll for trouble.</em></h2>
+          <p>Split eight points between attack and armor, then take on Barug-og Shub. The rules below follow the public Python version: attack rolls use a d20, hits deal a d6, and a natural 1 misses.</p>
+          <a class="text-link" href="https://github.com/BaggyBoi/desperate_attempt" target="_blank" rel="noreferrer">Read the original Python code <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="game-panel" data-game>
+          <div class="game-topline"><span>ENCOUNTER / 01</span><span class="game-status" data-game-status>READY</span></div>
+          <div class="fighters">
+            <div class="fighter fighter-player">
+              <span class="fighter-label">YOU / PLAYER</span>
+              <strong class="fighter-name">akaviri</strong>
+              <span class="hp-track"><span data-player-hp-bar></span></span>
+              <span class="hp-text"><b data-player-hp>20</b> / 20 HP</span>
+            </div>
+            <div class="versus" aria-hidden="true">VS</div>
+            <div class="fighter fighter-enemy">
+              <span class="fighter-label">OPPONENT / ??</span>
+              <strong class="fighter-name">Barug-og<br>Shub</strong>
+              <span class="hp-track"><span data-enemy-hp-bar></span></span>
+              <span class="hp-text"><b data-enemy-hp>20</b> / 20 HP</span>
+            </div>
+          </div>
+          <div class="loadout">
+            <div class="loadout-heading"><span>YOUR LOADOUT</span><span>8 POINTS TOTAL</span></div>
+            <div class="stat-row">
+              <span class="stat-name">ATTACK</span>
+              <button class="step-button" type="button" data-stat="attack" data-step="-1" aria-label="Decrease attack">−</button>
+              <output data-stat-value="attack">4</output>
+              <button class="step-button" type="button" data-stat="attack" data-step="1" aria-label="Increase attack">+</button>
+            </div>
+            <div class="stat-row">
+              <span class="stat-name">ARMOR</span>
+              <button class="step-button" type="button" data-stat="armor" data-step="-1" aria-label="Decrease armor">−</button>
+              <output data-stat-value="armor">4</output>
+              <button class="step-button" type="button" data-stat="armor" data-step="1" aria-label="Increase armor">+</button>
+            </div>
+          </div>
+          <div class="combat-log" role="log" aria-live="polite" aria-relevant="additions text" data-combat-log>
+            <p><span>00</span> Choose a loadout, then start the encounter.</p>
+          </div>
+          <div class="game-actions">
+            <button class="action-button" type="button" data-attack disabled>Roll the attack <span aria-hidden="true">↗</span></button>
+            <button class="reset-button" type="button" data-reset>Reset encounter</button>
+          </div>
+          <noscript><p class="noscript-note">Enable JavaScript to play the encounter. The page and source links still work without it.</p></noscript>
+        </div>
+      </section>
+
+      <section class="about-colophon" aria-label="About this page">
+        <span class="colophon-mark" aria-hidden="true">AK</span>
+        <p>This profile sticks to what can be checked: the course, the public Python prototype, and the work this site is for. More personal background belongs here when it’s ready—not filled in by guesswork.</p>
+        <a class="text-link" href="projects.html">See the project record <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer page-wrap">
+      <a class="footer-brand" href="index.html">AK<span> / end of page</span></a>
+      <p>SITE 1101 · personal field log · 2026</p>
+      <a href="https://github.com/BaggyBoi" target="_blank" rel="noreferrer">Source trail ↗</a>
+    </footer>
+  </body>
+</html>

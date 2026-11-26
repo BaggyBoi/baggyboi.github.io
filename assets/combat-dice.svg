@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">The dice duel, rules map</title>
+  <desc id="desc">A twenty-sided attack roll leads to a six-sided damage roll. A natural one always misses.</desc>
+  <rect width="640" height="480" fill="#d8ddc8"/>
+  <path d="M37 69h566M37 414h566" stroke="#172923" stroke-width="2"/>
+  <text x="40" y="52" fill="#47574d" font-family="monospace" font-size="13" letter-spacing="2">TURN LOOP / 01</text>
+  <text x="534" y="52" fill="#e95d3c" font-family="monospace" font-size="13">D20 → D6</text>
+  <g transform="translate(95 145)">
+    <path d="M90 0 163 43v84l-73 43-73-43V43z" fill="#172923"/>
+    <path d="m90 0 73 43-73 42-73-42m73 42v83m0-83 73 42" fill="none" stroke="#dce941" stroke-width="3"/>
+    <text x="70" y="98" fill="#f4f0e5" font-family="serif" font-size="49">20</text>
+    <text x="51" y="196" fill="#172923" font-family="monospace" font-size="12" letter-spacing="1">ATTACK ROLL</text>
+  </g>
+  <path d="M282 230h63m-15-14 15 14-15 14" fill="none" stroke="#e95d3c" stroke-width="4"/>
+  <g transform="translate(385 167)">
+    <path d="M0 22 61 0l61 22v71l-61 22L0 93z" fill="#e95d3c"/>
+    <path d="m0 22 61 22 61-22M61 44v71" fill="none" stroke="#172923" stroke-width="3"/>
+    <text x="47" y="81" fill="#172923" font-family="serif" font-size="45">6</text>
+    <text x="10" y="152" fill="#172923" font-family="monospace" font-size="12" letter-spacing="1">DAMAGE ROLL</text>
+  </g>
+  <g transform="translate(193 351)">
+    <circle cx="0" cy="0" r="13" fill="#e95d3c"/>
+    <text x="25" y="5" fill="#172923" font-family="monospace" font-size="14">NATURAL 1 = MISS</text>
+  </g>
+  <path d="M38 40v-8m0 0h8M602 40v-8m0 0h-8M38 440v8m0 0h8m556-8v8m0 0h-8" fill="none" stroke="#e95d3c" stroke-width="2"/>
+</svg>
