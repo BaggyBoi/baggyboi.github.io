@@ -45,7 +45,198 @@ const themeAnnouncer = document.createElement("span");
 themeAnnouncer.className = "theme-announcer";
 themeAnnouncer.setAttribute("role", "status");
 themeAnnouncer.setAttribute("aria-live", "polite");
-document.body.append(themeButton, themeAnnouncer);
+const transitionSpace = document.createElement("div");
+transitionSpace.className = "theme-transition-space";
+transitionSpace.setAttribute("aria-hidden", "true");
+transitionSpace.innerHTML = `
+  <svg class="theme-transition-space-art" viewBox="0 0 1000 800" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <radialGradient id="theme-nebula-violet">
+        <stop stop-color="#f16acb" stop-opacity=".64"/>
+        <stop offset=".42" stop-color="#8d4cda" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#5637a8" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="theme-nebula-blue">
+        <stop stop-color="#57e5f4" stop-opacity=".54"/>
+        <stop offset=".48" stop-color="#3989e8" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#2847a3" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="theme-nebula-rose">
+        <stop stop-color="#ffb05e" stop-opacity=".42"/>
+        <stop offset=".46" stop-color="#e681c3" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#aa477d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="theme-nebula-gold">
+        <stop stop-color="#ffe9a8" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#b35c9d" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="theme-galaxy-ribbon" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#8cecff" stop-opacity="0"/>
+        <stop offset=".3" stop-color="#c1a1ff" stop-opacity=".34"/>
+        <stop offset=".58" stop-color="#ff9fd9" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#ffe8aa" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="theme-space-horizon" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#5a8bf1" stop-opacity="0"/>
+        <stop offset=".44" stop-color="#67caff" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#d47cec" stop-opacity=".3"/>
+      </linearGradient>
+      <linearGradient id="theme-planet-sheen" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#ffc4df"/>
+        <stop offset=".4" stop-color="#8b77de"/>
+        <stop offset="1" stop-color="#173f88"/>
+      </linearGradient>
+      <pattern id="theme-star-grain" width="92" height="76" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="21" r="1" fill="#eaf7ff" opacity=".58"/>
+        <circle cx="61" cy="12" r=".8" fill="#d9c9ff" opacity=".7"/>
+        <circle cx="43" cy="58" r="1.1" fill="#c6f3ff" opacity=".52"/>
+        <path d="M82 42v5m-2.5-2.5h5" stroke="#ffe8b1" stroke-width=".7" opacity=".6"/>
+      </pattern>
+      <filter id="theme-starlight" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <clipPath id="theme-planet-clip">
+        <circle cx="805" cy="219" r="79"/>
+      </clipPath>
+    </defs>
+    <rect width="1000" height="800" fill="#070b20"/>
+    <rect width="1000" height="800" fill="url(#theme-star-grain)"/>
+    <ellipse cx="140" cy="229" rx="470" ry="354" fill="url(#theme-nebula-violet)"/>
+    <ellipse cx="843" cy="272" rx="390" ry="322" fill="url(#theme-nebula-blue)"/>
+    <ellipse cx="548" cy="705" rx="520" ry="310" fill="url(#theme-nebula-rose)"/>
+    <ellipse cx="519" cy="316" rx="360" ry="185" fill="url(#theme-nebula-gold)"/>
+    <g fill="none" stroke="url(#theme-galaxy-ribbon)" stroke-linecap="round">
+      <path d="M-80 438C142 322 282 377 427 311s296-156 653-45" stroke-width="92" opacity=".4"/>
+      <path d="M-60 453C147 345 286 394 432 328s298-156 646-50" stroke-width="35" opacity=".58"/>
+      <path d="M-30 468C163 373 305 414 448 350s288-145 608-67" stroke-width="5" opacity=".72"/>
+    </g>
+    <g fill="none" stroke="#b9a2ff" opacity=".2">
+      <path d="M-40 223C149 95 288 121 427 227s260 128 424 13 182-90 227-59" stroke-width="2"/>
+      <path d="M-30 238C150 116 284 141 421 241s259 125 419 11 185-84 211-62" stroke-width="1"/>
+      <path d="M90 642c143-113 271-96 397-21s224 90 356 13 125-75 192-42" stroke-width="2"/>
+    </g>
+    <rect y="420" width="1000" height="380" fill="url(#theme-space-horizon)"/>
+    <g fill="none" stroke="#a9d8ff" opacity=".19">
+      <circle cx="493" cy="391" r="267" stroke-width="1"/>
+      <circle cx="493" cy="391" r="288" stroke-width="1" stroke-dasharray="2 12"/>
+      <path d="M493 82v24m0 570v24M184 391h24m570 0h24M275 173l17 17m402 402 17 17M711 173l-17 17M292 592l-17 17" stroke-width="2"/>
+    </g>
+    <g opacity=".8">
+      <ellipse cx="805" cy="219" rx="118" ry="29" transform="rotate(-21 805 219)" fill="none" stroke="#ffd99d" stroke-width="6" opacity=".67"/>
+      <ellipse cx="805" cy="219" rx="112" ry="25" transform="rotate(-21 805 219)" fill="none" stroke="#fff1d2" stroke-width="1.5" opacity=".8"/>
+      <circle cx="805" cy="219" r="79" fill="url(#theme-planet-sheen)" stroke="#ffdfbd" stroke-width="2"/>
+      <g clip-path="url(#theme-planet-clip)" fill="none" stroke-linecap="round">
+        <path d="M724 193c42-19 91-14 154 12M720 225c49-18 105-13 171 10M728 257c46-16 97-12 153 7" stroke="#ffd1ca" stroke-width="11" opacity=".3"/>
+        <path d="M747 158c21 34 31 77 25 126M807 139c-12 46-5 96 14 152M852 151c-13 28-14 69 1 113" stroke="#c5f7ff" stroke-width="5" opacity=".27"/>
+        <path d="M730 208c45-17 96-12 156 9" stroke="#fff3d4" stroke-width="2" opacity=".72"/>
+      </g>
+      <ellipse cx="805" cy="219" rx="118" ry="29" transform="rotate(-21 805 219)" fill="none" stroke="#f8a5da" stroke-width="3" stroke-dasharray="3 7"/>
+    </g>
+    <g fill="#e9f4ff" filter="url(#theme-starlight)">
+      <path d="m180 130 5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff0bf"/>
+      <path d="m333 560 4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#c8b3ff"/>
+      <path d="m913 492 4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#8feaff"/>
+      <circle cx="77" cy="354" r="3.3"/><circle cx="262" cy="280" r="2.6"/>
+      <circle cx="380" cy="120" r="2.8"/><circle cx="554" cy="196" r="3"/>
+      <circle cx="655" cy="99" r="2.5"/><circle cx="695" cy="339" r="3.1"/>
+      <circle cx="934" cy="152" r="2.7"/><circle cx="92" cy="693" r="2.8"/>
+      <circle cx="237" cy="627" r="2.3"/><circle cx="426" cy="691" r="2.6"/>
+      <circle cx="613" cy="535" r="2.8"/><circle cx="861" cy="652" r="3"/>
+    </g>
+    <g fill="#e9f4ff">
+      <circle cx="76" cy="103" r="2.2" opacity=".92"/><circle cx="160" cy="385" r="1.5" opacity=".72"/>
+      <circle cx="241" cy="154" r="1.8" opacity=".78"/><circle cx="330" cy="299" r="2.1" opacity=".88"/>
+      <circle cx="387" cy="86" r="1.4" opacity=".7"/><circle cx="452" cy="212" r="1.6" opacity=".76"/>
+      <circle cx="558" cy="106" r="2" opacity=".9"/><circle cx="618" cy="349" r="1.5" opacity=".68"/>
+      <circle cx="697" cy="163" r="1.8" opacity=".8"/><circle cx="772" cy="385" r="2.2" opacity=".9"/>
+      <circle cx="883" cy="103" r="1.5" opacity=".7"/><circle cx="947" cy="300" r="2" opacity=".82"/>
+      <circle cx="105" cy="594" r="1.7" opacity=".76"/><circle cx="223" cy="710" r="2" opacity=".86"/>
+      <circle cx="350" cy="530" r="1.4" opacity=".68"/><circle cx="474" cy="744" r="1.8" opacity=".8"/>
+      <circle cx="644" cy="596" r="2" opacity=".86"/><circle cx="759" cy="700" r="1.5" opacity=".72"/>
+      <circle cx="901" cy="567" r="1.9" opacity=".82"/><circle cx="968" cy="738" r="1.4" opacity=".7"/>
+    </g>
+    <g fill="none" stroke="#bce9ff" stroke-linecap="round">
+      <path d="m140 178 16-23 17 23-17 22z" stroke-width="1.4" opacity=".72"/>
+      <path d="m830 474 12-18 13 18-13 18z" stroke-width="1.2" opacity=".64"/>
+      <path d="M76 460 104 433 133 449" stroke-width="1" opacity=".38"/>
+      <path d="M866 257 896 278 923 261" stroke-width="1" opacity=".4"/>
+      <path d="M91 354 160 385 241 154 330 299 387 86" stroke-width="1.3" opacity=".35"/>
+      <path d="M558 106 618 349 697 163 772 385 883 103 947 300" stroke-width="1.3" opacity=".32"/>
+      <circle cx="160" cy="385" r="26" stroke="#8beaff" opacity=".32"/>
+      <circle cx="618" cy="349" r="36" stroke="#caa8ff" stroke-dasharray="1 7" opacity=".6"/>
+    </g>
+    <path d="M182 654a30 30 0 1 1-31-40 23 23 0 0 0 31 40Z" fill="#ffe5a7" opacity=".9"/>
+    <g fill="none" stroke="#ffe1a6" stroke-width="1.4" opacity=".38">
+      <path d="M53 293c22-14 44-14 66 0-22 14-44 14-66 0Zm-9 0h84"/>
+      <path d="M884 682c18-12 36-12 54 0-18 12-36 12-54 0Zm-7 0h68"/>
+      <path d="M407 574c28-18 56-18 84 0-28 18-56 18-84 0Zm-11 0h106"/>
+    </g>
+    <g fill="#ffe8b1" opacity=".7">
+      <circle cx="55" cy="293" r="3"/><circle cx="115" cy="293" r="3"/>
+      <circle cx="888" cy="682" r="3"/><circle cx="934" cy="682" r="3"/>
+      <circle cx="412" cy="574" r="3"/><circle cx="486" cy="574" r="3"/>
+    </g>
+    <path d="m200 507 92-47M703 532l89-38M517 258l37-61" stroke="#a9d8ff" stroke-width="2" stroke-linecap="round" opacity=".36"/>
+  </svg>
+`;
+const transitionJar = document.createElement("div");
+transitionJar.className = "theme-transition-jar";
+transitionJar.setAttribute("aria-hidden", "true");
+transitionJar.innerHTML = `
+  <svg class="theme-transition-jar-art" viewBox="0 -11 1000 800" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="theme-jar-glass" x1="0" x2="1">
+        <stop stop-color="#99e5ff" stop-opacity=".25"/>
+        <stop offset=".16" stop-color="#e9fbff" stop-opacity=".04"/>
+        <stop offset=".5" stop-color="#bdeaff" stop-opacity=".1"/>
+        <stop offset=".84" stop-color="#d7f6ff" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#82d8ff" stop-opacity=".3"/>
+      </linearGradient>
+      <linearGradient id="theme-jar-cork" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#f2d89d"/>
+        <stop offset=".5" stop-color="#98744b"/>
+        <stop offset="1" stop-color="#e3c28a"/>
+      </linearGradient>
+      <linearGradient id="theme-jar-liquid" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#77eaff" stop-opacity=".06"/>
+        <stop offset=".42" stop-color="#52caff" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#7c62df" stop-opacity=".48"/>
+      </linearGradient>
+      <clipPath id="theme-jar-interior">
+        <path d="M432 76H568V132C568 171 595 190 631 214 672 241 690 271 690 312V658C690 696 663 724 626 724H374C337 724 310 696 310 658V312C310 271 328 241 369 214 405 190 432 171 432 132Z"/>
+      </clipPath>
+      <filter id="theme-jar-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g clip-path="url(#theme-jar-interior)">
+      <path d="M290 594Q380 574 464 596T640 594 720 592V750H280Z" fill="url(#theme-jar-liquid)"/>
+      <path d="M300 610Q380 590 464 612T640 610 710 608" fill="none" stroke="#9af3ff" stroke-width="3" opacity=".68"/>
+      <path d="M310 659Q400 642 487 661T690 656" fill="none" stroke="#b38cf4" stroke-width="2" opacity=".45"/>
+      <circle cx="365" cy="560" r="5" fill="#b9f4ff" opacity=".75"/>
+      <circle cx="642" cy="526" r="4" fill="#b9f4ff" opacity=".68"/>
+      <circle cx="402" cy="630" r="3" fill="#fff0bd" opacity=".8"/>
+      <circle cx="600" cy="578" r="3" fill="#fff0bd" opacity=".74"/>
+    </g>
+    <path d="M420 60H580V128C580 163 604 183 640 207 682 235 704 267 704 310V660C704 707 671 740 628 740H372C329 740 296 707 296 660V310C296 267 318 235 360 207 396 183 420 163 420 128Z" fill="url(#theme-jar-glass)" stroke="#bcefff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M432 69H568V128C568 166 594 185 628 208M372 728H628" fill="none" stroke="#f4fcff" stroke-width="4" stroke-linecap="round" opacity=".74"/>
+    <path d="M434 60V38Q500 18 566 38V60Z" fill="url(#theme-jar-cork)" stroke="#f4dca8" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M447 43Q500 29 553 43M451 52H549" fill="none" stroke="#fff0c8" stroke-width="3" stroke-linecap="round" opacity=".78"/>
+    <path d="M412 75H588M414 91H586" fill="none" stroke="#f5d99b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M326 325V642C326 675 340 695 366 708M674 325V642C674 675 660 695 634 708" fill="none" stroke="#ecfaff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    <path d="M344 232Q392 201 408 165M656 232Q608 201 592 165" fill="none" stroke="#f1d59a" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <path d="M354 272Q374 257 391 251M646 272Q626 257 609 251" fill="none" stroke="#e5f8ff" stroke-width="3" stroke-linecap="round" opacity=".66"/>
+    <circle cx="350" cy="411" r="15" fill="#0b1638" fill-opacity=".36" stroke="#f0d99f" stroke-width="3"/>
+    <circle cx="650" cy="411" r="15" fill="#0b1638" fill-opacity=".36" stroke="#f0d99f" stroke-width="3"/>
+    <path d="m350 400 3.2 7.6 8.2.7-6.2 5.4 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.4 8.2-.7zM650 400l3.2 7.6 8.2.7-6.2 5.4 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.4 8.2-.7z" fill="#ffe9ad" filter="url(#theme-jar-glow)"/>
+    <path d="M366 685Q500 714 634 685" fill="none" stroke="#f3d9a1" stroke-width="3" opacity=".76"/>
+    <circle cx="388" cy="487" r="4" fill="#dffaff" opacity=".8"/>
+    <circle cx="612" cy="527" r="5" fill="#dffaff" opacity=".76"/>
+  </svg>
+`;
+document.body.append(themeButton, themeAnnouncer, transitionSpace, transitionJar);
 
 function updateThemeButton(themeId) {
   const currentIndex = themes.findIndex((theme) => theme.id === themeId);
@@ -58,14 +249,12 @@ function updateThemeButton(themeId) {
 
 updateThemeButton(activeTheme);
 function applyTheme(nextTheme) {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   document.body.dataset.theme = nextTheme.id;
   localStorage.setItem(themeStorageKey, nextTheme.id);
   updateThemeCopy(nextTheme.id);
   updateThemeButton(nextTheme.id);
   themeAnnouncer.textContent = `Theme changed to ${nextTheme.name}.`;
-  themeButton.classList.remove("is-shaking");
-  void themeButton.offsetWidth;
-  themeButton.classList.add("is-shaking");
 }
 
 themeButton.addEventListener("click", () => {
@@ -74,17 +263,18 @@ themeButton.addEventListener("click", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!reduceMotion && typeof document.startViewTransition === "function") {
-    document.startViewTransition(() => applyTheme(nextTheme));
+    document.body.classList.add("theme-transition-active");
+    themeButton.disabled = true;
+    const transition = document.startViewTransition(() => applyTheme(nextTheme));
+    const finishTransition = () => {
+      document.body.classList.remove("theme-transition-active");
+      themeButton.disabled = false;
+    };
+    transition.finished.then(finishTransition, finishTransition);
     return;
   }
 
   applyTheme(nextTheme);
-});
-
-themeButton.addEventListener("animationend", (event) => {
-  if (event.animationName === "jar-click-shake") {
-    themeButton.classList.remove("is-shaking");
-  }
 });
 
 const shipCount = 2 + Math.floor(Math.random() * 2);
@@ -263,7 +453,70 @@ if (game) {
       writeLog("Choose a loadout, then start the encounter.");
       updateGame();
     }
+
   });
 
   updateGame();
+}
+
+for (const browserGame of document.querySelectorAll("[data-browser-game]")) {
+  const launchButton = browserGame.querySelector("[data-browser-game-launch]");
+  const frameContainer = browserGame.querySelector("[data-browser-game-frame]");
+  const status = browserGame.querySelector("[data-browser-game-status]");
+  const highScoreValue = browserGame.querySelector("[data-browser-game-high-score]");
+  const highScoreStorageKey = "fruit-collector-high-score";
+  const scoreMessagePrefix = "fruit-collector-score:";
+  const savedHighScore = window.localStorage.getItem(highScoreStorageKey);
+  let highScore = 0;
+  if (savedHighScore !== null) {
+    const parsedHighScore = Number(savedHighScore);
+    if (Number.isSafeInteger(parsedHighScore) && parsedHighScore >= 0) {
+      highScore = parsedHighScore;
+    } else {
+      console.warn("Invalid saved Fruit Collector high score; resetting it.");
+      window.localStorage.removeItem(highScoreStorageKey);
+    }
+  }
+  highScoreValue.textContent = String(highScore);
+  let frame;
+
+  window.addEventListener("message", (event) => {
+    if (!frame || event.origin !== window.location.origin || event.source !== frame.contentWindow) {
+      return;
+    }
+    if (typeof event.data !== "string" || !event.data.startsWith(scoreMessagePrefix)) {
+      return;
+    }
+
+    const score = Number(event.data.slice(scoreMessagePrefix.length));
+    if (!Number.isSafeInteger(score) || score < 0) {
+      console.warn("Ignored invalid Fruit Collector score message.");
+      return;
+    }
+    if (score <= highScore) {
+      return;
+    }
+
+    window.localStorage.setItem(highScoreStorageKey, String(score));
+    highScore = score;
+    highScoreValue.textContent = String(highScore);
+    status.textContent = `New local high score: ${highScore}!`;
+  });
+
+  launchButton.addEventListener("click", () => {
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.title = "Fruit Collector, playable Pygame edition";
+      frame.loading = "lazy";
+      frame.allow = "fullscreen";
+      frame.allowFullscreen = true;
+      frame.addEventListener("load", () => {
+        status.textContent = "Game page opened. Waiting for the Pygame runtime; click inside once the game appears.";
+      });
+      frameContainer.replaceChildren(frame);
+    }
+
+    frame.src = launchButton.dataset.gameSrc;
+    status.textContent = "Loading the Pygame runtime. The first launch may take a moment.";
+  });
 }
