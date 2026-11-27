@@ -1530,6 +1530,12 @@ h2 em,
   }
 }
 
+@media (max-width: 400px) {
+  .github-project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -3469,6 +3475,8 @@ h2 em,
 }
 
 .theme-jar {
+  --theme-jar-destination-x: 20px;
+  --theme-jar-destination-y: 86px;
   position: fixed;
   z-index: 1000;
   bottom: 20px;
@@ -3487,8 +3495,23 @@ h2 em,
   animation: jar-vibrate 2.4s ease-in-out infinite;
 }
 
+.theme-jar--intro-pending {
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
 .theme-jar--clicked {
   animation-duration: 10s;
+}
+
+.theme-jar.theme-jar--entering {
+  z-index: 1001;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  animation: jar-power-up 2.4s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
 }
 
 .theme-jar svg {
@@ -3563,6 +3586,36 @@ h2 em,
   74% { transform: translateX(3px) rotate(7deg) scale(1.04); }
   76% { transform: translateX(-2px) rotate(-5deg) scale(1.02); }
   78% { transform: translateX(0) rotate(0) scale(1); }
+}
+
+@keyframes jar-power-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1) rotate(-35deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(2.2) rotate(360deg);
+    box-shadow: 0 0 34px 14px rgba(255, 233, 173, 0.72);
+  }
+  32% {
+    transform: translate(-50%, -50%) scale(2) rotate(720deg);
+    box-shadow: 0 0 34px 14px rgba(255, 233, 173, 0.72);
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1) rotate(720deg);
+    box-shadow: 0 0 18px 6px rgba(255, 233, 173, 0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50vw + var(--theme-jar-destination-x)), calc(50vh - var(--theme-jar-destination-y))) scale(1) rotate(720deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-jar--entering {
+    animation: none;
+  }
 }
 
 .theme-transition-space,
@@ -3711,16 +3764,6 @@ h2 em,
   font-family: var(--mono);
   line-height: 1.75;
   animation: none;
-}
-
-.pirate-site[data-theme="medieval"]::before {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  background: #111a24 url("assets/fantasy-landscape.svg") center / 100% 100% no-repeat;
-  content: "";
-  opacity: 0.8;
-  pointer-events: none;
 }
 
 .pirate-site[data-theme="medieval"]::selection {
@@ -4545,6 +4588,8 @@ h2 em,
   }
 
   .theme-jar {
+    --theme-jar-destination-x: 14px;
+    --theme-jar-destination-y: 74px;
     bottom: 14px;
     left: 14px;
     width: 56px;
@@ -4592,17 +4637,25 @@ h2 em,
   --folio-jade: #b8e28b;
   --folio-vellum: #e8efdf;
   --folio-shadow: #0c1715;
+  background-color: transparent;
+  background-image: none;
+}
+
+.pirate-site[data-theme="medieval"]::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-color: #111a24;
   background-image:
     radial-gradient(ellipse at 8% 12%, rgba(98, 167, 112, 0.42), transparent 34rem),
     radial-gradient(ellipse at 91% 31%, rgba(125, 103, 180, 0.38), transparent 32rem),
     repeating-linear-gradient(45deg, rgba(232, 210, 149, 0.045) 0 2px, transparent 2px 17px),
-    repeating-radial-gradient(ellipse at 50% 40%, transparent 0 34px, rgba(191, 220, 159, 0.045) 35px 37px, transparent 38px 62px);
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-}
-
-.pirate-site[data-theme="medieval"]::before {
-  filter: brightness(1.32) saturate(1.36);
-  opacity: 0.68;
+    repeating-radial-gradient(ellipse at 50% 40%, transparent 0 34px, rgba(191, 220, 159, 0.045) 35px 37px, transparent 38px 62px),
+    url("assets/fantasy-landscape.svg");
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  background-size: auto, auto, auto, 260px 260px, cover;
+  content: "";
+  pointer-events: none;
 }
 
 .pirate-site[data-theme="medieval"] .site-header {
@@ -5087,7 +5140,8 @@ h2 em,
   background:
     radial-gradient(ellipse at 10% 12%, rgba(196, 167, 87, 0.22), transparent 40%),
     repeating-linear-gradient(135deg, rgba(229, 231, 184, 0.05) 0 3px, transparent 3px 14px),
-    linear-gradient(135deg, rgba(37, 71, 48, 0.97), rgba(24, 45, 44, 0.97) 55%, rgba(60, 42, 48, 0.97));
+    linear-gradient(135deg, rgba(37, 71, 48, 0.52), rgba(24, 45, 44, 0.5) 55%, rgba(60, 42, 48, 0.54)),
+    url("assets/fantasy-landscape.svg") center 35% / cover no-repeat;
   box-shadow: inset 0 0 0 7px rgba(255, 240, 182, 0.07), 11px 12px 0 var(--folio-shadow), 15px 16px 0 var(--folio-ruby);
 }
 
@@ -6507,4 +6561,519 @@ h2 em,
   .pirate-site[data-theme="cyberpunk"] .fighter-name {
     font-size: 16px;
   }
+}
+
+@font-face {
+  font-family: "PixelFont";
+  src: url("games/fruit-collector-web/PixelFont.ttf") format("truetype");
+  font-display: swap;
+}
+
+.pirate-site[data-theme="pixel-frontier"] {
+  color-scheme: dark;
+  --paper: #263333;
+  --paper-light: #344340;
+  --ink: #e0dccb;
+  --ink-soft: #a9b0a2;
+  --rule: #68745c;
+  --acid: #b7a16d;
+  --orange: #bb7556;
+  --blue: #7297a8;
+  --mono: "Courier New", Courier, monospace;
+  --display: "PixelFont", "Courier New", monospace;
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  background-image: none;
+  color: #233238;
+  font-family: var(--mono);
+}
+
+.pirate-site[data-theme="pixel-frontier"]::before {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background-color: #708b9b;
+  background-image:
+    linear-gradient(180deg, rgba(115, 151, 164, 0.12), rgba(43, 58, 46, 0.18)),
+    url("assets/pixel-frontier-landscape.svg");
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+  content: "";
+  pointer-events: none;
+}
+
+.pirate-site[data-theme="pixel-frontier"] ::selection {
+  background: #b7a16d;
+  color: #202b2d;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .sea-ship,
+.pirate-site[data-theme="pixel-frontier"] .fantasy-figure {
+  display: none;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .site-header {
+  border-top: 3px solid #788064;
+  border-bottom: 3px solid #394641;
+  background: rgba(31, 44, 44, 0.96);
+  box-shadow: 0 5px 0 rgba(23, 31, 30, 0.32);
+  color: #e0dccb;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .site-header a,
+.pirate-site[data-theme="pixel-frontier"] .brand-copy small {
+  color: #d3d0c0;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .brand-mark {
+  border: 3px solid #8a805f;
+  border-radius: 0;
+  background: #34423d;
+  box-shadow: 3px 3px 0 #172220;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .sea-ticker {
+  border-block: 2px solid #778063;
+  background: #344340;
+  color: #d8d2bf;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .ticker-label {
+  color: #c1a978;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero h1,
+.pirate-site[data-theme="pixel-frontier"] .about-intro h1,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro h1,
+.pirate-site[data-theme="pixel-frontier"] .section-heading h2,
+.pirate-site[data-theme="pixel-frontier"] .shelf-heading h2,
+.pirate-site[data-theme="pixel-frontier"] .play-heading h2 {
+  color: #202f34;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.65;
+  text-shadow: 2px 2px 0 rgba(190, 195, 177, 0.52);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero h1 {
+  font-size: clamp(26px, 4vw, 44px);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .about-intro h1,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro h1 {
+  font-size: clamp(23px, 3.5vw, 38px);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .section-heading h2,
+.pirate-site[data-theme="pixel-frontier"] .shelf-heading h2,
+.pirate-site[data-theme="pixel-frontier"] .play-heading h2 {
+  font-size: clamp(18px, 2.5vw, 27px);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-intro,
+.pirate-site[data-theme="pixel-frontier"] .about-copy,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pixel-frontier"] .eyebrow,
+.pirate-site[data-theme="pixel-frontier"] .page-kicker,
+.pirate-site[data-theme="pixel-frontier"] .hero-index,
+.pirate-site[data-theme="pixel-frontier"] .list-footnote,
+.pirate-site[data-theme="pixel-frontier"] .play-heading > p:not(.eyebrow) {
+  color: #26383c;
+}
+
+.pirate-site[data-theme="pixel-frontier"] h1 em,
+.pirate-site[data-theme="pixel-frontier"] h2 em {
+  color: #435b43;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .issue-tag,
+.pirate-site[data-theme="pixel-frontier"] .eyebrow-mark,
+.pirate-site[data-theme="pixel-frontier"] .course-number,
+.pirate-site[data-theme="pixel-frontier"] .project-num {
+  border: 2px solid #313d38;
+  border-radius: 0;
+  background: #b7a16d;
+  color: #202b2d;
+  box-shadow: 2px 2px 0 #303a35;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .portrait-sheet,
+.pirate-site[data-theme="pixel-frontier"] .project-row,
+.pirate-site[data-theme="pixel-frontier"] .course-card,
+.pirate-site[data-theme="pixel-frontier"] .github-project-card,
+.pirate-site[data-theme="pixel-frontier"] .facts-strip > div,
+.pirate-site[data-theme="pixel-frontier"] .game-panel,
+.pirate-site[data-theme="pixel-frontier"] .browser-game,
+.pirate-site[data-theme="pixel-frontier"] .about-colophon {
+  border: 2px solid #73765e;
+  border-radius: 0;
+  background: rgba(35, 49, 47, 0.96);
+  box-shadow: 5px 5px 0 rgba(25, 34, 32, 0.72);
+  color: #dedacb;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .portrait-frame {
+  border: 3px solid #73765e;
+  border-radius: 0;
+  background: #465756;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .project-name,
+.pirate-site[data-theme="pixel-frontier"] .course-card h3,
+.pirate-site[data-theme="pixel-frontier"] .github-project-copy h3,
+.pirate-site[data-theme="pixel-frontier"] .facts-strip strong {
+  color: #e1d9bf;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .project-name small,
+.pirate-site[data-theme="pixel-frontier"] .project-blurb,
+.pirate-site[data-theme="pixel-frontier"] .course-card p,
+.pirate-site[data-theme="pixel-frontier"] .github-project-copy p,
+.pirate-site[data-theme="pixel-frontier"] .facts-strip small,
+.pirate-site[data-theme="pixel-frontier"] .about-colophon p {
+  color: #b9b8a9;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .project-row:hover,
+.pirate-site[data-theme="pixel-frontier"] .course-card:hover,
+.pirate-site[data-theme="pixel-frontier"] .github-project-card:hover {
+  border-color: #b7a16d;
+  box-shadow: 7px 7px 0 rgba(25, 34, 32, 0.8);
+  transform: translate(-2px, -2px);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .statement-band {
+  border-block: 3px solid #68704f;
+  background: rgba(38, 54, 50, 0.72);
+  color: #ddd7c3;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .statement {
+  color: #e2dcc8;
+  font-family: var(--display);
+  font-size: clamp(16px, 2vw, 23px);
+  line-height: 1.7;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .statement em {
+  color: #b7a16d;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .statement-seal,
+.pirate-site[data-theme="pixel-frontier"] .text-link,
+.pirate-site[data-theme="pixel-frontier"] .step-button,
+.pirate-site[data-theme="pixel-frontier"] .action-button,
+.pirate-site[data-theme="pixel-frontier"] .reset-button {
+  border: 2px solid #8d815e;
+  border-radius: 0;
+  background: #4a5143;
+  color: #e6ddc7;
+  box-shadow: 3px 3px 0 #1a2422;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .theme-jar {
+  border: 2px solid #8d815e;
+  border-radius: 0;
+  background: #344340;
+  box-shadow: 4px 4px 0 #1a2422;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .theme-jar::after {
+  border: 2px solid #8d815e;
+  border-radius: 0;
+  background: #263632;
+  color: #e6ddc7;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .site-footer {
+  border-top: 3px solid #68704f;
+  background: rgba(31, 44, 42, 0.78);
+  color: #d6d1c1;
+}
+
+.pirate-site[data-theme="pixel-frontier"] button:focus-visible,
+.pirate-site[data-theme="pixel-frontier"] a:focus-visible {
+  outline-color: #d0b77d;
+}
+
+@media (max-width: 760px) {
+  .pirate-site[data-theme="pixel-frontier"] .hero h1 {
+    font-size: clamp(21px, 6vw, 32px);
+  }
+
+  .pirate-site[data-theme="pixel-frontier"] .about-intro h1,
+  .pirate-site[data-theme="pixel-frontier"] .projects-intro h1 {
+    font-size: clamp(20px, 5vw, 30px);
+  }
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy,
+.pirate-site[data-theme="pirate"] .about-intro,
+.pirate-site[data-theme="pirate"] .projects-intro,
+.pirate-site[data-theme="pirate"] .play-heading,
+.pirate-site[data-theme="pirate"] .section-heading,
+.pirate-site[data-theme="pirate"] .shelf-heading,
+.pirate-site[data-theme="pirate"] .page-kicker {
+  border: 1px solid rgba(112, 196, 204, 0.68);
+  background: rgba(6, 28, 40, 0.94);
+  box-shadow: 5px 5px 0 rgba(4, 22, 32, 0.42);
+  color: #f5e9c7;
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy,
+.pirate-site[data-theme="pirate"] .about-intro,
+.pirate-site[data-theme="pirate"] .projects-intro,
+.pirate-site[data-theme="pirate"] .play-heading,
+.pirate-site[data-theme="pirate"] .section-heading,
+.pirate-site[data-theme="pirate"] .shelf-heading {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.pirate-site[data-theme="pirate"] .project-row,
+.pirate-site[data-theme="pirate"] .facts-strip > div,
+.pirate-site[data-theme="pirate"] .list-footnote,
+.pirate-site[data-theme="pirate"] .site-footer {
+  background: rgba(6, 28, 40, 0.94);
+  color: #f5e9c7;
+}
+
+.pirate-site[data-theme="pirate"] .statement-band {
+  background: rgba(6, 28, 40, 0.94);
+}
+
+.pirate-site[data-theme="pirate"] .github-project-card {
+  background: rgba(5, 28, 38, 0.94);
+}
+
+.pirate-site[data-theme="pirate"] .hero-intro,
+.pirate-site[data-theme="pirate"] .about-copy,
+.pirate-site[data-theme="pirate"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pirate"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .project-blurb,
+.pirate-site[data-theme="pirate"] .github-project-copy > p:not(.eyebrow) {
+  color: #f5e9c7;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.pirate-site[data-theme="pirate"] .eyebrow,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .list-footnote,
+.pirate-site[data-theme="pirate"] .fact-label,
+.pirate-site[data-theme="pirate"] .facts-strip small,
+.pirate-site[data-theme="pirate"] .shelf-count,
+.pirate-site[data-theme="pirate"] .site-nav a,
+.pirate-site[data-theme="pirate"] .github-link,
+.pirate-site[data-theme="pirate"] .brand-copy small,
+.pirate-site[data-theme="pirate"] .ticker-track {
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pirate"] .site-footer {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-copy,
+.pirate-site[data-theme="pixel-frontier"] .about-intro,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro,
+.pirate-site[data-theme="pixel-frontier"] .play-heading,
+.pirate-site[data-theme="pixel-frontier"] .section-heading,
+.pirate-site[data-theme="pixel-frontier"] .shelf-heading,
+.pirate-site[data-theme="pixel-frontier"] .page-kicker {
+  border: 2px solid #73765e;
+  background: rgba(35, 49, 47, 0.96);
+  box-shadow: 5px 5px 0 rgba(25, 34, 32, 0.72);
+  color: #e0dccb;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-copy,
+.pirate-site[data-theme="pixel-frontier"] .about-intro,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro,
+.pirate-site[data-theme="pixel-frontier"] .play-heading,
+.pirate-site[data-theme="pixel-frontier"] .section-heading,
+.pirate-site[data-theme="pixel-frontier"] .shelf-heading {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero h1,
+.pirate-site[data-theme="pixel-frontier"] .about-intro h1,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro h1,
+.pirate-site[data-theme="pixel-frontier"] .section-heading h2,
+.pirate-site[data-theme="pixel-frontier"] .shelf-heading h2,
+.pirate-site[data-theme="pixel-frontier"] .play-heading h2 {
+  color: #f0ead4;
+  text-shadow: 3px 3px 0 #172220;
+}
+
+.pirate-site[data-theme="pixel-frontier"] h1 em,
+.pirate-site[data-theme="pixel-frontier"] h2 em {
+  color: #e3c984;
+  text-shadow: 2px 2px 0 #172220;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-intro,
+.pirate-site[data-theme="pixel-frontier"] .about-copy,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pixel-frontier"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pixel-frontier"] .project-blurb,
+.pirate-site[data-theme="pixel-frontier"] .course-card p,
+.pirate-site[data-theme="pixel-frontier"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pixel-frontier"] .facts-strip small,
+.pirate-site[data-theme="pixel-frontier"] .about-colophon p {
+  color: #e0dccb;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .eyebrow,
+.pirate-site[data-theme="pixel-frontier"] .page-kicker,
+.pirate-site[data-theme="pixel-frontier"] .hero-index,
+.pirate-site[data-theme="pixel-frontier"] .list-footnote,
+.pirate-site[data-theme="pixel-frontier"] .fact-label,
+.pirate-site[data-theme="pixel-frontier"] .shelf-count,
+.pirate-site[data-theme="pixel-frontier"] .site-nav a,
+.pirate-site[data-theme="pixel-frontier"] .github-link,
+.pirate-site[data-theme="pixel-frontier"] .brand-copy small,
+.pirate-site[data-theme="pixel-frontier"] .ticker-track {
+  color: #e0dccb;
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .project-name small {
+  color: #e0dccb;
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .github-project-copy .eyebrow {
+  color: #e0dccb;
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .ticker-label {
+  background: #b7a16d;
+  color: #202b2d;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .list-footnote,
+.pirate-site[data-theme="pixel-frontier"] .site-footer {
+  background: rgba(31, 44, 42, 0.96);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .statement-band {
+  background: rgba(38, 54, 50, 0.96);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .site-footer {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .about-intro .eyebrow,
+.pirate-site[data-theme="pirate"] .projects-intro .eyebrow,
+.pirate-site[data-theme="pirate"] .play-heading .eyebrow,
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow,
+.pirate-site[data-theme="pirate"] .shelf-heading .eyebrow,
+.pirate-site[data-theme="pirate"] .page-kicker {
+  color: #f5e9c7;
+}
+
+.pirate-site[data-theme="pirate"] .site-nav a,
+.pirate-site[data-theme="pirate"] .github-link {
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="pirate"] .text-link,
+.pirate-site[data-theme="pirate"] .site-footer .retro-stamp {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="pirate"] .project-name small,
+.pirate-site[data-theme="pirate"] .site-footer .retro-stamp {
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pirate"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .about-colophon p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .site-nav a,
+.pirate-site[data-theme="pixel-frontier"] .github-link {
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .text-link,
+.pirate-site[data-theme="pixel-frontier"] .site-footer .retro-stamp {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-topline,
+.pirate-site[data-theme="pirate"] .portrait-sheet figcaption {
+  color: #1d2541;
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-label {
+  border: 2px solid #f0c67b;
+  background: #101f52;
+  color: #f5e9c7;
+  font-size: 10px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-side-note {
+  color: #f5e9c7;
+  font-size: 11px;
+  text-shadow: 1px 1px #101f52;
+}
+
+.pirate-site[data-theme="pirate"] .hero-index-mark {
+  color: #f5e9c7;
+  text-shadow: 2px 2px #101f52;
+}
+
+.pirate-site[data-theme="pirate"] .hero-index .index-number {
+  color: #f5e9c7;
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-sheet figcaption a {
+  color: #1d2541;
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .portrait-topline,
+.pirate-site[data-theme="pixel-frontier"] .portrait-sheet figcaption {
+  color: #e0dccb;
+  font-size: 11px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .portrait-label {
+  border: 2px solid #73765e;
+  background: #b7a16d;
+  color: #202b2d;
+  font-size: 10px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .portrait-side-note {
+  color: #e0dccb;
+  font-size: 11px;
+  text-shadow: 1px 1px #172220;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-index-mark {
+  border: 2px solid #73765e;
+  background: rgba(35, 49, 47, 0.96);
+  color: #e0dccb;
+  font-size: 18px;
+  padding: 2px 5px;
+  text-shadow: 2px 2px #172220;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-index .index-number,
+.pirate-site[data-theme="pixel-frontier"] .portrait-sheet figcaption a {
+  color: #e0dccb;
+  font-size: 11px;
 }

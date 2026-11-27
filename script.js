@@ -1,12 +1,15 @@
 const themes = [
   { id: "pirate", name: "Pirate waters" },
   { id: "medieval", name: "Moonlit realms" },
-  { id: "cyberpunk", name: "Cyberpunk" }
+  { id: "cyberpunk", name: "Cyberpunk" },
+  { id: "pixel-frontier", name: "Pixel Frontier" }
 ];
 const themeStorageKey = "akaviri-portfolio-theme";
 const themeJarClickedKey = "akaviri-portfolio-theme-jar-clicked";
+const themeJarIntroKey = "akaviri-portfolio-theme-jar-intro-seen";
 const storedTheme = localStorage.getItem(themeStorageKey);
 const themeJarWasClicked = localStorage.getItem(themeJarClickedKey) === "true";
+const themeJarIntroWasSeen = localStorage.getItem(themeJarIntroKey) === "true";
 const activeTheme = themes.some((theme) => theme.id === storedTheme) ? storedTheme : themes[0].id;
 
 function updateThemeCopy(themeId) {
@@ -41,7 +44,9 @@ function updateThemeCopy(themeId) {
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) {
-    themeColor.content = themeId === "cyberpunk" ? "#080c10" : themeId === "medieval" ? "#111a24" : "#173a8b";
+    themeColor.content = themeId === "cyberpunk"
+      ? "#080c10"
+      : themeId === "medieval" ? "#111a24" : themeId === "pixel-frontier" ? "#6588a2" : "#173a8b";
   }
 }
 
@@ -50,6 +55,9 @@ updateThemeCopy(activeTheme);
 
 const themeButton = document.createElement("button");
 themeButton.className = "theme-jar";
+if (!themeJarIntroWasSeen) {
+  themeButton.classList.add("theme-jar--intro-pending");
+}
 if (themeJarWasClicked) {
   themeButton.classList.add("theme-jar--clicked");
 }
@@ -294,6 +302,25 @@ themeButton.addEventListener("click", () => {
 
   applyTheme(nextTheme);
 });
+
+if (!themeJarIntroWasSeen) {
+  window.setTimeout(() => {
+    localStorage.setItem(themeJarIntroKey, "true");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      themeButton.classList.remove("theme-jar--intro-pending");
+      return;
+    }
+
+    themeButton.addEventListener("animationend", (event) => {
+      if (event.target === themeButton && event.animationName === "jar-power-up") {
+        themeButton.classList.remove("theme-jar--entering");
+      }
+    });
+    themeButton.classList.remove("theme-jar--intro-pending");
+    themeButton.classList.add("theme-jar--entering");
+  }, 10000);
+}
 
 const shipCount = 2 + Math.floor(Math.random() * 2);
 const ships = [];
