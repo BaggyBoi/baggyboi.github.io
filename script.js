@@ -4,7 +4,9 @@ const themes = [
   { id: "cyberpunk", name: "Cyberpunk" }
 ];
 const themeStorageKey = "akaviri-portfolio-theme";
+const themeJarClickedKey = "akaviri-portfolio-theme-jar-clicked";
 const storedTheme = localStorage.getItem(themeStorageKey);
+const themeJarWasClicked = localStorage.getItem(themeJarClickedKey) === "true";
 const activeTheme = themes.some((theme) => theme.id === storedTheme) ? storedTheme : themes[0].id;
 
 function updateThemeCopy(themeId) {
@@ -48,6 +50,9 @@ updateThemeCopy(activeTheme);
 
 const themeButton = document.createElement("button");
 themeButton.className = "theme-jar";
+if (themeJarWasClicked) {
+  themeButton.classList.add("theme-jar--clicked");
+}
 themeButton.type = "button";
 themeButton.innerHTML = '<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M17 5h14v6l4 4v4l4 5v21c0 4-3 7-7 7H16c-4 0-7-3-7-7V24l5-5v-4l3-4z" fill="#d2c3a6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 19h16M14 31c6-3 14 3 21 0v12c0 2-2 4-4 4H17c-2 0-3-2-3-4z" fill="#597c91" stroke="currentColor" stroke-width="2"/><path d="M19 6h10M17 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m23 29 1.6 3.2 3.5.5-2.5 2.4.6 3.5-3.2-1.7-3.1 1.7.6-3.5-2.6-2.4 3.6-.5z" fill="#eee5cf"/></svg>';
 themeButton.setAttribute("aria-label", "Change theme");
@@ -268,6 +273,9 @@ function applyTheme(nextTheme) {
 }
 
 themeButton.addEventListener("click", () => {
+  localStorage.setItem(themeJarClickedKey, "true");
+  themeButton.classList.add("theme-jar--clicked");
+
   const currentIndex = themes.findIndex((theme) => theme.id === document.body.dataset.theme);
   const nextTheme = themes[(currentIndex + 1) % themes.length];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

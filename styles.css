@@ -3484,7 +3484,11 @@ h2 em,
   color: #e6d9bb;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(210, 195, 166, 0.16);
   cursor: pointer;
-  animation: jar-restless 13s ease-in-out infinite;
+  animation: jar-vibrate 2.4s ease-in-out infinite;
+}
+
+.theme-jar--clicked {
+  animation-duration: 10s;
 }
 
 .theme-jar svg {
@@ -3551,11 +3555,14 @@ h2 em,
   filter: drop-shadow(0 8px 18px rgba(5, 11, 18, 0.58));
 }
 
-@keyframes jar-restless {
-  0%, 92%, 94%, 96%, 98%, 100% { transform: rotate(0); }
-  92.5%, 96.5% { transform: rotate(-8deg); }
-  93%, 97% { transform: rotate(7deg); }
-  93.5%, 97.5% { transform: rotate(-4deg); }
+@keyframes jar-vibrate {
+  0%, 66%, 100% { transform: translateX(0) rotate(0) scale(1); }
+  68% { transform: translateX(-3px) rotate(-12deg) scale(1.08); }
+  70% { transform: translateX(3px) rotate(10deg) scale(1.08); }
+  72% { transform: translateX(-3px) rotate(-9deg) scale(1.06); }
+  74% { transform: translateX(3px) rotate(7deg) scale(1.04); }
+  76% { transform: translateX(-2px) rotate(-5deg) scale(1.02); }
+  78% { transform: translateX(0) rotate(0) scale(1); }
 }
 
 .theme-transition-space,
@@ -3658,11 +3665,11 @@ h2 em,
 
 @keyframes theme-scene-motion {
   0%, 24% { transform: perspective(1400px) translate(0, 0) rotateZ(0) rotateY(0); }
-  29% { transform: perspective(1400px) translate(-7.2px, 3.6px) rotateZ(-2.4deg) rotateY(0); }
-  34% { transform: perspective(1400px) translate(8.4px, -4.8px) rotateZ(2.4deg) rotateY(0); }
-  39% { transform: perspective(1400px) translate(-8.4px, -3.6px) rotateZ(-3deg) rotateY(0); }
-  44% { transform: perspective(1400px) translate(7.2px, 4.8px) rotateZ(2.4deg) rotateY(0); }
-  49% { transform: perspective(1400px) translate(-4.8px, 1.2px) rotateZ(-1.8deg) rotateY(0); }
+  29% { transform: perspective(1400px) translate(-24px, 12px) rotateZ(-20deg) rotateY(0); }
+  34% { transform: perspective(1400px) translate(28px, -18px) rotateZ(25deg) rotateY(0); }
+  39% { transform: perspective(1400px) translate(-28px, -12px) rotateZ(-25deg) rotateY(0); }
+  44% { transform: perspective(1400px) translate(24px, 16px) rotateZ(20deg) rotateY(0); }
+  49% { transform: perspective(1400px) translate(-16px, 4px) rotateZ(-12deg) rotateY(0); }
   54%, 58% { transform: perspective(1400px) translate(0, 0) rotateZ(0) rotateY(0); }
   64% { transform: perspective(1400px) translate(0, 0) rotateZ(0) rotateY(288deg); }
   70% { transform: perspective(1400px) translate(0, 0) rotateZ(0) rotateY(576deg); }
