@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 102">
+  <style>
+    @keyframes sea-swell {
+      to { stroke-dashoffset: -48; }
+    }
+    .wave-line { animation: sea-swell 4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-line { animation: none; }
+    }
+  </style>
+  <path d="M20 65q18-10 37-3l141-2-22 26q-7 10-20 10H52q-17-2-23-15z" fill="#632e2a" stroke="#211f30" stroke-width="5"/>
+  <path d="m31 70 153-2m-142 12 132 1m-118 11 109 1" fill="none" stroke="#d17a43" stroke-width="4"/>
+  <path d="M40 77h12m18 0h10m20 1h9m18 0h10m18 1h10m18 0h8M52 88h13m19 0h12m18 1h11m19 0h13m17 0h8" stroke="#f0c66f" stroke-width="2" stroke-linecap="round"/>
+  <path d="M104 9v54m-4-48q-25 15-37 34h40z" fill="#f0d484" stroke="#452b2a" stroke-width="3"/>
+  <path d="M110 19q24 12 39 31h-39z" fill="#d55b42" stroke="#452b2a" stroke-width="3"/>
+  <path d="M95 27 72 47h22zm22 2 22 17h-22z" fill="#4a8f91" opacity=".76"/>
+  <path d="M104 8V2l8 5-8 4z" fill="#d84e38" stroke="#542f2a" stroke-width="2"/>
+  <path d="M26 61q8-10 16 0m-6-4 3 4 4-3M186 61l7-6 7 6m-8 1 4-3 5 4" fill="none" stroke="#edcd72" stroke-width="2"/>
+  <path class="wave-line" d="M4 88q13-9 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0" fill="none" stroke="#e1d09a" stroke-width="3" stroke-linecap="round" stroke-dasharray="38 10"/>
+  <path d="m51 37 4 4m-3-7 7 2m99 15 6-2m-5 6 8 1" stroke="#f8e7ae" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="57" cy="81" r="3" fill="#292c36"/><circle cx="82" cy="82" r="3" fill="#292c36"/>
+  <circle cx="57" cy="81" r="1.2" fill="#e8c66d"/><circle cx="82" cy="82" r="1.2" fill="#e8c66d"/>
+</svg>

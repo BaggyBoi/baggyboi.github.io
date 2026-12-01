@@ -13,24 +13,26 @@ const themeJarIntroWasSeen = localStorage.getItem(themeJarIntroKey) === "true";
 const activeTheme = themes.some((theme) => theme.id === storedTheme) ? storedTheme : themes[0].id;
 
 function updateThemeCopy(themeId) {
-  const textAttribute = themeId === "medieval" ? "data-medieval-text" : "data-pirate-text";
-  for (const element of document.querySelectorAll("[data-pirate-text][data-medieval-text]")) {
-    const cyberpunkText = themeId === "cyberpunk" ? element.getAttribute("data-cyberpunk-text") : null;
-    element.textContent = cyberpunkText ?? element.getAttribute(textAttribute);
+  const textAttribute = `data-${themeId}-text`;
+  for (const element of document.querySelectorAll("[data-pirate-text]")) {
+    const themedText = element.getAttribute(textAttribute);
+    element.textContent = themedText ?? element.getAttribute("data-pirate-text");
   }
 
-  const labelAttribute = themeId === "medieval" ? "data-medieval-aria-label" : "data-pirate-aria-label";
-  for (const element of document.querySelectorAll("[data-pirate-aria-label][data-medieval-aria-label]")) {
-    const cyberpunkLabel = themeId === "cyberpunk" ? element.getAttribute("data-cyberpunk-aria-label") : null;
-    element.setAttribute("aria-label", cyberpunkLabel ?? element.getAttribute(labelAttribute));
+  const labelAttribute = `data-${themeId}-aria-label`;
+  for (const element of document.querySelectorAll("[data-pirate-aria-label]")) {
+    const themedLabel = element.getAttribute(labelAttribute);
+    element.setAttribute("aria-label", themedLabel ?? element.getAttribute("data-pirate-aria-label"));
   }
 
   const combatLog = document.querySelector("[data-combat-log]");
   if (combatLog) {
-    const opponentNames = ["Pirate Captain", "Dragon", "Neon Sentinel"];
+    const opponentNames = ["Pirate Captain", "Dragon", "Neon Sentinel", "Cave Slime"];
     const nextName = themeId === "medieval"
       ? "Dragon"
-      : themeId === "cyberpunk" ? "Neon Sentinel" : "Pirate Captain";
+      : themeId === "cyberpunk"
+        ? "Neon Sentinel"
+        : themeId === "pixel-frontier" ? "Cave Slime" : "Pirate Captain";
     for (const line of combatLog.querySelectorAll("p")) {
       for (const node of line.childNodes) {
         if (node.nodeType === Node.TEXT_NODE) {
@@ -322,11 +324,12 @@ if (!themeJarIntroWasSeen) {
   }, 10000);
 }
 
+const scriptBaseUrl = new URL(".", document.currentScript?.src || window.location.href);
 const shipCount = 2 + Math.floor(Math.random() * 2);
 const ships = [];
 const fantasyFigures = [
-  { src: "assets/sword-knight.svg", className: "fantasy-figure fantasy-knight", width: 122, left: 0.13, top: 0.28, ratio: 160 / 120 },
-  { src: "assets/dragon.svg", className: "fantasy-figure fantasy-dragon", width: 190, left: 0.7, top: 0.63, ratio: 140 / 200 }
+  { src: new URL("assets/sword-knight.svg", scriptBaseUrl).href, className: "fantasy-figure fantasy-knight", width: 122, left: 0.13, top: 0.28, ratio: 160 / 120 },
+  { src: new URL("assets/dragon.svg", scriptBaseUrl).href, className: "fantasy-figure fantasy-dragon", width: 190, left: 0.7, top: 0.63, ratio: 140 / 200 }
 ];
 const figureElements = fantasyFigures.map((figure) => {
   const image = document.createElement("img");
@@ -341,19 +344,19 @@ const figureElements = fantasyFigures.map((figure) => {
 for (let index = 0; index < shipCount; index += 1) {
   const ship = document.createElement("img");
   ship.className = "sea-ship";
-  ship.src = "assets/ship.svg";
+  ship.src = new URL("assets/ship2.svg", scriptBaseUrl).href;
   ship.alt = "";
   ship.setAttribute("aria-hidden", "true");
 
   const width = 90 + Math.random() * 70;
   const verticalBand = (index + Math.random()) / shipCount;
-  const horizontalPosition = Math.random();
   ship.style.width = `${width}px`;
   ship.style.opacity = String(0.42 + Math.random() * 0.2);
-  if (Math.random() < 0.5) {
-    ship.style.transform = "scaleX(-1)";
-  }
-  ships.push({ element: ship, width, verticalBand, horizontalPosition });
+  ship.style.animationDuration = `${90 + Math.random() * 50}s`;
+  ship.style.animationDelay = `${-Math.random() * 130}s`;
+  ship.style.animationDirection = Math.random() < 0.5 ? "normal" : "reverse";
+  ship.style.setProperty("--ship-flip", Math.random() < 0.5 ? "-1" : "1");
+  ships.push({ element: ship, width, verticalBand });
   document.body.append(ship);
 }
 
@@ -362,10 +365,9 @@ function positionShips() {
   const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
 
   for (const ship of ships) {
-    const height = ship.width * 76 / 180;
-    const maxLeft = Math.max(0, pageWidth - ship.width);
+    const height = ship.width * 102 / 220;
     const maxTop = Math.max(0, pageHeight - height);
-    ship.element.style.left = `${ship.horizontalPosition * maxLeft}px`;
+    ship.element.style.left = "0";
     ship.element.style.top = `${ship.verticalBand * maxTop}px`;
   }
 
@@ -381,6 +383,36 @@ function positionShips() {
 positionShips();
 window.addEventListener("load", positionShips, { once: true });
 window.addEventListener("resize", positionShips);
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const projectShip = event.target.closest('.pirate-site[data-theme="pirate"] .project-row');
+  if (
+    !(projectShip instanceof HTMLAnchorElement)
+    || event.defaultPrevented
+    || event.button !== 0
+    || event.metaKey
+    || event.ctrlKey
+    || event.shiftKey
+    || event.altKey
+    || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  if (projectShip.classList.contains("project-row--sailing-away")) {
+    return;
+  }
+
+  projectShip.classList.add("project-row--sailing-away");
+  window.setTimeout(() => {
+    window.location.assign(projectShip.href);
+  }, 500);
+});
 
 const game = document.querySelector("[data-game]");
 
@@ -405,7 +437,10 @@ if (game) {
     if (document.body.dataset.theme === "medieval") {
       return "The Dragon";
     }
-    return document.body.dataset.theme === "cyberpunk" ? "The Neon Sentinel" : "The Pirate Captain";
+    if (document.body.dataset.theme === "cyberpunk") {
+      return "The Neon Sentinel";
+    }
+    return document.body.dataset.theme === "pixel-frontier" ? "The Cave Slime" : "The Pirate Captain";
   }
 
   function writeLog(message, kind = "") {

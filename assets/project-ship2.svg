@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210">
+  <defs>
+    <linearGradient id="hull" x2="0" y2="1">
+      <stop stop-color="#a96c3d"/>
+      <stop offset=".48" stop-color="#754329"/>
+      <stop offset="1" stop-color="#412b24"/>
+    </linearGradient>
+    <linearGradient id="sail" x2=".8" y2="1">
+      <stop stop-color="#f4e3b2"/>
+      <stop offset=".72" stop-color="#d8c17d"/>
+      <stop offset="1" stop-color="#b99757"/>
+    </linearGradient>
+    <pattern id="planks" width="87" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 2h79M17 15h67M3 27h80" fill="none" stroke="#e0b766" stroke-width="2" opacity=".52"/>
+      <path d="m13 7 4 2m47 10 5 2" stroke="#38271f" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes sea-swell {
+      to { stroke-dashoffset: -48; }
+    }
+    .wave-line { animation: sea-swell 4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-line { animation: none; }
+    }
+  </style>
+  <path d="M36 97q28-20 70-12l975 3q56-4 90-35l-13 48q-7 70-68 82H142q-61-9-83-86z" fill="url(#hull)" stroke="#261f20" stroke-width="9"/>
+  <path d="M64 101q33-13 72-8l973 4q27-1 50-16l-6 20q-7 57-63 68H144q-49-9-68-68z" fill="url(#planks)" stroke="#d9b25f" stroke-width="4"/>
+  <path d="M84 94q36-29 70-23l17 21m815 4 58-19q51-3 79-31" fill="none" stroke="#e2c36e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M271 22v77m-5-69q-70 13-102 59h103z" fill="url(#sail)" stroke="#432e25" stroke-width="5"/>
+  <path d="M280 35q55 8 91 53h-91z" fill="#bd5740" stroke="#432e25" stroke-width="5"/>
+  <path d="M644 13v85m-6-77q-78 12-111 67h113z" fill="#e8d18c" stroke="#432e25" stroke-width="5"/>
+  <path d="M654 29q64 7 99 59h-99z" fill="#789c8d" stroke="#432e25" stroke-width="5"/>
+  <path d="M1015 46v54m-5-48q-44 10-68 40h72z" fill="#e9d39a" stroke="#432e25" stroke-width="4"/>
+  <path d="M1023 56q43 5 67 40h-67z" fill="#ba5540" stroke="#432e25" stroke-width="4"/>
+  <path d="M270 19V6l18 9-18 9m373-12V1l20 12-20 11m371 19V27l17 9-17 10" fill="#c94c37" stroke="#432e25" stroke-width="3"/>
+  <path d="M225 33q-48 18-65 49m114-58 9 70m327-50q-48 18-76 48m124-69 7 70m332-35q-28 13-43 34m82-50 5 50" fill="none" stroke="#f1dfaa" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M128 128h970M143 149h923m-866 20h809" fill="none" stroke="#e2ba68" stroke-width="3" opacity=".8"/>
+  <g fill="#1e2529" stroke="#edce77" stroke-width="3">
+    <circle cx="167" cy="134" r="8"/><circle cx="220" cy="136" r="8"/><circle cx="1114" cy="128" r="8"/>
+    <circle cx="1048" cy="131" r="8"/><circle cx="295" cy="138" r="7"/><circle cx="365" cy="139" r="7"/>
+  </g>
+  <path class="wave-line" d="M15 180q34-25 68 0t68 0 68 0 68 0m690 0q34-25 68 0t68 0 68 0" fill="none" stroke="#8dc4ba" stroke-width="5" stroke-linecap="round" stroke-dasharray="38 10"/>
+  <path d="m71 121 8-13 8 13-8 12zm1081 17 6-11 7 11-7 11z" fill="#f3dc88" stroke="#472e23" stroke-width="2"/>
+</svg>

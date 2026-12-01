@@ -8197,3 +8197,8 @@ Completed with input: {
   "timeoutMs": 30000,
   "code": "const origin='file:///C:/Users/akavirikatana/Documents/reposessions/baggyboi.github.io/';const saved=await page.evaluate(()=>({theme:localStorage.getItem('akaviri-portfolio-theme'),intro:localStorage.getItem('akaviri-portfolio-theme-jar-intro-seen'),clicked:localStorage.getItem('akaviri-portfolio-theme-jar-clicked'),w:innerWidth,h:innerHeight,url:location.href}));const out={};try{await page.evaluate(()=>localStorage.setItem('akaviri-portfolio-theme-jar-intro-seen','true'));for(const theme of ['pirate','pixel-frontier']){await page.evaluate(t=>localStorage.setItem('akaviri-portfolio-theme',t),theme);await page.goto(origin+'index.html',{waitUntil:'domcontentloaded'});out[theme]=await page.evaluate(()=>['.portrait-topline','.portrait-label','.portrait-side-note','.hero-index-mark','.hero-index .index-number','.portrait-sheet figcaption a'].map(s=>{const e=document.querySelector(s),c=getComputedStyle(e);return{s,font:c.fontSize,color:c.color,bg:c.backgroundColor,border:c.borderColor}}))}}finally{await page.evaluate(s=>{for(const[k,v]of[['akaviri-portfolio-theme',s.theme],['akaviri-portfolio-theme-jar-intro-seen',s.intro],['akaviri-portfolio-theme-jar-clicked',s.clicked]])v===null?localStorage.removeItem(k):localStorage.setItem(k,v)},saved);await page.setViewportSize({width:saved.w,height:saved.h});await page.goto(saved.url,{waitUntil:'domcontentloaded'})}return out;"
 }
+
+
+for designs:
+
+for tools https://www.instagram.com/reel/DeZzNXlTELF/?hvrq=MWU4Z20weXU2YnFx

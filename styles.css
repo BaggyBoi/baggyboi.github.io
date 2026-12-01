@@ -1,3 +1,7 @@
+html {
+  overflow-x: clip;
+}
+
 :root {
   color-scheme: light;
   --paper: #e9e5d7;
@@ -3460,11 +3464,22 @@ h2 em,
   max-width: min(160px, 32vw);
   height: auto;
   pointer-events: none;
+  animation: ship-crossing 120s linear infinite;
+  will-change: transform;
 }
 
 @keyframes current-drift {
   to {
     background-position: 160px 96px;
+  }
+}
+
+@keyframes ship-crossing {
+  from {
+    transform: translate3d(-180px, 0, 0) scaleX(var(--ship-flip, 1));
+  }
+  to {
+    transform: translate3d(calc(100vw + 180px), 0, 0) scaleX(var(--ship-flip, 1));
   }
 }
 
@@ -4184,7 +4199,7 @@ h2 em,
   text-align: center;
 }
 
-.pirate-site[data-theme="medieval"] .course-number {
+.pirate-site[data-theme="medieval"] .course-card .course-number {
   display: grid;
   width: 46px;
   height: 46px;
@@ -6653,7 +6668,7 @@ h2 em,
   color: #202f34;
   font-family: var(--display);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.2;
   text-shadow: 2px 2px 0 rgba(190, 195, 177, 0.52);
 }
 
@@ -6984,14 +6999,20 @@ h2 em,
   font-size: 12px;
 }
 
-.pirate-site[data-theme="pirate"] .text-link,
-.pirate-site[data-theme="pirate"] .site-footer .retro-stamp {
+.pirate-site[data-theme="pirate"] .text-link {
   font-size: 13px;
 }
 
 .pirate-site[data-theme="pirate"] .project-name small,
 .pirate-site[data-theme="pirate"] .site-footer .retro-stamp {
   font-size: 11px;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 22px;
 }
 
 .pirate-site[data-theme="pirate"] .course-card-copy > p:not(.eyebrow),
@@ -7050,6 +7071,57 @@ h2 em,
   font-size: 11px;
 }
 
+/* Keep the Pirate and Pixel Frontier themes readable over their artwork. */
+.pirate-site[data-theme="pirate"] .portrait-topline,
+.pirate-site[data-theme="pirate"] .portrait-sheet figcaption,
+.pirate-site[data-theme="pirate"] .portrait-side-note,
+.pirate-site[data-theme="pirate"] .project-name small,
+.pirate-site[data-theme="pirate"] .facts-strip small,
+.pirate-site[data-theme="pirate"] .fact-label,
+.pirate-site[data-theme="pirate"] .shelf-count,
+.pirate-site[data-theme="pirate"] .site-footer .retro-stamp {
+  color: #fff3d4;
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="pirate"] .hero-intro,
+.pirate-site[data-theme="pirate"] .about-copy,
+.pirate-site[data-theme="pirate"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pirate"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .project-blurb,
+.pirate-site[data-theme="pirate"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .about-colophon p {
+  color: #fff3d4;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .portrait-topline,
+.pirate-site[data-theme="pixel-frontier"] .portrait-sheet figcaption,
+.pirate-site[data-theme="pixel-frontier"] .portrait-side-note,
+.pirate-site[data-theme="pixel-frontier"] .project-name small,
+.pirate-site[data-theme="pixel-frontier"] .facts-strip small,
+.pirate-site[data-theme="pixel-frontier"] .fact-label,
+.pirate-site[data-theme="pixel-frontier"] .shelf-count,
+.pirate-site[data-theme="pixel-frontier"] .site-footer .retro-stamp {
+  color: #f0ead4;
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-intro,
+.pirate-site[data-theme="pixel-frontier"] .about-copy,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pixel-frontier"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pixel-frontier"] .project-blurb,
+.pirate-site[data-theme="pixel-frontier"] .course-card p,
+.pirate-site[data-theme="pixel-frontier"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pixel-frontier"] .about-colophon p {
+  color: #f0ead4;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
 .pirate-site[data-theme="pixel-frontier"] .portrait-label {
   border: 2px solid #73765e;
   background: #b7a16d;
@@ -7076,4 +7148,1493 @@ h2 em,
 .pirate-site[data-theme="pixel-frontier"] .portrait-sheet figcaption a {
   color: #e0dccb;
   font-size: 11px;
+}
+
+.pirate-site[data-theme] h1 em,
+.pirate-site[data-theme] h2 em {
+  color: inherit;
+  font-style: normal;
+}
+
+.pirate-site[data-theme="cyberpunk"] .projects-intro,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro {
+  row-gap: 22px;
+}
+
+.course-grid {
+  margin-top: 24px;
+}
+
+/* Pirate theme: physical ship, chart, and captain's-quarters objects */
+.pirate-site[data-theme="pirate"] {
+  --pirate-ink: #4b3023;
+  --pirate-paper: #f2e3bd;
+  --pirate-sea: #3b4d5b;
+  --pirate-brass: #c2a05d;
+  --pirate-rust: #a84f37;
+  --pirate-wood-dark: var(--pirate-ink);
+  --pirate-wood: var(--pirate-ink);
+  --pirate-parchment: var(--pirate-paper);
+  --pirate-rope: var(--pirate-brass);
+  --ink: var(--pirate-ink);
+  --ink-soft: var(--pirate-ink);
+  --paper: var(--pirate-paper);
+  --paper-light: var(--pirate-paper);
+  --rule: var(--pirate-brass);
+  --orange: var(--pirate-rust);
+  --acid: var(--pirate-brass);
+  --blue: var(--pirate-brass);
+  background-color: var(--pirate-sea);
+  background-image: url("assets/sea-tile.svg");
+  background-repeat: repeat;
+  background-position: 0 0;
+  background-size: auto;
+  animation: none;
+  overflow-x: clip;
+}
+
+.pirate-site[data-theme="pirate"] .site-header {
+  min-height: 88px;
+  border: 0;
+  border-bottom: 5px ridge var(--pirate-brass);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 18%, rgba(0, 0, 0, 0.16) 45%, transparent 72%),
+    repeating-linear-gradient(90deg, #2a2a23 0 34px, #343126 34px 38px, #24251f 38px 72px);
+  box-shadow: 0 8px 18px rgba(2, 17, 22, 0.48);
+}
+
+.pirate-site[data-theme="pirate"] .brand-mark {
+  border: 3px double #f0d58b;
+  background:
+    radial-gradient(circle at 38% 32%, #eedc9a 0 8%, transparent 9%),
+    radial-gradient(circle, #b08a43 0 58%, #71562f 59% 67%, #d1b56e 68% 78%, #604827 79%);
+  box-shadow: inset 0 0 0 3px #735730, 0 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+.pirate-site[data-theme="pirate"] .github-link,
+.pirate-site[data-theme="pirate"] .action-button {
+  border: 2px outset #dfbd72;
+  border-radius: 3px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 30%),
+    #5d4930;
+  box-shadow: inset 0 0 0 2px #35291d, 0 4px 0 #30271d, 0 7px 9px rgba(0, 0, 0, 0.28);
+  color: #fff1c4;
+  text-shadow: 1px 1px #2b2118;
+}
+
+.pirate-site[data-theme="pirate"] .github-link:active,
+.pirate-site[data-theme="pirate"] .action-button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 2px #35291d, 0 1px 0 #30271d;
+}
+
+.pirate-site[data-theme="pirate"] .sea-ticker {
+  border: 4px ridge var(--pirate-brass);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05), transparent 35%),
+    repeating-linear-gradient(90deg, #29312b 0 18px, #34372f 18px 21px);
+  box-shadow: inset 0 0 0 3px #171e19, 0 5px 9px rgba(0, 0, 0, 0.38);
+}
+
+.pirate-site[data-theme="pirate"] .ticker-label {
+  border: 2px outset #d1a85d;
+  background: #8d5037;
+  box-shadow: 0 2px 0 #4e2d22;
+  text-shadow: 1px 1px #51281d;
+}
+
+.pirate-site[data-theme="pirate"] .hero,
+.pirate-site[data-theme="pirate"] .work-section,
+.pirate-site[data-theme="pirate"] .statement-band,
+.pirate-site[data-theme="pirate"] .interior-page {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy,
+.pirate-site[data-theme="pirate"] .about-intro,
+.pirate-site[data-theme="pirate"] .projects-intro,
+.pirate-site[data-theme="pirate"] .play-heading,
+.pirate-site[data-theme="pirate"] .section-heading,
+.pirate-site[data-theme="pirate"] .shelf-heading,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .statement-inner,
+.pirate-site[data-theme="pirate"] .about-colophon,
+.pirate-site[data-theme="pirate"] .facts-strip {
+  border: 3px double #7e653c;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.22), transparent 16%),
+    radial-gradient(circle at 82% 70%, rgba(105, 78, 40, 0.12), transparent 22%),
+    linear-gradient(135deg, #eadba9, #d1b977);
+  box-shadow:
+    inset 0 0 0 7px rgba(111, 85, 45, 0.12),
+    inset 0 0 18px rgba(91, 65, 31, 0.24),
+    7px 8px 0 rgba(28, 37, 31, 0.72),
+    10px 13px 18px rgba(0, 0, 0, 0.28);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy h1,
+.pirate-site[data-theme="pirate"] .about-intro h1,
+.pirate-site[data-theme="pirate"] .projects-intro h1,
+.pirate-site[data-theme="pirate"] .section-heading h2,
+.pirate-site[data-theme="pirate"] .shelf-heading h2,
+.pirate-site[data-theme="pirate"] .play-heading h2,
+.pirate-site[data-theme="pirate"] .statement {
+  color: var(--pirate-ink);
+  text-shadow: 1px 1px 0 rgba(255, 245, 196, 0.7);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy h1 em,
+.pirate-site[data-theme="pirate"] .about-intro h1 em,
+.pirate-site[data-theme="pirate"] .projects-intro h1 em,
+.pirate-site[data-theme="pirate"] .section-heading h2 em,
+.pirate-site[data-theme="pirate"] .shelf-heading h2 em,
+.pirate-site[data-theme="pirate"] .play-heading h2 em,
+.pirate-site[data-theme="pirate"] .statement em {
+  color: #995137;
+  text-shadow: 1px 1px 0 #f5df9e;
+}
+
+.pirate-site[data-theme="pirate"] .hero-intro,
+.pirate-site[data-theme="pirate"] .about-copy,
+.pirate-site[data-theme="pirate"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pirate"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .project-blurb,
+.pirate-site[data-theme="pirate"] .about-colophon p {
+  color: #38473f;
+  text-shadow: 0 1px rgba(255, 250, 215, 0.75);
+}
+
+.pirate-site[data-theme="pirate"] .eyebrow,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .shelf-count,
+.pirate-site[data-theme="pirate"] .fact-label,
+.pirate-site[data-theme="pirate"] .facts-strip small {
+  color: #4f573f;
+}
+
+.pirate-site[data-theme="pirate"] .issue-tag,
+.pirate-site[data-theme="pirate"] .index-stamp {
+  border: 2px outset #dfc16f;
+  background: #8f5039;
+  box-shadow: inset 0 0 0 2px #65402e, 0 3px 4px rgba(60, 43, 25, 0.28);
+  color: #fff0bd;
+  text-shadow: 1px 1px #51281d;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-sheet {
+  border: 8px ridge #8c7241;
+  background:
+    repeating-linear-gradient(90deg, #5b4931 0 22px, #685238 22px 26px, #4b3d2b 26px 48px);
+  box-shadow:
+    inset 0 0 0 4px #c2a45f,
+    12px 14px 0 #1b2d2d,
+    14px 18px 16px rgba(0, 0, 0, 0.42);
+  transform: rotate(1.5deg);
+}
+
+.pirate-site[data-theme="pirate"] .portrait-frame {
+  border: 7px ridge #b19454;
+  border-radius: 50%;
+  background: #1a3032;
+  box-shadow: inset 0 0 18px #07171a, 0 4px 7px rgba(0, 0, 0, 0.48);
+}
+
+.pirate-site[data-theme="pirate"] .portrait-frame::after {
+  border: 3px double rgba(242, 221, 164, 0.82);
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px rgba(5, 20, 23, 0.85);
+}
+
+.pirate-site[data-theme="pirate"] .portrait-label {
+  border: 3px double #f1d78e;
+  background:
+    radial-gradient(circle at 35% 30%, #dccb91 0 7%, transparent 8%),
+    #80643a;
+  box-shadow: inset 0 0 0 3px #59472e, 0 3px 5px #1f261f;
+  color: #fff1c4;
+}
+
+.pirate-site[data-theme="pirate"] .project-row {
+  position: relative;
+  min-height: 190px;
+  grid-template-columns: 48px minmax(170px, 0.8fr) minmax(220px, 1fr) 28px;
+  align-items: end;
+  gap: 18px;
+  padding: 24px 52px 44px 66px;
+  border: 0;
+  background: url("assets/project-ship2.svg") center / 100% 100% no-repeat;
+  box-shadow: none;
+  color: #fff1c4;
+  text-shadow: 1px 2px #2c201c;
+  transition: filter 180ms ease;
+}
+
+.pirate-site[data-theme="pirate"] .project-row:hover {
+  background: url("assets/project-ship2.svg") center / 100% 100% no-repeat;
+  filter: brightness(1.12) saturate(1.12);
+  transform: translateY(-3px);
+}
+
+.pirate-site[data-theme="pirate"] .project-row--sailing-away {
+  z-index: 3;
+  pointer-events: none;
+  animation: cargo-ship-departure 500ms cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+.pirate-site[data-theme="pirate"] .project-name,
+.pirate-site[data-theme="pirate"] .project-name small,
+.pirate-site[data-theme="pirate"] .project-blurb,
+.pirate-site[data-theme="pirate"] .project-num,
+.pirate-site[data-theme="pirate"] .row-arrow {
+  color: #fff1c4;
+  text-shadow: 1px 2px #2c201c, 0 0 5px #34241d;
+}
+
+.pirate-site[data-theme="pirate"] .project-name {
+  font-size: clamp(20px, 2.8vw, 29px);
+}
+
+.pirate-site[data-theme="pirate"] .project-name small {
+  color: #f0d99e;
+}
+
+.pirate-site[data-theme="pirate"] .project-blurb {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.pirate-site[data-theme="pirate"] .course-number {
+  color: #8e3f31;
+  text-shadow: 1px 1px #fff0c4;
+}
+
+.pirate-site[data-theme="pirate"] .course-card-copy {
+  position: relative;
+  padding: 12px;
+  background: rgba(248, 238, 200, 0.93);
+  box-shadow: inset 0 0 0 2px rgba(139, 109, 59, 0.18);
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-intro h3 {
+  color: #26342f;
+  text-shadow: 1px 1px rgba(255, 246, 210, 0.8);
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-help,
+.pirate-site[data-theme="pirate"] .browser-game-intro .eyebrow,
+.pirate-site[data-theme="pirate"] .browser-game-external {
+  color: #35443b;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-external {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-launch {
+  border: 3px outset #f0cc70;
+  background: linear-gradient(145deg, #d76a43, #a43c2e 68%, #7d3327);
+  box-shadow: inset 0 0 0 2px #6b3027, 0 5px 0 #5c3022;
+  color: #fff5d5;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 1px 1px #54271f;
+  text-transform: uppercase;
+  animation: pirate-browser-launch-pulse 2.2s ease-in-out infinite;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-launch:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-launch:focus-visible {
+  outline: 3px solid #253b37;
+  outline-offset: 4px;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-heading .eyebrow {
+  color: #f0d17f;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-player-form label,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-rank {
+  color: #f0d17f;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-score {
+  color: #ffe59a;
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-heading h4,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-heading > p,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-status,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-empty {
+  color: #fff0c7;
+}
+
+@keyframes pirate-browser-launch-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px #6b3027, 0 5px 0 #5c3022, 0 0 0 0 rgba(198, 74, 45, 0.5);
+  }
+
+  50% {
+    box-shadow: inset 0 0 0 2px #6b3027, 0 5px 0 #5c3022, 0 0 0 9px rgba(198, 74, 45, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pirate-site[data-theme="pirate"] .browser-game-launch {
+    animation: none;
+  }
+}
+
+@keyframes cargo-ship-departure {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(1);
+  }
+
+  68% {
+    opacity: 1;
+    transform: translate(42vw, -16px) rotate(5deg) scale(0.94);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(120vw, 12px) rotate(11deg) scale(0.82);
+  }
+}
+
+@media (max-width: 760px) {
+  .pirate-site[data-theme="pirate"] .project-row {
+    min-height: 210px;
+    grid-template-columns: 34px minmax(0, 1fr) 22px;
+    align-items: end;
+    gap: 12px;
+    padding: 34px 34px 42px 38px;
+    background-size: 100% 100%;
+  }
+
+  .pirate-site[data-theme="pirate"] .project-row .project-blurb {
+    grid-column: 2;
+  }
+
+  .pirate-site[data-theme="pirate"] .project-row .row-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .pirate-site[data-theme="pirate"] .project-name {
+    font-size: 22px;
+  }
+
+  .pirate-site[data-theme="pirate"] .project-blurb {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pirate-site[data-theme="pirate"] .project-row--sailing-away {
+    animation: none;
+  }
+}
+
+.pirate-site[data-theme="pirate"] .project-name,
+.pirate-site[data-theme="pirate"] .course-card h3,
+.pirate-site[data-theme="pirate"] .github-project-copy h3 {
+  text-shadow: 1px 2px #17201c;
+}
+
+.pirate-site[data-theme="pirate"] .course-card,
+.pirate-site[data-theme="pirate"] .github-project-card,
+.pirate-site[data-theme="pirate"] .game-panel,
+.pirate-site[data-theme="pirate"] .browser-game,
+.pirate-site[data-theme="pirate"] .project-footnote {
+  border: 5px ridge #8e7544;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 20%, rgba(80, 55, 27, 0.12)),
+    #d8c485;
+  box-shadow:
+    inset 0 0 0 3px #b09a61,
+    inset 0 0 14px rgba(91, 65, 31, 0.28),
+    8px 9px 0 rgba(31, 42, 35, 0.66),
+    10px 12px 15px rgba(0, 0, 0, 0.28);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .course-card h3,
+.pirate-site[data-theme="pirate"] .course-card-copy,
+.pirate-site[data-theme="pirate"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .course-placeholder,
+.pirate-site[data-theme="pirate"] .project-footnote,
+.pirate-site[data-theme="pirate"] .project-footnote strong {
+  color: var(--pirate-ink);
+  text-shadow: 0 1px rgba(255, 245, 190, 0.65);
+}
+
+.pirate-site[data-theme="pirate"] .course-placeholder {
+  border: 2px dashed #76633d;
+  background: rgba(255, 245, 191, 0.25);
+  box-shadow: inset 0 0 8px rgba(91, 65, 31, 0.12);
+}
+
+.pirate-site[data-theme="pirate"] .github-shelf {
+  border: 7px ridge #806940;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 30%, rgba(0, 0, 0, 0.12)),
+    rgba(52, 59, 48, 0.84);
+  box-shadow: 9px 10px 0 #202922, 12px 14px 18px rgba(0, 0, 0, 0.38);
+}
+
+.pirate-site[data-theme="pirate"] .github-project-art {
+  border: 4px ridge #b79a58;
+  background: #ddd2a4;
+  box-shadow: inset 0 0 10px rgba(91, 65, 31, 0.28);
+}
+
+.pirate-site[data-theme="pirate"] .statement-seal {
+  border: 6px double #d8b76f;
+  background:
+    radial-gradient(circle at 38% 32%, #d8ba71 0 8%, transparent 9%),
+    #6c5435;
+  box-shadow: inset 0 0 0 4px #4c3b27, 0 5px 8px rgba(0, 0, 0, 0.42);
+  color: #fff1c4;
+  text-shadow: 1px 1px #3e3021;
+}
+
+.pirate-site[data-theme="pirate"] .index-stamp,
+.pirate-site[data-theme="pirate"] .colophon-mark {
+  border: 3px double #d2b875;
+  background: #70583a;
+  box-shadow: inset 0 0 0 2px #4d402c, 0 3px 5px rgba(0, 0, 0, 0.35);
+  color: #fff0bd;
+}
+
+.pirate-site[data-theme="pirate"] .theme-jar {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  padding: 0;
+  border: 4px double #ead18a;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #927344, #60492e 60%, #80633b);
+  box-shadow: inset 0 0 0 3px #5e4a2e, 0 5px 0 #463724, 0 8px 12px rgba(0, 0, 0, 0.5);
+  color: #fff0bd;
+}
+
+.pirate-site[data-theme="pirate"] .theme-jar svg {
+  width: 42px;
+  height: 50px;
+  margin: 0;
+  transform: none;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-sheet {
+  display: grid;
+  width: min(100%, 400px);
+  justify-self: center;
+  gap: 10px;
+  padding: 14px;
+  overflow: hidden;
+  border: 8px ridge #8c7241;
+  border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #5b4931 0 22px, #685238 22px 26px, #4b3d2b 26px 48px);
+  box-shadow: inset 0 0 0 4px #c2a45f, 10px 12px 0 #1b2d2d, 12px 16px 16px rgba(0, 0, 0, 0.42);
+  transform: none;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-topline,
+.pirate-site[data-theme="pirate"] .portrait-sheet figcaption {
+  position: static;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #fff3d4;
+  font-size: clamp(8px, 2vw, 10px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-frame {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  overflow: hidden;
+  border: 7px ridge #b19454;
+  border-radius: 6px;
+  background: #1a3032;
+  box-shadow: inset 0 0 18px #07171a, 0 4px 7px rgba(0, 0, 0, 0.48);
+}
+
+.pirate-site[data-theme="pirate"] .portrait-frame::after {
+  inset: 9px;
+  border: 2px solid rgba(242, 221, 164, 0.82);
+  border-radius: 3px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-label {
+  right: 18px;
+  bottom: 18px;
+  width: 60px;
+  height: 60px;
+  border: 3px double #f1d78e;
+  border-radius: 50%;
+  background: #705331;
+  color: #fff1c4;
+  font-size: 9px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-sheet figcaption {
+  padding-top: 2px;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-sheet figcaption a {
+  color: #fff3d4;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pirate-site[data-theme="pirate"] .portrait-side-note {
+  position: static;
+  display: block;
+  width: 100%;
+  color: #e6d3a2;
+  font-size: 8px;
+  line-height: 1.4;
+  text-align: right;
+  transform: none;
+  overflow-wrap: anywhere;
+}
+
+.pirate-site[data-theme="pirate"] .theme-jar::after {
+  border: 2px solid #b99958;
+  background: #4c402f;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.42);
+}
+
+.pirate-site[data-theme="pirate"] .sea-ticker {
+  width: min(var(--page-width), calc(100% - clamp(28px, 6vw, 96px)));
+  min-height: 40px;
+  margin: 0 auto 24px;
+  padding-inline: clamp(8px, 1.5vw, 14px);
+}
+
+.pirate-site[data-theme="pirate"] .site-footer {
+  width: min(var(--page-width), calc(100% - clamp(28px, 6vw, 96px)));
+  min-height: 96px;
+  margin-block: 24px 32px;
+  padding-inline: clamp(16px, 2.5vw, 32px);
+  border: 4px ridge var(--pirate-brass);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 24%, rgba(0, 0, 0, 0.12) 72%),
+    #263129;
+  box-shadow:
+    inset 0 0 0 3px #171e19,
+    0 7px 12px rgba(0, 0, 0, 0.38);
+}
+
+@media (max-width: 760px) {
+  .pirate-site[data-theme="pirate"] .hero-copy,
+  .pirate-site[data-theme="pirate"] .about-intro,
+  .pirate-site[data-theme="pirate"] .projects-intro,
+  .pirate-site[data-theme="pirate"] .play-heading,
+  .pirate-site[data-theme="pirate"] .section-heading,
+  .pirate-site[data-theme="pirate"] .shelf-heading,
+  .pirate-site[data-theme="pirate"] .page-kicker {
+    box-shadow:
+      inset 0 0 0 5px rgba(111, 85, 45, 0.12),
+      4px 5px 0 rgba(28, 37, 31, 0.72),
+      6px 8px 12px rgba(0, 0, 0, 0.26);
+  }
+
+  .pirate-site[data-theme="pirate"] .portrait-sheet {
+    border-width: 6px;
+  }
+}
+
+/* Final theme readability pass: keep primary and secondary text separated
+   from their actual surface colors across all pages and viewport widths. */
+.pirate-site[data-theme="medieval"] .hero-intro,
+.pirate-site[data-theme="medieval"] .about-copy,
+.pirate-site[data-theme="medieval"] .projects-intro > p:last-child,
+.pirate-site[data-theme="medieval"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="medieval"] .project-blurb,
+.pirate-site[data-theme="medieval"] .project-name small,
+.pirate-site[data-theme="medieval"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="medieval"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="medieval"] .facts-strip small,
+.pirate-site[data-theme="medieval"] .about-colophon p {
+  color: #edf4ef;
+}
+
+.pirate-site[data-theme="medieval"] .eyebrow,
+.pirate-site[data-theme="medieval"] .page-kicker,
+.pirate-site[data-theme="medieval"] .shelf-count,
+.pirate-site[data-theme="medieval"] .fact-label,
+.pirate-site[data-theme="medieval"] .list-footnote,
+.pirate-site[data-theme="medieval"] .site-footer,
+.pirate-site[data-theme="medieval"] .footer-brand span,
+.pirate-site[data-theme="medieval"] .retro-stamp {
+  color: #cfe0d5;
+}
+
+.pirate-site[data-theme="medieval"] h1,
+.pirate-site[data-theme="medieval"] h2,
+.pirate-site[data-theme="medieval"] h3,
+.pirate-site[data-theme="medieval"] .facts-strip strong,
+.pirate-site[data-theme="medieval"] .project-name,
+.pirate-site[data-theme="medieval"] .statement {
+  color: #fffaf0;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero-intro,
+.pirate-site[data-theme="cyberpunk"] .about-copy,
+.pirate-site[data-theme="cyberpunk"] .projects-intro > p:last-child,
+.pirate-site[data-theme="cyberpunk"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="cyberpunk"] .project-blurb,
+.pirate-site[data-theme="cyberpunk"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="cyberpunk"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="cyberpunk"] .facts-strip small,
+.pirate-site[data-theme="cyberpunk"] .about-colophon p {
+  color: #ccebed;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero h1,
+.pirate-site[data-theme="cyberpunk"] h2,
+.pirate-site[data-theme="cyberpunk"] h3,
+.pirate-site[data-theme="cyberpunk"] .statement,
+.pirate-site[data-theme="cyberpunk"] .project-name,
+.pirate-site[data-theme="cyberpunk"] .facts-strip strong {
+  color: #efffff;
+}
+
+.pirate-site[data-theme="cyberpunk"] .eyebrow,
+.pirate-site[data-theme="cyberpunk"] .page-kicker,
+.pirate-site[data-theme="cyberpunk"] .shelf-count,
+.pirate-site[data-theme="cyberpunk"] .fact-label,
+.pirate-site[data-theme="cyberpunk"] .facts-strip small,
+.pirate-site[data-theme="cyberpunk"] .site-footer,
+.pirate-site[data-theme="cyberpunk"] .retro-stamp,
+.pirate-site[data-theme="cyberpunk"] .footer-brand span {
+  color: #a9d8dc;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero-intro,
+.pirate-site[data-theme="pixel-frontier"] .about-copy,
+.pirate-site[data-theme="pixel-frontier"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pixel-frontier"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pixel-frontier"] .project-blurb,
+.pirate-site[data-theme="pixel-frontier"] .course-card p,
+.pirate-site[data-theme="pixel-frontier"] .github-project-copy p,
+.pirate-site[data-theme="pixel-frontier"] .facts-strip small,
+.pirate-site[data-theme="pixel-frontier"] .about-colophon p {
+  color: #edf0df;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .eyebrow,
+.pirate-site[data-theme="pixel-frontier"] .page-kicker,
+.pirate-site[data-theme="pixel-frontier"] .shelf-count,
+.pirate-site[data-theme="pixel-frontier"] .fact-label,
+.pirate-site[data-theme="pixel-frontier"] .hero-index,
+.pirate-site[data-theme="pixel-frontier"] .list-footnote,
+.pirate-site[data-theme="pixel-frontier"] .site-footer,
+.pirate-site[data-theme="pixel-frontier"] .retro-stamp,
+.pirate-site[data-theme="pixel-frontier"] .footer-brand span {
+  color: #dce4d2;
+}
+
+.pirate-site[data-theme="pixel-frontier"] h1,
+.pirate-site[data-theme="pixel-frontier"] h2,
+.pirate-site[data-theme="pixel-frontier"] h3,
+.pirate-site[data-theme="pixel-frontier"] .project-name,
+.pirate-site[data-theme="pixel-frontier"] .facts-strip strong,
+.pirate-site[data-theme="pixel-frontier"] .statement {
+  color: #fff8d8;
+}
+
+.pirate-site[data-theme="pirate"] .hero-intro,
+.pirate-site[data-theme="pirate"] .about-copy,
+.pirate-site[data-theme="pirate"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pirate"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .about-colophon p,
+.pirate-site[data-theme="pirate"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .course-card h3,
+.pirate-site[data-theme="pirate"] .facts-strip strong,
+.pirate-site[data-theme="pirate"] .facts-strip small,
+.pirate-site[data-theme="pirate"] .fact-label {
+  color: #24382f;
+}
+
+.pirate-site[data-theme="pirate"] .project-row .project-blurb,
+.pirate-site[data-theme="pirate"] .github-project-card p,
+.pirate-site[data-theme="pirate"] .github-project-card .eyebrow,
+.pirate-site[data-theme="pirate"] .project-row .project-name small,
+.pirate-site[data-theme="pirate"] .project-row .project-name,
+.pirate-site[data-theme="pirate"] .site-footer,
+.pirate-site[data-theme="pirate"] .site-footer p,
+.pirate-site[data-theme="pirate"] .site-footer a,
+.pirate-site[data-theme="pirate"] .retro-stamp {
+  color: #fff3d4;
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow {
+  color: #34443a;
+  text-shadow: 0 1px rgba(255, 248, 216, 0.75);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy .eyebrow-mark,
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow-mark {
+  color: #78402e;
+}
+
+.pirate-site[data-theme="pirate"] .hero-intro strong,
+.pirate-site[data-theme="pirate"] .hero-index {
+  color: #24382f;
+}
+
+.pirate-site[data-theme="pirate"] .hero-index .index-number {
+  color: #78402e;
+}
+
+.pirate-site[data-theme="pirate"] .section-heading {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 8px 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #f5e9c7;
+}
+
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow {
+  padding-top: 0;
+  color: #f0d99e;
+  text-shadow: 1px 1px #172a30;
+}
+
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow-mark {
+  color: #f0c67b;
+}
+
+.pirate-site[data-theme="pirate"] .section-heading h2 {
+  max-width: 16ch;
+  color: #f5e9c7;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.96;
+  text-shadow: 2px 3px #172a30;
+}
+
+.pirate-site[data-theme="pirate"] .section-heading h2 em {
+  color: #edbd71;
+  text-shadow: 2px 3px #172a30;
+}
+
+.pirate-site .hero .hero-cta {
+  min-height: 52px;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  background: var(--ink);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4), 0 7px 12px rgba(0, 0, 0, 0.22);
+  color: var(--paper-light);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.pirate-site .hero .hero-cta span {
+  color: inherit;
+}
+
+.pirate-site .hero .hero-cta-arrow {
+  font-size: 19px;
+  transition: transform 160ms ease;
+}
+
+.pirate-site .hero .hero-cta:hover {
+  border-color: currentColor;
+  color: var(--paper-light);
+  filter: brightness(1.13);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4), 0 10px 15px rgba(0, 0, 0, 0.28);
+}
+
+.pirate-site .hero .hero-cta:hover .hero-cta-arrow {
+  transform: translate(3px, -2px);
+}
+
+.pirate-site .hero .hero-cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.pirate-site[data-theme="pirate"] .hero .hero-cta {
+  border: 3px outset #dfbd72;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #80613a, #503a28 58%, #765334);
+  box-shadow: inset 0 0 0 2px #3e3022, 0 5px 0 #30271d, 0 8px 12px rgba(0, 0, 0, 0.35);
+  color: #fff3d4;
+  text-shadow: 1px 1px #302318;
+}
+
+.pirate-site[data-theme="medieval"] .hero .hero-cta {
+  border: 2px solid #b7d891;
+  border-radius: 4px 14px;
+  background: linear-gradient(145deg, #3c674c, #1d382b);
+  box-shadow: inset 0 0 0 2px rgba(183, 216, 145, 0.16), 0 5px 0 #101e17, 0 8px 14px rgba(0, 0, 0, 0.35);
+  color: #f0f3e8;
+}
+
+.pirate-site[data-theme="cyberpunk"] .hero .hero-cta {
+  border: 1px solid var(--cyber-cyan);
+  border-left: 4px solid var(--cyber-red);
+  border-radius: 0;
+  background: linear-gradient(100deg, #14252b, #0a1116);
+  box-shadow: 4px 4px 0 var(--cyber-shadow), 0 0 16px rgba(84, 245, 255, 0.14);
+  color: var(--cyber-cyan);
+  text-transform: uppercase;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .hero .hero-cta {
+  border: 3px solid #b7a16d;
+  border-radius: 0;
+  background: #263a38;
+  box-shadow: 4px 4px 0 #182522, inset 0 0 0 2px #3e5149;
+  color: #f0ead4;
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-ship {
+    animation: none;
+    will-change: auto;
+  }
+
+  .pirate-site .hero .hero-cta,
+  .pirate-site .hero .hero-cta-arrow {
+    transition: none;
+  }
+}
+
+.pirate-site[data-theme="pirate"] .course-card {
+  background-color: var(--pirate-paper);
+  background-image:
+    linear-gradient(rgba(242, 227, 189, 0.86), rgba(242, 227, 189, 0.86)),
+    url("assets/course-barrel2.svg");
+  background-position: center;
+  background-repeat: repeat;
+  background-size: 280px 190px;
+}
+
+.pirate-site[data-theme="pirate"] {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .site-header {
+  border-bottom-color: var(--pirate-brass);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 32%, rgba(75, 48, 35, 0.22)),
+    repeating-linear-gradient(90deg, var(--pirate-sea) 0 34px, var(--pirate-ink) 34px 38px, var(--pirate-sea) 38px 72px);
+}
+
+.pirate-site[data-theme="pirate"] .brand-mark {
+  border-color: var(--pirate-brass);
+  background: radial-gradient(circle, var(--pirate-brass) 0 58%, var(--pirate-ink) 59% 78%, var(--pirate-sea) 79%);
+}
+
+.pirate-site[data-theme="pirate"] .brand-copy,
+.pirate-site[data-theme="pirate"] .brand-copy small,
+.pirate-site[data-theme="pirate"] .site-nav a,
+.pirate-site[data-theme="pirate"] .site-nav a[aria-current="page"],
+.pirate-site[data-theme="pirate"] .site-nav a span,
+.pirate-site[data-theme="pirate"] .github-link,
+.pirate-site[data-theme="pirate"] .ticker-label,
+.pirate-site[data-theme="pirate"] .ticker-track,
+.pirate-site[data-theme="pirate"] .ticker-track span,
+.pirate-site[data-theme="pirate"] .site-footer,
+.pirate-site[data-theme="pirate"] .site-footer *,
+.pirate-site[data-theme="pirate"] .skip-link {
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .github-link,
+.pirate-site[data-theme="pirate"] .action-button,
+.pirate-site[data-theme="pirate"] .hero .hero-cta,
+.pirate-site[data-theme="pirate"] .issue-tag,
+.pirate-site[data-theme="pirate"] .index-stamp,
+.pirate-site[data-theme="pirate"] .portrait-label,
+.pirate-site[data-theme="pirate"] .statement-seal,
+.pirate-site[data-theme="pirate"] .theme-jar {
+  border-color: var(--pirate-brass);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.2), transparent 58%),
+    var(--pirate-rust);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .sea-ticker,
+.pirate-site[data-theme="pirate"] .site-footer,
+.pirate-site[data-theme="pirate"] .statement-band,
+.pirate-site[data-theme="pirate"] .portrait-sheet,
+.pirate-site[data-theme="pirate"] .portrait-frame,
+.pirate-site[data-theme="pirate"] .github-shelf,
+.pirate-site[data-theme="pirate"] .game-panel,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard {
+  background-color: var(--pirate-sea);
+}
+
+.pirate-site[data-theme="pirate"] .github-shelf {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 42%, rgba(75, 48, 35, 0.12)),
+    rgba(59, 77, 91, 0.84);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy,
+.pirate-site[data-theme="pirate"] .about-intro,
+.pirate-site[data-theme="pirate"] .projects-intro,
+.pirate-site[data-theme="pirate"] .play-heading,
+.pirate-site[data-theme="pirate"] .shelf-heading,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .statement-inner,
+.pirate-site[data-theme="pirate"] .about-colophon,
+.pirate-site[data-theme="pirate"] .facts-strip,
+.pirate-site[data-theme="pirate"] .course-card,
+.pirate-site[data-theme="pirate"] .github-project-card,
+.pirate-site[data-theme="pirate"] .browser-game,
+.pirate-site[data-theme="pirate"] .project-footnote {
+  border-color: var(--pirate-brass);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy,
+.pirate-site[data-theme="pirate"] .about-intro,
+.pirate-site[data-theme="pirate"] .projects-intro,
+.pirate-site[data-theme="pirate"] .play-heading,
+.pirate-site[data-theme="pirate"] .shelf-heading,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .statement-inner,
+.pirate-site[data-theme="pirate"] .about-colophon,
+.pirate-site[data-theme="pirate"] .facts-strip,
+.pirate-site[data-theme="pirate"] .course-card,
+.pirate-site[data-theme="pirate"] .github-project-card,
+.pirate-site[data-theme="pirate"] .browser-game,
+.pirate-site[data-theme="pirate"] .project-footnote {
+  background-color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy h1,
+.pirate-site[data-theme="pirate"] .about-intro h1,
+.pirate-site[data-theme="pirate"] .projects-intro h1,
+.pirate-site[data-theme="pirate"] .section-heading h2,
+.pirate-site[data-theme="pirate"] .shelf-heading h2,
+.pirate-site[data-theme="pirate"] .play-heading h2,
+.pirate-site[data-theme="pirate"] .statement,
+.pirate-site[data-theme="pirate"] .course-card h3,
+.pirate-site[data-theme="pirate"] .github-project-copy h3,
+.pirate-site[data-theme="pirate"] .browser-game-intro h3,
+.pirate-site[data-theme="pirate"] .browser-game-help,
+.pirate-site[data-theme="pirate"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .github-project-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .github-project-copy .text-link,
+.pirate-site[data-theme="pirate"] .github-project-copy .text-link span,
+.pirate-site[data-theme="pirate"] .github-project-art figcaption,
+.pirate-site[data-theme="pirate"] .course-card-copy,
+.pirate-site[data-theme="pirate"] .course-card-copy *,
+.pirate-site[data-theme="pirate"] .course-placeholder,
+.pirate-site[data-theme="pirate"] .browser-game-intro .eyebrow,
+.pirate-site[data-theme="pirate"] .browser-game-external,
+.pirate-site[data-theme="pirate"] .skip-link:focus {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .eyebrow,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .shelf-count,
+.pirate-site[data-theme="pirate"] .fact-label,
+.pirate-site[data-theme="pirate"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .github-shelf-heading .eyebrow,
+.pirate-site[data-theme="pirate"] .github-shelf-heading .shelf-count,
+.pirate-site[data-theme="pirate"] .projects-intro .eyebrow,
+.pirate-site[data-theme="pirate"] .hero-intro,
+.pirate-site[data-theme="pirate"] .about-copy,
+.pirate-site[data-theme="pirate"] .projects-intro > p:last-child,
+.pirate-site[data-theme="pirate"] .play-heading > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .about-colophon p,
+.pirate-site[data-theme="pirate"] .facts-strip strong,
+.pirate-site[data-theme="pirate"] .facts-strip small,
+.pirate-site[data-theme="pirate"] .fact-label,
+.pirate-site[data-theme="pirate"] .course-number,
+.pirate-site[data-theme="pirate"] .hero-index .index-number,
+.pirate-site[data-theme="pirate"] .hero-copy .eyebrow-mark {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy h1 em,
+.pirate-site[data-theme="pirate"] .about-intro h1 em,
+.pirate-site[data-theme="pirate"] .projects-intro h1 em,
+.pirate-site[data-theme="pirate"] .shelf-heading h2 em,
+.pirate-site[data-theme="pirate"] .github-shelf-heading h2 em,
+.pirate-site[data-theme="pirate"] .play-heading h2 em,
+.pirate-site[data-theme="pirate"] .statement em,
+.pirate-site[data-theme="pirate"] .course-number,
+.pirate-site[data-theme="pirate"] .issue-tag,
+.pirate-site[data-theme="pirate"] .index-number {
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .section-heading,
+.pirate-site[data-theme="pirate"] .section-heading h2,
+.pirate-site[data-theme="pirate"] .project-row,
+.pirate-site[data-theme="pirate"] .project-row *,
+.pirate-site[data-theme="pirate"] .portrait-sheet,
+.pirate-site[data-theme="pirate"] .portrait-sheet *,
+.pirate-site[data-theme="pirate"] .statement-band,
+.pirate-site[data-theme="pirate"] .statement-band *,
+.pirate-site[data-theme="pirate"] .site-footer,
+.pirate-site[data-theme="pirate"] .site-footer *,
+.pirate-site[data-theme="pirate"] .site-footer p,
+.pirate-site[data-theme="pirate"] .site-footer a,
+.pirate-site[data-theme="pirate"] .site-footer .retro-stamp,
+.pirate-site[data-theme="pirate"] .retro-stamp,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard h4,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard p {
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .section-heading h2 em,
+.pirate-site[data-theme="pirate"] .project-row .project-num,
+.pirate-site[data-theme="pirate"] .project-row .row-arrow,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard .eyebrow,
+.pirate-site[data-theme="pirate"] .browser-game-player-form label,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-rank,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-score {
+  color: var(--pirate-brass);
+}
+
+.pirate-site[data-theme="pirate"] .github-project-copy .text-link:hover {
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-launch {
+  border: 3px outset var(--pirate-brass);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), transparent 58%),
+    var(--pirate-rust);
+  box-shadow: inset 0 0 0 2px var(--pirate-ink), 0 5px 0 var(--pirate-ink);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-launch:focus-visible {
+  outline-color: var(--pirate-sea);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy,
+.pirate-site[data-theme="pirate"] .about-intro,
+.pirate-site[data-theme="pirate"] .projects-intro,
+.pirate-site[data-theme="pirate"] .play-heading,
+.pirate-site[data-theme="pirate"] .shelf-heading,
+.pirate-site[data-theme="pirate"] .page-kicker,
+.pirate-site[data-theme="pirate"] .statement-inner,
+.pirate-site[data-theme="pirate"] .about-colophon,
+.pirate-site[data-theme="pirate"] .facts-strip,
+.pirate-site[data-theme="pirate"] .browser-game,
+.pirate-site[data-theme="pirate"] .project-footnote,
+.pirate-site[data-theme="pirate"] .github-shelf-heading {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.38), transparent 60%),
+    var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .github-project-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 60%),
+    var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .portrait-sheet {
+  border-color: var(--pirate-brass);
+  background: repeating-linear-gradient(90deg, var(--pirate-sea) 0 22px, var(--pirate-ink) 22px 26px, var(--pirate-sea) 26px 48px);
+}
+
+.pirate-site[data-theme="pirate"] .portrait-frame,
+.pirate-site[data-theme="pirate"] .game-panel {
+  border-color: var(--pirate-brass);
+  background: var(--pirate-sea);
+}
+
+.pirate-site[data-theme="pirate"] .github-project-art,
+.pirate-site[data-theme="pirate"] .course-card-copy {
+  background-color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .course-card-copy {
+  background-color: rgba(242, 227, 189, 0.93);
+}
+
+.pirate-site[data-theme="pirate"] .issue-tag {
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .index-number,
+.pirate-site[data-theme="pirate"] .hero-index .index-number {
+  color: var(--pirate-rust);
+}
+
+@keyframes pirate-browser-launch-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px var(--pirate-ink), 0 5px 0 var(--pirate-ink), 0 0 0 0 rgba(168, 79, 55, 0.5);
+  }
+
+  50% {
+    box-shadow: inset 0 0 0 2px var(--pirate-ink), 0 5px 0 var(--pirate-ink), 0 0 0 9px rgba(168, 79, 55, 0);
+  }
+}
+
+.pirate-site[data-theme="pirate"] .github-shelf-heading .eyebrow,
+.pirate-site[data-theme="pirate"] .github-shelf-heading .shelf-count,
+.pirate-site[data-theme="pirate"] .github-project-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .github-project-copy h3,
+.pirate-site[data-theme="pirate"] .github-project-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .course-card-copy > p:not(.eyebrow),
+.pirate-site[data-theme="pirate"] .github-project-copy .text-link,
+.pirate-site[data-theme="pirate"] .github-project-copy .text-link span,
+.pirate-site[data-theme="pirate"] .github-project-art figcaption {
+  color: #4b3023;
+  text-shadow: 0 1px rgba(255, 244, 211, 0.5);
+}
+
+.pirate-site[data-theme="pirate"] .github-project-copy .text-link:hover {
+  color: #873e2c;
+}
+
+.pirate-site[data-theme="pirate"] .shelf-heading .eyebrow {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .course-placeholder {
+  border-color: var(--pirate-brass);
+  background-color: rgba(194, 160, 93, 0.22);
+  box-shadow: inset 0 0 8px rgba(75, 48, 35, 0.12);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] input {
+  border-color: var(--pirate-brass);
+  background-color: var(--pirate-sea);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] input::placeholder {
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .theme-transition-space {
+  background: var(--pirate-sea);
+}
+
+.pirate-site[data-theme="pirate"] .hero-copy .eyebrow,
+.pirate-site[data-theme="pirate"] .hero-intro strong,
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow,
+.pirate-site[data-theme="pirate"] .section-heading .eyebrow-mark {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .hero-index-mark {
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .project-row,
+.pirate-site[data-theme="pirate"] .project-row .project-name,
+.pirate-site[data-theme="pirate"] .project-row .project-name small,
+.pirate-site[data-theme="pirate"] .project-row .project-blurb {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .project-row .project-num,
+.pirate-site[data-theme="pirate"] .project-row .row-arrow {
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .list-footnote {
+  border-color: var(--pirate-brass);
+  background-color: var(--pirate-sea);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .facts-strip > div {
+  border-color: var(--pirate-brass);
+  background-color: var(--pirate-paper);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .facts-strip > div *,
+.pirate-site[data-theme="pirate"] .facts-strip strong,
+.pirate-site[data-theme="pirate"] .facts-strip small,
+.pirate-site[data-theme="pirate"] .facts-strip .fact-label {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel {
+  border-color: var(--pirate-brass);
+  background: var(--pirate-paper);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .game-topline,
+.pirate-site[data-theme="pirate"] .game-panel .game-status,
+.pirate-site[data-theme="pirate"] .game-panel .fighter-label,
+.pirate-site[data-theme="pirate"] .game-panel .hp-text,
+.pirate-site[data-theme="pirate"] .game-panel .hp-text b,
+.pirate-site[data-theme="pirate"] .game-panel .loadout-heading,
+.pirate-site[data-theme="pirate"] .game-panel .stat-row output,
+.pirate-site[data-theme="pirate"] .game-panel .combat-log,
+.pirate-site[data-theme="pirate"] .game-panel .combat-log p span {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .game-status,
+.pirate-site[data-theme="pirate"] .game-panel .versus {
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .fighter,
+.pirate-site[data-theme="pirate"] .game-panel .fighter-enemy {
+  border-color: var(--pirate-brass);
+  background-color: rgba(194, 160, 93, 0.18);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .loadout {
+  border-color: var(--pirate-brass);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .hp-track {
+  background: rgba(194, 160, 93, 0.3);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .hp-track span,
+.pirate-site[data-theme="pirate"] .game-panel .fighter-enemy .hp-track span {
+  background: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .step-button,
+.pirate-site[data-theme="pirate"] .game-panel .action-button {
+  border-color: var(--pirate-brass);
+  background: var(--pirate-rust);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .step-button:hover:not(:disabled),
+.pirate-site[data-theme="pirate"] .game-panel .action-button:hover:not(:disabled) {
+  background: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .reset-button {
+  border-color: var(--pirate-brass);
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .combat-log .log-hit,
+.pirate-site[data-theme="pirate"] .game-panel .combat-log .log-miss,
+.pirate-site[data-theme="pirate"] .game-panel .noscript-note {
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .about-colophon .colophon-mark {
+  border-color: var(--pirate-brass);
+  background: var(--pirate-brass);
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .about-colophon .text-link {
+  color: var(--pirate-rust);
+}
+
+.pirate-site[data-theme="pirate"] .ticker-label {
+  background-color: var(--pirate-rust);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .project-list {
+  border-top: 0;
+}
+
+.pirate-site[data-theme="pirate"] .project-row {
+  border-bottom: 0;
+}
+
+.pirate-site[data-theme="pirate"] .project-row .project-name,
+.pirate-site[data-theme="pirate"] .project-row .project-name small,
+.pirate-site[data-theme="pirate"] .project-row .project-blurb,
+.pirate-site[data-theme="pirate"] .project-row .project-num,
+.pirate-site[data-theme="pirate"] .project-row .row-arrow {
+  color: var(--pirate-paper);
+  text-shadow:
+    -1px -1px 0 var(--pirate-ink),
+    1px -1px 0 var(--pirate-ink),
+    -1px 1px 0 var(--pirate-ink),
+    1px 1px 0 var(--pirate-ink),
+    0 1px 3px var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .project-row .project-name,
+.pirate-site[data-theme="pirate"] .project-row .project-name small,
+.pirate-site[data-theme="pirate"] .project-row .project-blurb {
+  font-weight: 700;
+}
+
+.pirate-site[data-theme="pirate"] .project-row .project-name small {
+  font-size: clamp(13px, 1vw, 15px);
+}
+
+.pirate-site[data-theme="pirate"] .project-row .project-blurb {
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.2;
+}
+
+.pirate-site[data-theme="pirate"] .statement-inner .eyebrow,
+.pirate-site[data-theme="pirate"] .statement-inner .statement {
+  color: var(--pirate-ink);
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="pirate"] .statement-inner .statement em {
+  color: var(--pirate-rust);
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="pirate"] .statement-inner .statement > span {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .issue-tag {
+  border-color: var(--pirate-brass);
+  background: var(--pirate-ink);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .page-kicker > span:first-child,
+.pirate-site[data-theme="pirate"] .eyebrow-mark,
+.pirate-site[data-theme="pirate"] .game-panel .versus,
+.pirate-site[data-theme="pirate"] .game-panel .reset-button,
+.pirate-site[data-theme="pirate"] .game-panel .combat-log .log-hit,
+.pirate-site[data-theme="pirate"] .game-panel .combat-log .log-miss,
+.pirate-site[data-theme="pirate"] .game-panel .noscript-note,
+.pirate-site[data-theme="pirate"] .about-colophon .text-link,
+.pirate-site[data-theme="pirate"] .project-footnote .footnote-symbol {
+  color: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .step-button,
+.pirate-site[data-theme="pirate"] .game-panel .action-button,
+.pirate-site[data-theme="pirate"] .browser-game-launch,
+.pirate-site[data-theme="pirate"] .browser-game-player-form button,
+.pirate-site[data-theme="pirate"] .statement-seal {
+  border-color: var(--pirate-brass);
+  background: var(--pirate-ink);
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .game-panel .step-button:hover:not(:disabled),
+.pirate-site[data-theme="pirate"] .game-panel .action-button:hover:not(:disabled) {
+  background: var(--pirate-ink);
+}
+
+.pirate-site[data-theme="pirate"] .browser-game-player-form label,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard .eyebrow,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-heading > p,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-rank,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-score,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-date,
+.pirate-site[data-theme="pirate"] .browser-game-leaderboard-status {
+  color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="medieval"] .issue-tag {
+  border-color: var(--folio-gold);
+  background: #10271f;
+  color: var(--folio-vellum);
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .course-card .course-number {
+  color: #10271f;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .course-placeholder {
+  background: rgba(3, 17, 21, 0.88);
+  color: var(--folio-vellum);
+}
+
+.pirate-site[data-theme="medieval"] .github-project-art figcaption {
+  color: #172923;
+  font-weight: 700;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .versus {
+  color: #10271f;
+}
+
+.pirate-site[data-theme="cyberpunk"] .fighter-name,
+.pirate-site[data-theme="cyberpunk"] .hp-text b,
+.pirate-site[data-theme="cyberpunk"] .stat-name,
+.pirate-site[data-theme="cyberpunk"] .stat-row output {
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="cyberpunk"] .browser-game-intro h3,
+.pirate-site[data-theme="cyberpunk"] .browser-game-intro .eyebrow,
+.pirate-site[data-theme="cyberpunk"] .browser-game-external {
+  color: #10171c;
+}
+
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-heading > p,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-rank,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-date,
+.pirate-site[data-theme="cyberpunk"] .browser-game-leaderboard-status {
+  color: var(--cyber-cyan);
+}
+
+.pirate-site[data-theme="pixel-frontier"] .page-kicker > span:first-child,
+.pirate-site[data-theme="pixel-frontier"] .versus,
+.pirate-site[data-theme="pixel-frontier"] .hp-text b,
+.pirate-site[data-theme="pixel-frontier"] .stat-row output,
+.pirate-site[data-theme="pixel-frontier"] .colophon-mark,
+.pirate-site[data-theme="pixel-frontier"] .browser-game-help,
+.pirate-site[data-theme="pixel-frontier"] .browser-game-external,
+.pirate-site[data-theme="pixel-frontier"] .browser-game-player-form label,
+.pirate-site[data-theme="pixel-frontier"] .browser-game-player-form input,
+.pirate-site[data-theme="pixel-frontier"] .browser-game-leaderboard,
+.pirate-site[data-theme="pixel-frontier"] .browser-game-leaderboard *,
+.pirate-site[data-theme="pixel-frontier"] .github-project-art figcaption,
+.pirate-site[data-theme="pixel-frontier"] .footnote-symbol,
+.pirate-site[data-theme="pixel-frontier"] .course-placeholder {
+  color: #e6ddc7;
 }

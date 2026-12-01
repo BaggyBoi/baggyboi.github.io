@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#173a8b">
     <meta name="description" content="Meet the captain behind akaviri-katana's SITE 1101 field log and playable Python dice duel.">
-    <title data-pirate-text="The Captain — akaviri-katana" data-medieval-text="The Adventurer — akaviri-katana" data-cyberpunk-text="The Operator — akaviri-katana">The Captain — akaviri-katana</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Captain | akaviri-katana">
+    <meta property="og:description" content="SITE 1101 profile and playable browser remix of a Python d20 dice duel.">
+    <title data-pirate-text="The Captain | akaviri-katana" data-medieval-text="The Adventurer | akaviri-katana" data-cyberpunk-text="The Operator | akaviri-katana" data-pixel-frontier-text="The Explorer | akaviri-katana">The Captain | akaviri-katana</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +20,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="akaviri-katana, home">
-        <span class="brand-mark" aria-hidden="true"><img src="assets/pirate-signal.svg" alt=""></span>
+        <span class="brand-mark" aria-hidden="true"><img src="assets/pirate-signal2.svg" alt=""></span>
         <span class="brand-copy">akaviri-katana<small data-pirate-text="captain's log · digital deck" data-medieval-text="chronicle · moonlit realm" data-cyberpunk-text="signal log · city grid">captain's log · digital deck</small></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -43,7 +46,7 @@
         </div>
         <div class="about-copy">
           <p>I’m <strong>akaviri-katana</strong>, a student in SITE 1101: Principles of Information Systems. <span data-pirate-text="This little corner of the Caribbean is my course log: builds, experiments, and the parts that need another pass." data-medieval-text="This little corner of the realm is my course chronicle: builds, experiments, and the parts that need another pass." data-cyberpunk-text="This corner of the open web is my build log: coursework, experiments, and the parts that need another pass.">This little corner of the Caribbean is my course log: builds, experiments, and the parts that need another pass.</span></p>
-          <p>The clearest starting point is a small Python combat game on my GitHub. Set your attack bonus, then let the dice settle the argument. I like that the rules are visible enough to inspect—and simple enough to break in interesting ways.</p>
+          <p>The clearest starting point is a small Python combat game on my GitHub. Set your attack bonus, then let the dice settle the argument. I like that the rules are visible enough to inspect, and simple enough to break in interesting ways.</p>
         </div>
       </section>
 
@@ -57,7 +60,7 @@
         <div class="play-heading">
           <p class="eyebrow"><span class="eyebrow-mark" data-pirate-text="DUEL ON DECK" data-medieval-text="TRIAL IN THE WILDS" data-cyberpunk-text="SIMULATION // 01">DUEL ON DECK</span> a browser-side remix of the Python prototype</p>
           <h2 id="play-title">Choose your<br><em>battle stance.</em></h2>
-          <p><span data-pirate-text="Set your attack and armor, then take on the Pirate Captain." data-medieval-text="Set your attack and armor, then face the Dragon." data-cyberpunk-text="Configure attack and armor, then face the Neon Sentinel.">Set your attack and armor, then take on the Pirate Captain.</span> The rules below follow the public Python version: attack rolls use a d20, hits deal a d6, and a natural 1 misses.</p>
+          <p><span data-pirate-text="Set your attack and armor, then take on the Pirate Captain." data-medieval-text="Set your attack and armor, then face the Dragon." data-cyberpunk-text="Configure attack and armor, then face the Neon Sentinel." data-pixel-frontier-text="Set your attack and armor, then face the Cave Slime.">Set your attack and armor, then take on the Pirate Captain.</span> The rules below follow the public Python version: attack rolls use a d20, hits deal a d6, and a natural 1 misses.</p>
           <a class="text-link" href="https://github.com/BaggyBoi/desperate_attempt" target="_blank" rel="noreferrer">Read the original Python code <span aria-hidden="true">↗</span></a>
         </div>
         <div class="game-panel" data-game>
@@ -71,8 +74,8 @@
             </div>
             <div class="versus" aria-hidden="true">VS</div>
             <div class="fighter fighter-enemy">
-              <span class="fighter-label" data-pirate-text="RIVAL SHIP / ??" data-medieval-text="THE DRAGON / ??" data-cyberpunk-text="HOSTILE / NODE">RIVAL SHIP / ??</span>
-              <strong class="fighter-name"><span data-pirate-text="Pirate" data-medieval-text="The" data-cyberpunk-text="Neon">Pirate</span><br><span data-pirate-text="Captain" data-medieval-text="Dragon" data-cyberpunk-text="Sentinel">Captain</span></strong>
+              <span class="fighter-label" data-pirate-text="RIVAL SHIP / ??" data-medieval-text="THE DRAGON / ??" data-cyberpunk-text="HOSTILE / NODE" data-pixel-frontier-text="SLIME / LEVEL 1">RIVAL SHIP / ??</span>
+              <strong class="fighter-name"><span data-pirate-text="Pirate" data-medieval-text="The" data-cyberpunk-text="Neon" data-pixel-frontier-text="Cave">Pirate</span><br><span data-pirate-text="Captain" data-medieval-text="Dragon" data-cyberpunk-text="Sentinel" data-pixel-frontier-text="Slime">Captain</span></strong>
               <span class="hp-track"><span data-enemy-hp-bar></span></span>
               <span class="hp-text"><b data-enemy-hp>20</b> / 20 HP</span>
             </div>
@@ -93,10 +96,10 @@
             </div>
           </div>
           <div class="combat-log" role="log" aria-live="polite" aria-relevant="additions text" data-combat-log>
-            <p><span>00</span> <span data-pirate-text="Choose a loadout, then start the encounter." data-medieval-text="Choose your stats, then face the Dragon." data-cyberpunk-text="Set your stats, then engage the Neon Sentinel.">Choose a loadout, then start the encounter.</span></p>
+            <p><span>00</span> <span data-pirate-text="Choose a loadout, then start the encounter." data-medieval-text="Choose your stats, then face the Dragon." data-cyberpunk-text="Set your stats, then engage the Neon Sentinel." data-pixel-frontier-text="Pick your stats, then fight the Cave Slime.">Choose a loadout, then start the encounter.</span></p>
           </div>
           <div class="game-actions">
-            <button class="action-button" type="button" data-attack disabled><span data-pirate-text="Roll the attack" data-medieval-text="Strike the Dragon" data-cyberpunk-text="Run attack">Roll the attack</span> <span aria-hidden="true">↗</span></button>
+            <button class="action-button" type="button" data-attack disabled><span data-pirate-text="Roll the attack" data-medieval-text="Strike the Dragon" data-cyberpunk-text="Run attack" data-pixel-frontier-text="Swing and roll">Roll the attack</span></button>
             <button class="reset-button" type="button" data-reset>Reset encounter</button>
           </div>
           <noscript><p class="noscript-note">Enable JavaScript to play the encounter. The page and source links still work without it.</p></noscript>
@@ -105,16 +108,16 @@
 
       <section class="about-colophon" aria-label="About this page">
         <span class="colophon-mark" aria-hidden="true">AK</span>
-        <p>This profile sticks to what can be checked: the course, the public Python prototype, and the work this site is for. More personal background belongs here when it’s ready—not filled in by guesswork.</p>
-        <a class="text-link" href="projects.html">See the project record <span aria-hidden="true">↗</span></a>
+        <p>Just the verifiable stuff for now: SITE 1101, the Python dice game, and whatever ships next.</p>
+        <a class="text-link" href="projects.html">See the project record</a>
       </section>
     </main>
 
     <footer class="site-footer page-wrap">
       <a class="footer-brand" href="index.html">AK<span> / end of page</span></a>
-      <p data-pirate-text="SITE 1101 · no stolen cargo · fair winds" data-medieval-text="SITE 1101 · no cursed relics · safe travels" data-cyberpunk-text="SITE 1101 // PUBLIC BUILD // SIGNAL ACTIVE">SITE 1101 · no stolen cargo · fair winds</p>
-      <span class="retro-stamp">BEST VIEWED AT 800 × 600</span>
-      <a href="https://github.com/BaggyBoi" target="_blank" rel="noreferrer"><span data-pirate-text="Crew's GitHub" data-medieval-text="The Scriptorium" data-cyberpunk-text="GitHub uplink">Crew's GitHub</span> ↗</a>
+      <p data-pirate-text="SITE 1101 · no stolen cargo · fair winds" data-medieval-text="SITE 1101 · no cursed relics · safe travels" data-cyberpunk-text="SITE 1101 // PUBLIC BUILD // SIGNAL ACTIVE" data-pixel-frontier-text="SITE 1101 · static build · no stolen loot">SITE 1101 · no stolen cargo · fair winds</p>
+      <span class="retro-stamp">NO BUILD STEP / PURE HTML</span>
+      <a href="https://github.com/BaggyBoi" target="_blank" rel="noreferrer"><span data-pirate-text="Crew's GitHub" data-medieval-text="The Scriptorium" data-cyberpunk-text="GitHub uplink" data-pixel-frontier-text="GitHub repo">Crew's GitHub</span> ↗</a>
     </footer>
   </body>
 </html>
