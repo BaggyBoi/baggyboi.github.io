@@ -389,6 +389,73 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  const seal = event.target.closest(".statement-seal");
+  if (
+    !(seal instanceof HTMLAnchorElement)
+    || event.defaultPrevented
+    || event.button !== 0
+    || event.metaKey
+    || event.ctrlKey
+    || event.shiftKey
+    || event.altKey
+    || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  if (seal.dataset.opening === "true") {
+    return;
+  }
+  seal.dataset.opening = "true";
+  seal.setAttribute("aria-disabled", "true");
+
+  async function openSealAndNavigate() {
+    const baseTransform = getComputedStyle(seal).transform;
+    let turns = 0;
+    const transformAt = (angle, extra = "") => `${baseTransform} rotate(${angle}deg) ${extra}`.trim();
+
+    for (let turn = 0; turn < 3; turn += 1) {
+      const nextAngle = turns + 120 + Math.floor(Math.random() * 81);
+      await seal.animate(
+        [
+          { transform: transformAt(turns) },
+          { transform: transformAt(nextAngle) }
+        ],
+        { duration: 200, easing: "ease-in-out", fill: "forwards" }
+      ).finished;
+      turns = nextAngle;
+      await new Promise((resolve) => {
+        window.setTimeout(resolve, 50 + Math.floor(Math.random() * 251));
+      });
+    }
+
+    await seal.animate(
+      [
+        { transform: transformAt(turns) },
+        { transform: transformAt(turns + 360, "scale(1.12)") }
+      ],
+      { duration: 380, easing: "cubic-bezier(0.25, 0.8, 0.35, 1)", fill: "forwards" }
+    ).finished;
+
+    await seal.animate(
+      [
+        { transform: transformAt(turns + 360, "scale(1.12)"), opacity: 1 },
+        { transform: `translate(110vw, -120vh) ${transformAt(turns + 900, "scale(0.18)")}`, opacity: 0 }
+      ],
+      { duration: 520, easing: "cubic-bezier(0.45, 0, 0.8, 0.2)", fill: "forwards" }
+    ).finished;
+    window.location.assign(seal.href);
+  }
+
+  void openSealAndNavigate();
+});
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
   const projectShip = event.target.closest('.pirate-site[data-theme="pirate"] .project-row');
   if (
     !(projectShip instanceof HTMLAnchorElement)
@@ -423,15 +490,26 @@ if (game) {
     attack: 4,
     armor: 4,
     round: 0,
-    finished: false
+    finished: false,
+    rolling: false
   };
   const log = game.querySelector("[data-combat-log]");
   const attackButton = game.querySelector("[data-attack]");
+  const diceOverlay = game.querySelector("[data-dice-overlay]");
+  const attackDie = game.querySelector("[data-attack-die]");
+  const attackDieFace = game.querySelector("[data-die-face]");
+  const rollHeadline = game.querySelector("[data-roll-headline]");
+  const rollDetails = game.querySelector("[data-roll-details]");
+  const rollOpponent = game.querySelector("[data-roll-opponent]");
   const status = game.querySelector("[data-game-status]");
   const playerHp = game.querySelector("[data-player-hp]");
   const enemyHp = game.querySelector("[data-enemy-hp]");
   const playerBar = game.querySelector("[data-player-hp-bar]");
   const enemyBar = game.querySelector("[data-enemy-hp-bar]");
+  const rollDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 780;
+  const resultDuration = 900;
+  let rollInterval = 0;
+  let rollTimeout = 0;
 
   function opponentName() {
     if (document.body.dataset.theme === "medieval") {
@@ -448,9 +526,86 @@ if (game) {
     const count = document.createElement("span");
     count.textContent = String(fighter.round).padStart(2, "0");
     line.className = kind;
-    line.append(count, document.createTextNode(message));
+    line.append(count);
+    const resultLabel = {
+      "log-hit": "HIT",
+      "log-miss": "MISS",
+      "log-damage": "DAMAGE",
+      "log-win": "WIN",
+      "log-defeat": "DEFEAT"
+    }[kind];
+    if (resultLabel) {
+      const label = document.createElement("strong");
+      label.className = "combat-log-result";
+      label.textContent = resultLabel;
+      line.append(label);
+    }
+    line.append(document.createTextNode(` ${message}`));
     log.append(line);
     log.scrollTop = log.scrollHeight;
+  }
+
+  function stopAttackRoll() {
+    window.clearInterval(rollInterval);
+    window.clearTimeout(rollTimeout);
+    rollInterval = 0;
+    rollTimeout = 0;
+    attackDie.classList.remove("is-rolling");
+    diceOverlay.classList.remove("is-visible", "has-result");
+  }
+
+  function resolveAttack(playerRoll) {
+    fighter.round += 1;
+    let playerHit = false;
+    let playerDamage = 0;
+    if (playerRoll === 1) {
+      writeLog("Natural 1. The attack misses.", "log-miss");
+    } else if (playerRoll + fighter.attack >= 15) {
+      playerHit = true;
+      playerDamage = Math.ceil(Math.random() * 6);
+      fighter.enemyHp = Math.max(0, fighter.enemyHp - playerDamage);
+      writeLog(`d20 ${playerRoll} + ${fighter.attack} hits for ${playerDamage} damage.`, "log-hit");
+    } else {
+      writeLog(`d20 ${playerRoll} + ${fighter.attack} misses.`, "log-miss");
+    }
+
+    let opponentResult = "";
+    if (fighter.enemyHp <= 0) {
+      fighter.finished = true;
+      opponentResult = "ENCOUNTER WON";
+      writeLog(`${opponentName()} is down. Encounter over.`, "log-win");
+    } else {
+      const enemyRoll = Math.ceil(Math.random() * 20);
+      if (enemyRoll === 1) {
+        opponentResult = `${opponentName()} MISSES`;
+        writeLog(`${opponentName()} rolls a natural 1 and misses.`, "log-miss");
+      } else if (enemyRoll + 6 >= fighter.armor + 13) {
+        const damage = Math.ceil(Math.random() * 6);
+        fighter.playerHp = Math.max(0, fighter.playerHp - damage);
+        opponentResult = `${opponentName()} DEALS ${damage} DAMAGE`;
+        writeLog(`${opponentName()} hits: d20 ${enemyRoll} + 6 deals ${damage}.`, "log-damage");
+      } else {
+        opponentResult = `${opponentName()} MISSES`;
+        writeLog(`${opponentName()} rolls ${enemyRoll} + 6 and misses.`, "log-miss");
+      }
+
+      if (fighter.playerHp <= 0) {
+        fighter.finished = true;
+        opponentResult = "YOU ARE OUT OF HP";
+        writeLog("You are out of HP. Encounter over.", "log-defeat");
+      }
+    }
+    rollHeadline.textContent = playerRoll === 1 ? "NATURAL 1 - MISS" : playerHit ? "HIT!" : "MISS";
+    rollDetails.textContent = playerDamage > 0 ? `${playerDamage} DAMAGE` : "NO DAMAGE";
+    rollOpponent.textContent = opponentResult;
+    diceOverlay.dataset.result = playerHit ? "hit" : "miss";
+    diceOverlay.classList.add("has-result");
+    updateGame();
+    rollTimeout = window.setTimeout(() => {
+      diceOverlay.classList.remove("is-visible", "has-result");
+      fighter.rolling = false;
+      updateGame();
+    }, resultDuration);
   }
 
   function updateGame() {
@@ -458,8 +613,10 @@ if (game) {
     enemyHp.textContent = fighter.enemyHp;
     playerBar.style.width = `${fighter.playerHp * 5}%`;
     enemyBar.style.width = `${fighter.enemyHp * 5}%`;
-    attackButton.disabled = fighter.finished;
-    status.textContent = fighter.finished
+    attackButton.disabled = fighter.finished || fighter.rolling;
+    status.textContent = fighter.rolling
+      ? "ROLLING"
+      : fighter.finished
       ? fighter.enemyHp <= 0 ? "PLAYER WINS" : "ENCOUNTER OVER"
       : "READY";
 
@@ -468,7 +625,7 @@ if (game) {
       const other = stat === "attack" ? "armor" : "attack";
       const step = Number(button.dataset.step);
       const current = fighter[stat];
-      button.disabled = fighter.finished || current + step < 2 || current + step > 6 || fighter[other] - step < 2 || fighter[other] - step > 6;
+      button.disabled = fighter.finished || fighter.rolling || current + step < 2 || current + step > 6 || fighter[other] - step < 2 || fighter[other] - step > 6;
     }
 
     for (const stat of ["attack", "armor"]) {
@@ -488,50 +645,47 @@ if (game) {
       return;
     }
 
-    if (event.target.closest("[data-attack]") && !fighter.finished) {
-      fighter.round += 1;
+    if (event.target.closest("[data-attack]") && !fighter.finished && !fighter.rolling) {
       const playerRoll = Math.ceil(Math.random() * 20);
-      if (playerRoll === 1) {
-        writeLog(`Natural 1. The attack misses.`, "log-miss");
-      } else if (playerRoll + fighter.attack >= 15) {
-        const damage = Math.ceil(Math.random() * 6);
-        fighter.enemyHp = Math.max(0, fighter.enemyHp - damage);
-        writeLog(`d20 ${playerRoll} + ${fighter.attack} hits for ${damage} damage.`, "log-hit");
-      } else {
-        writeLog(`d20 ${playerRoll} + ${fighter.attack} misses.`, "log-miss");
-      }
-
-      if (fighter.enemyHp <= 0) {
-        fighter.finished = true;
-        writeLog(`${opponentName()} is down. Encounter over.`, "log-hit");
-      } else {
-        const enemyRoll = Math.ceil(Math.random() * 20);
-        if (enemyRoll === 1) {
-          writeLog(`${opponentName()} rolls a natural 1 and misses.`, "log-hit");
-        } else if (enemyRoll + 6 >= fighter.armor + 13) {
-          const damage = Math.ceil(Math.random() * 6);
-          fighter.playerHp = Math.max(0, fighter.playerHp - damage);
-          writeLog(`${opponentName()} hits: d20 ${enemyRoll} + 6 deals ${damage}.`, "log-miss");
-        } else {
-          writeLog(`${opponentName()} rolls ${enemyRoll} + 6 and misses.`, "log-hit");
-        }
-
-        if (fighter.playerHp <= 0) {
-          fighter.finished = true;
-          writeLog("You are out of HP. Encounter over.", "log-miss");
-        }
-      }
+      fighter.rolling = true;
       updateGame();
+      diceOverlay.classList.add("is-visible");
+      diceOverlay.classList.remove("has-result");
+      delete diceOverlay.dataset.result;
+      if (rollDuration > 0) {
+        attackDie.classList.remove("is-rolling");
+        void attackDie.offsetWidth;
+        attackDie.classList.add("is-rolling");
+        rollInterval = window.setInterval(() => {
+          attackDieFace.textContent = String(Math.ceil(Math.random() * 20));
+        }, 65);
+        rollTimeout = window.setTimeout(() => {
+          window.clearInterval(rollInterval);
+          rollInterval = 0;
+          attackDie.classList.remove("is-rolling");
+          attackDieFace.textContent = String(playerRoll);
+          resolveAttack(playerRoll);
+        }, rollDuration);
+      } else {
+        attackDieFace.textContent = String(playerRoll);
+        resolveAttack(playerRoll);
+      }
       return;
     }
 
     if (event.target.closest("[data-reset]")) {
+      stopAttackRoll();
       fighter.playerHp = 20;
       fighter.enemyHp = 20;
       fighter.attack = 4;
       fighter.armor = 4;
       fighter.round = 0;
       fighter.finished = false;
+      fighter.rolling = false;
+      attackDieFace.textContent = "20";
+      rollHeadline.textContent = "";
+      rollDetails.textContent = "";
+      rollOpponent.textContent = "";
       log.replaceChildren();
       writeLog("Choose a loadout, then start the encounter.");
       updateGame();

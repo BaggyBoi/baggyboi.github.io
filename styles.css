@@ -682,6 +682,7 @@ h2 em,
   grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1fr);
   gap: 8%;
   padding-block: 100px 74px;
+  scroll-margin-block-start: 20px;
 }
 
 .play-heading h2 {
@@ -697,10 +698,148 @@ h2 em,
 }
 
 .game-panel {
+  position: relative;
   padding: 24px 25px 22px;
   background: var(--ink);
   color: var(--paper-light);
   box-shadow: 9px 9px 0 var(--orange);
+}
+
+.dice-roll-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(42, 30, 21, 0.25), rgba(42, 30, 21, 0.06) 34%, transparent 62%);
+  opacity: 0;
+  perspective: 700px;
+  pointer-events: none;
+  transition: opacity 140ms ease, visibility 140ms ease;
+  visibility: hidden;
+}
+
+.dice-roll-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.attack-die {
+  display: grid;
+  width: 102px;
+  height: 102px;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.attack-die svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 13px 10px rgba(0, 0, 0, 0.42));
+}
+
+.attack-die .die-body {
+  fill: var(--orange);
+  stroke: var(--paper-light);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.attack-die .die-facet {
+  fill: none;
+  stroke: var(--paper-light);
+  stroke-width: 1;
+  opacity: 0.74;
+}
+
+.attack-die text {
+  fill: var(--paper-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.attack-die.is-rolling {
+  animation: combat-die-roll 780ms cubic-bezier(0.25, 0.72, 0.3, 1) both;
+}
+
+.dice-roll-overlay.has-result .attack-die {
+  filter: drop-shadow(0 0 16px rgba(255, 232, 175, 0.72));
+  transform: translateY(-26px) scale(0.82);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.dice-roll-callout {
+  position: absolute;
+  z-index: 2;
+  top: 54%;
+  left: 50%;
+  width: min(90%, 450px);
+  padding: 13px 20px 11px;
+  transform: translate(-50%, -40%) scale(0.82);
+  border: 4px double var(--paper-light);
+  border-radius: 10px;
+  background: rgba(57, 39, 29, 0.96);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.45);
+  color: var(--paper-light);
+  opacity: 0;
+  text-align: center;
+  transition: opacity 160ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.dice-roll-overlay.has-result .dice-roll-callout {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.dice-roll-overlay[data-result="hit"] .dice-roll-callout {
+  border-color: #b9d48b;
+  background: rgba(42, 75, 43, 0.96);
+}
+
+.dice-roll-overlay[data-result="miss"] .dice-roll-callout {
+  border-color: #e6a079;
+  background: rgba(91, 43, 31, 0.97);
+}
+
+.dice-roll-callout [data-roll-headline] {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.dice-roll-callout [data-roll-details] {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: clamp(18px, 2.5vw, 28px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-roll-callout .dice-roll-opponent {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: clamp(11px, 1.4vw, 15px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes combat-die-roll {
+  0% { transform: translateY(22px) rotateX(0) rotateY(0) rotateZ(0) scale(0.55); }
+  18% { transform: translateY(-56px) rotateX(130deg) rotateY(75deg) rotateZ(90deg) scale(1.12); }
+  38% { transform: translateY(18px) rotateX(255deg) rotateY(190deg) rotateZ(205deg) scale(0.9); }
+  61% { transform: translateY(-42px) rotateX(390deg) rotateY(305deg) rotateZ(330deg) scale(1.08); }
+  82% { transform: translateY(10px) rotateX(530deg) rotateY(430deg) rotateZ(455deg) scale(0.97); }
+  100% { transform: translateY(0) rotateX(720deg) rotateY(540deg) rotateZ(540deg) scale(1); }
 }
 
 .game-topline,
@@ -844,20 +983,61 @@ h2 em,
 }
 
 .combat-log {
-  min-height: 60px;
+  height: 180px;
+  min-height: 0;
+  overflow-y: auto;
   padding-block: 12px;
   color: var(--paper-light);
   font-size: 10px;
   line-height: 1.7;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--orange) transparent;
+  scrollbar-width: thin;
+}
+
+.combat-log::-webkit-scrollbar {
+  width: 8px;
+}
+
+.combat-log::-webkit-scrollbar-thumb {
+  border: 2px solid var(--paper-light);
+  border-radius: 8px;
+  background: var(--orange);
 }
 
 .combat-log p {
   margin: 0 0 4px;
+  overflow-wrap: anywhere;
 }
 
 .combat-log p span {
   margin-right: 10px;
   color: var(--blue);
+}
+
+.combat-log .combat-log-result {
+  display: inline-block;
+  min-width: 48px;
+  margin-right: 7px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #355c3b;
+  color: #fff3d4;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.combat-log .log-miss .combat-log-result,
+.combat-log .log-damage .combat-log-result,
+.combat-log .log-defeat .combat-log-result {
+  background: #9c4432;
+}
+
+.combat-log .log-win .combat-log-result {
+  background: #355c3b;
 }
 
 .combat-log .log-hit {
@@ -1142,6 +1322,15 @@ h2 em,
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 0.95;
+}
+
+.github-project-copy h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.github-project-copy h3 a:hover {
+  color: var(--orange);
 }
 
 .github-project-copy > p:not(.eyebrow) {
@@ -1541,6 +1730,12 @@ h2 em,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .attack-die.is-rolling,
+  .dice-roll-overlay {
+    animation: none;
+    transition: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -8383,8 +8578,12 @@ h2 em,
 
 .pirate-site[data-theme="pirate"] .list-footnote {
   border-color: var(--pirate-brass);
-  background-color: var(--pirate-sea);
+  background-color: transparent;
   color: var(--pirate-paper);
+}
+
+.pirate-site[data-theme="pirate"] .statement-band {
+  background-color: transparent;
 }
 
 .pirate-site[data-theme="pirate"] .facts-strip > div {

@@ -1,110 +1,120 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
-  <title id="title">The dice duel, rules map</title>
-  <desc id="desc">An engraved twenty-sided attack die leads to a six-sided damage die, surrounded by constellations and a natural-one warning.</desc>
+  <title id="title">The dice duel, combat field manual</title>
+  <desc id="desc">A raised jade twenty-sided attack die leads to a carved six-sided damage die on an antique parchment and wood field manual.</desc>
   <defs>
-    <linearGradient id="map-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#111b32"/>
-      <stop offset=".52" stop-color="#253653"/>
-      <stop offset="1" stop-color="#4a2d43"/>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#795437"/>
+      <stop offset=".48" stop-color="#4b3023"/>
+      <stop offset="1" stop-color="#291d18"/>
     </linearGradient>
-    <linearGradient id="gold-edge" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#fff1ce"/>
+      <stop offset=".52" stop-color="#f2e3bd"/>
+      <stop offset="1" stop-color="#d8bd83"/>
+    </linearGradient>
+    <linearGradient id="brass" x2="1" y2="1">
       <stop stop-color="#fff0bd"/>
-      <stop offset=".35" stop-color="#dbac62"/>
-      <stop offset=".7" stop-color="#fff1c8"/>
-      <stop offset="1" stop-color="#9f694a"/>
+      <stop offset=".28" stop-color="#d9b866"/>
+      <stop offset=".55" stop-color="#fff1bf"/>
+      <stop offset="1" stop-color="#8f6235"/>
     </linearGradient>
-    <linearGradient id="d20-face" x1="0" y1="0" x2=".8" y2="1">
-      <stop stop-color="#60d9d0"/>
-      <stop offset=".47" stop-color="#277f91"/>
-      <stop offset="1" stop-color="#162c50"/>
+    <linearGradient id="jade" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#a7e0c3"/>
+      <stop offset=".32" stop-color="#398b78"/>
+      <stop offset=".7" stop-color="#1b594e"/>
+      <stop offset="1" stop-color="#102e2a"/>
     </linearGradient>
-    <linearGradient id="d20-side" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#b45662"/>
-      <stop offset="1" stop-color="#40243f"/>
+    <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0bd73"/>
+      <stop offset=".5" stop-color="#b75b3e"/>
+      <stop offset="1" stop-color="#622e27"/>
     </linearGradient>
-    <linearGradient id="d6-face" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#f2cb77"/>
-      <stop offset=".55" stop-color="#bd773f"/>
-      <stop offset="1" stop-color="#773d42"/>
-    </linearGradient>
-    <pattern id="star-map" width="56" height="48" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="12" r="1" fill="#dff8ef" opacity=".48"/>
-      <circle cx="39" cy="34" r=".8" fill="#ffdca2" opacity=".55"/>
-      <path d="M27 5v5m-2.5-2.5h5" stroke="#bce9e7" stroke-width=".7" opacity=".45"/>
+    <pattern id="paper-fibers" width="48" height="34" patternUnits="userSpaceOnUse">
+      <path d="M4 8h13m19 17h8M22 3h4M7 29h5" stroke="#8b673e" stroke-width=".7" opacity=".16"/>
+      <circle cx="31" cy="8" r=".8" fill="#8b673e" opacity=".2"/>
     </pattern>
-    <filter id="die-shadow" x="-35%" y="-35%" width="180%" height="190%">
+    <filter id="board-shadow" x="-.1" y="-.1" width="1.2" height="1.3">
       <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
-      <feOffset dy="9" result="offset"/>
-      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.04 0 0 0 0 0.11 0 0 0 .75 0" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feOffset dy="8" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="dice-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="object-shadow" x="-.3" y="-.3" width="1.7" height="1.8">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset dy="7" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect width="640" height="480" fill="url(#map-bg)"/>
-  <rect width="640" height="480" fill="url(#star-map)"/>
-  <path d="M25 42 39 28h562l14 14v396l-14 14H39l-14-14z" fill="none" stroke="url(#gold-edge)" stroke-width="2"/>
-  <path d="M34 50 46 38h548l12 12v380l-12 12H46l-12-12z" fill="none" stroke="#8bd4ce" stroke-width="1" opacity=".6"/>
-  <g fill="none" stroke="#f4d18c" opacity=".24">
-    <circle cx="172" cy="216" r="132" stroke-width="1"/>
-    <circle cx="172" cy="216" r="147" stroke-width="1" stroke-dasharray="2 8"/>
-    <path d="M172 57v18m0 282v18M13 216h18m282 0h18M60 104l13 13m198 198 13 13M284 104l-13 13M73 315l-13 13" stroke-width="1.5"/>
+  <rect width="640" height="480" rx="18" fill="url(#wood)"/>
+  <path d="M12 73h616M12 405h616M18 146h604M18 332h604" stroke="#d2a864" stroke-width="2" opacity=".2"/>
+  <path d="M16 82h608M16 397h608" stroke="#201913" stroke-width="3" opacity=".5"/>
+  <rect x="20" y="22" width="600" height="436" rx="15" fill="url(#paper)" stroke="url(#brass)" stroke-width="8" filter="url(#board-shadow)"/>
+  <rect x="31" y="33" width="578" height="414" rx="10" fill="url(#paper-fibers)" stroke="#795534" stroke-width="2"/>
+  <rect x="39" y="41" width="562" height="398" rx="7" fill="none" stroke="#bd9650" stroke-width="1.5" opacity=".85"/>
+  <g fill="url(#brass)" stroke="#62472b" stroke-width="2">
+    <circle cx="47" cy="49" r="5"/><circle cx="593" cy="49" r="5"/>
+    <circle cx="47" cy="431" r="5"/><circle cx="593" cy="431" r="5"/>
   </g>
-  <text x="54" y="71" fill="#f3d9a1" font-family="monospace" font-size="12" letter-spacing="2">FIELD MANUAL / COMBAT RITUAL</text>
-  <text x="493" y="71" fill="#9ee6d7" font-family="monospace" font-size="11" letter-spacing="1">D20 → D6</text>
-  <path d="M52 84h536" stroke="#d7b87d" stroke-width="1" opacity=".55"/>
+  <text x="54" y="72" fill="#4b3023" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="1.5">FIELD MANUAL / COMBAT RITUAL</text>
+  <text x="508" y="72" fill="#87502f" font-family="Georgia, serif" font-size="13" font-weight="bold">D20 TO D6</text>
+  <path d="M54 84h532" stroke="#9e7941" stroke-width="2"/>
+  <path d="M54 87h532" stroke="#fff4d7" stroke-width="1" opacity=".8"/>
 
-  <g transform="translate(0 3)" filter="url(#die-shadow)">
-    <path d="m172 96 77 39 25 83-42 81-60 31-61-31-42-81 25-83z" fill="#172642" stroke="url(#gold-edge)" stroke-width="5" stroke-linejoin="round"/>
-    <path d="m172 96 77 39-77 42-77-42m77 42v111m0-111 77 42m-77-42-77 42m77 69-60 53m60-53 60 53m-102-134 42 81 42-81m-102 0h120" fill="none" stroke="#91d9d0" stroke-width="2.5" opacity=".82" stroke-linejoin="round"/>
-    <path d="m172 177 77-42 25 83-102 42-102-42 25-83z" fill="url(#d20-face)" stroke="#d7f0d7" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="m172 177 77-42-77 84-77-84m77 84v-84m0 84 102-42m-102 42-102-42" fill="none" stroke="#e5f4dd" stroke-width="1.3" opacity=".85"/>
-    <text x="146" y="216" fill="#fff1bd" font-family="Georgia, serif" font-size="42" font-weight="bold">20</text>
-    <text x="128" y="238" fill="#d6fff1" font-family="monospace" font-size="8" letter-spacing="2">CRITICAL</text>
-    <path d="m171 115 4 9 10 1-7 6 2 9-9-5-8 5 2-9-7-6 10-1z" fill="#fff0bc" opacity=".85"/>
-    <g fill="#e9d29b" font-family="Georgia, serif" font-size="12">
-      <text x="113" y="158" transform="rotate(-29 113 158)">7</text>
-      <text x="225" y="162" transform="rotate(29 225 162)">14</text>
-      <text x="102" y="255" transform="rotate(28 102 255)">3</text>
-      <text x="230" y="257" transform="rotate(-28 230 257)">11</text>
-      <text x="166" y="286">8</text>
+  <g fill="none" stroke="#9c7848" opacity=".34">
+    <circle cx="184" cy="216" r="123" stroke-width="1.5"/>
+    <circle cx="184" cy="216" r="139" stroke-width="1" stroke-dasharray="3 9"/>
+    <path d="M184 65v15m0 272v15M33 216h15m272 0h15M77 109l11 11m192 192 11 11m0-214-11 11M88 312l-11 11" stroke-width="2"/>
+  </g>
+  <ellipse cx="184" cy="317" rx="88" ry="15" fill="#573e2c" opacity=".22"/>
+  <g filter="url(#object-shadow)" stroke-linejoin="round">
+    <path d="m184 103 76 41 25 81-41 79-60 31-61-31-42-79 26-81z" fill="#163a34" stroke="url(#brass)" stroke-width="8"/>
+    <path d="m184 103 76 41-76 43-77-43m77 43v108m0-108 76 42m-76-42-77 42m77 66-60 54m60-54 60 54m-102-120 42 79 42-79m-102 0h120" fill="none" stroke="#c8e3bf" stroke-width="2.5" opacity=".88"/>
+    <path d="m184 187 76-43 25 81-101 43-101-43 24-81z" fill="url(#jade)" stroke="#eff0c8" stroke-width="3"/>
+    <path d="m184 187 76-43-76 84-77-84m77 84v-84m0 84 101-43m-101 43-101-43" fill="none" stroke="#e9e9c2" stroke-width="1.5" opacity=".9"/>
+    <path d="m184 187 76-43-76 84z" fill="#c1ebc4" opacity=".2"/>
+    <path d="m184 187-77-43-24 81 101 43z" fill="#052f2a" opacity=".22"/>
+    <path d="m183 121 4 9 10 1-7 6 2 10-9-5-8 5 2-10-7-6 10-1z" fill="#fff1bf"/>
+    <text x="157" y="222" fill="#fff0bd" font-family="Georgia, serif" font-size="44" font-weight="bold">20</text>
+    <text x="137" y="244" fill="#e1ead0" font-family="Georgia, serif" font-size="9" font-weight="bold" letter-spacing="2">CRITICAL</text>
+    <g fill="#e7d4a0" font-family="Georgia, serif" font-size="13" font-weight="bold">
+      <text x="123" y="166" transform="rotate(-29 123 166)">7</text>
+      <text x="236" y="169" transform="rotate(29 236 169)">14</text>
+      <text x="111" y="260" transform="rotate(28 111 260)">3</text>
+      <text x="241" y="261" transform="rotate(-28 241 261)">11</text>
+      <text x="180" y="291">8</text>
     </g>
-    <path d="M90 204c18-11 30-11 44 0m76 0c14-11 27-11 44 0" fill="none" stroke="#ffd99d" stroke-width="1" opacity=".8"/>
   </g>
-  <text x="116" y="342" fill="#fff0bd" font-family="monospace" font-size="12" letter-spacing="1.4">ATTACK / D20 + BONUS</text>
+  <text x="116" y="352" fill="#593d28" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">ATTACK / D20 + BONUS</text>
 
-  <g fill="none" stroke="#f0c887" filter="url(#dice-glow)">
-    <path d="M315 205h51m-15-13 15 13-15 13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(331 211)" filter="url(#object-shadow)">
+    <path d="M-21-19h42v38l-21 17-21-17z" fill="url(#brass)" stroke="#6b492b" stroke-width="2"/>
+    <path d="M-16-15h32v31l-16 13-16-13z" fill="#8a6038" stroke="#fff0bd" stroke-width="2"/>
   </g>
-  <g fill="#ffe5ae" opacity=".9">
-    <path d="m339 174 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
-    <circle cx="351" cy="246" r="2"/><circle cx="325" cy="231" r="1.5"/>
-  </g>
+  <path d="M304 211h55m-14-12 14 12-14 12" fill="none" stroke="#87502f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m331 165 4 9 10 1-7 6 2 9-9-5-8 5 2-9-7-6 10-1z" fill="#ae753a"/>
 
-  <g filter="url(#die-shadow)" stroke-linejoin="round">
-    <path d="m426 151 76-35 77 35-77 38z" fill="#e6b96b" stroke="#fff0bd" stroke-width="4"/>
-    <path d="m426 151 76 38v105l-76-39z" fill="url(#d20-side)" stroke="#f2d89e" stroke-width="4"/>
-    <path d="m502 189 77-38v105l-77 38z" fill="url(#d6-face)" stroke="#fff0bd" stroke-width="4"/>
-    <path d="m426 151 76 38 77-38m-77 38v105" fill="none" stroke="#fff5d5" stroke-width="2" opacity=".76"/>
-    <g fill="#13243b" stroke="#ffe8aa" stroke-width="1.4">
-      <circle cx="450" cy="177" r="4"/><circle cx="477" cy="190" r="4"/><circle cx="450" cy="203" r="4"/>
-      <circle cx="450" cy="225" r="4"/><circle cx="477" cy="238" r="4"/><circle cx="450" cy="251" r="4"/>
-      <circle cx="524" cy="180" r="4"/><circle cx="554" cy="166" r="4"/>
-      <circle cx="524" cy="203" r="4"/><circle cx="554" cy="189" r="4"/>
-      <circle cx="524" cy="226" r="4"/><circle cx="554" cy="212" r="4"/>
+  <ellipse cx="486" cy="306" rx="83" ry="14" fill="#573e2c" opacity=".22"/>
+  <g filter="url(#object-shadow)" stroke-linejoin="round">
+    <path d="m407 151 78-36 80 36-79 40z" fill="#f3d996" stroke="url(#brass)" stroke-width="6"/>
+    <path d="m407 151 79 40v101l-79-40z" fill="url(#ruby)" stroke="#75452f" stroke-width="5"/>
+    <path d="m486 191 79-40v101l-79 40z" fill="url(#brass)" stroke="#75452f" stroke-width="5"/>
+    <path d="m486 191 79-40m-79 40v101" fill="none" stroke="#fff3cf" stroke-width="3" opacity=".9"/>
+    <path d="M418 160 479 190v85l-61-31z" fill="#fff" opacity=".08"/>
+    <g fill="#5a3825" stroke="#f8e4ae" stroke-width="2">
+      <circle cx="431" cy="174" r="5"/><circle cx="459" cy="188" r="5"/><circle cx="431" cy="202" r="5"/>
+      <circle cx="431" cy="225" r="5"/><circle cx="459" cy="239" r="5"/><circle cx="431" cy="253" r="5"/>
+      <circle cx="510" cy="181" r="5"/><circle cx="541" cy="166" r="5"/>
+      <circle cx="510" cy="208" r="5"/><circle cx="541" cy="192" r="5"/>
+      <circle cx="510" cy="235" r="5"/><circle cx="541" cy="218" r="5"/>
     </g>
-    <path d="m502 125 4 9 10 1-7 6 2 9-9-5-8 5 2-9-7-6 10-1z" fill="#fff0bd" stroke="none"/>
+    <path d="m486 121 4 9 10 1-7 6 2 9-9-5-8 5 2-9-7-6 10-1z" fill="#fff1bf" stroke="none"/>
   </g>
-  <text x="432" y="342" fill="#fff0bd" font-family="monospace" font-size="12" letter-spacing="1.4">DAMAGE / ROLL D6</text>
+  <text x="428" y="352" fill="#593d28" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">DAMAGE / ROLL D6</text>
 
-  <g transform="translate(0 0)">
-    <path d="M93 386h454" stroke="#dbb875" stroke-width="1" opacity=".55"/>
-    <path d="M112 408h29m358 0h29" stroke="#8bd4ce" stroke-width="2"/>
-    <circle cx="168" cy="408" r="12" fill="#a6404c" stroke="url(#gold-edge)" stroke-width="2"/>
-    <text x="164" y="413" fill="#fff3d4" font-family="Georgia, serif" font-size="14" font-weight="bold">1</text>
-    <text x="193" y="413" fill="#ffe6aa" font-family="monospace" font-size="12" letter-spacing="1.5">NATURAL ONE ALWAYS MISSES</text>
-    <path d="m75 437 10-10 10 10m460 0 10-10 10 10" fill="none" stroke="#d7b87d" stroke-width="1.5"/>
-  </g>
+  <rect x="93" y="382" width="454" height="39" rx="8" fill="#6c482e" stroke="url(#brass)" stroke-width="3"/>
+  <rect x="99" y="387" width="442" height="29" rx="5" fill="#e4cc91" stroke="#68482f" stroke-width="1.5"/>
+  <circle cx="128" cy="402" r="12" fill="url(#ruby)" stroke="url(#brass)" stroke-width="2"/>
+  <text x="124" y="407" fill="#fff1bf" font-family="Georgia, serif" font-size="14" font-weight="bold">1</text>
+  <text x="151" y="407" fill="#4b3023" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">NATURAL ONE ALWAYS MISSES</text>
 </svg>
