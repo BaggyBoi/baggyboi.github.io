@@ -19,6 +19,11 @@ function updateThemeCopy(themeId) {
     element.textContent = themedText ?? element.getAttribute("data-pirate-text");
   }
 
+  const imageAttribute = `data-${themeId}-src`;
+  for (const image of document.querySelectorAll("img[data-pirate-src]")) {
+    image.src = image.getAttribute(imageAttribute) ?? image.getAttribute("data-pirate-src");
+  }
+
   const labelAttribute = `data-${themeId}-aria-label`;
   for (const element of document.querySelectorAll("[data-pirate-aria-label]")) {
     const themedLabel = element.getAttribute(labelAttribute);
@@ -76,6 +81,15 @@ transitionSpace.setAttribute("aria-hidden", "true");
 transitionSpace.innerHTML = `
   <svg class="theme-transition-space-art" viewBox="0 0 1000 800" preserveAspectRatio="none" focusable="false">
     <defs>
+      <radialGradient id="theme-space-depth" cx=".5" cy=".42" r=".78">
+        <stop stop-color="#17234a"/>
+        <stop offset=".54" stop-color="#0c1534"/>
+        <stop offset="1" stop-color="#070b20"/>
+      </radialGradient>
+      <radialGradient id="theme-space-vignette" cx=".5" cy=".46" r=".72">
+        <stop offset=".48" stop-color="#020614" stop-opacity="0"/>
+        <stop offset="1" stop-color="#020614" stop-opacity=".72"/>
+      </radialGradient>
       <radialGradient id="theme-nebula-violet">
         <stop stop-color="#f16acb" stop-opacity=".64"/>
         <stop offset=".42" stop-color="#8d4cda" stop-opacity=".38"/>
@@ -106,11 +120,11 @@ transitionSpace.innerHTML = `
         <stop offset=".44" stop-color="#67caff" stop-opacity=".08"/>
         <stop offset="1" stop-color="#d47cec" stop-opacity=".3"/>
       </linearGradient>
-      <linearGradient id="theme-planet-sheen" x1="0" y1="0" x2="1" y2="1">
+      <radialGradient id="theme-planet-sheen" cx=".3" cy=".25" r=".86">
         <stop stop-color="#ffc4df"/>
-        <stop offset=".4" stop-color="#8b77de"/>
+        <stop offset=".48" stop-color="#8b77de"/>
         <stop offset="1" stop-color="#173f88"/>
-      </linearGradient>
+      </radialGradient>
       <pattern id="theme-star-grain" width="92" height="76" patternUnits="userSpaceOnUse">
         <circle cx="12" cy="21" r="1" fill="#eaf7ff" opacity=".58"/>
         <circle cx="61" cy="12" r=".8" fill="#d9c9ff" opacity=".7"/>
@@ -121,12 +135,19 @@ transitionSpace.innerHTML = `
         <feGaussianBlur stdDeviation="3" result="blur"/>
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
+      <filter id="theme-planet-shadow" x="-30%" y="-30%" width="160%" height="180%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
+        <feOffset in="blur" dx="2" dy="12" result="shadow"/>
+        <feComponentTransfer in="shadow" result="shadow-alpha"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+        <feMerge><feMergeNode in="shadow-alpha"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
       <clipPath id="theme-planet-clip">
         <circle cx="805" cy="219" r="79"/>
       </clipPath>
     </defs>
-    <rect width="1000" height="800" fill="#070b20"/>
+    <rect width="1000" height="800" fill="url(#theme-space-depth)"/>
     <rect width="1000" height="800" fill="url(#theme-star-grain)"/>
+    <rect width="1000" height="800" fill="url(#theme-space-vignette)"/>
     <ellipse cx="140" cy="229" rx="470" ry="354" fill="url(#theme-nebula-violet)"/>
     <ellipse cx="843" cy="272" rx="390" ry="322" fill="url(#theme-nebula-blue)"/>
     <ellipse cx="548" cy="705" rx="520" ry="310" fill="url(#theme-nebula-rose)"/>
@@ -148,14 +169,21 @@ transitionSpace.innerHTML = `
       <path d="M493 82v24m0 570v24M184 391h24m570 0h24M275 173l17 17m402 402 17 17M711 173l-17 17M292 592l-17 17" stroke-width="2"/>
     </g>
     <g opacity=".8">
+      <circle cx="805" cy="219" r="97" fill="#69d9ff" opacity=".13" filter="url(#theme-planet-shadow)"/>
+      <ellipse cx="805" cy="225" rx="132" ry="39" transform="rotate(-21 805 225)" fill="#020614" opacity=".46" filter="url(#theme-planet-shadow)"/>
       <ellipse cx="805" cy="219" rx="118" ry="29" transform="rotate(-21 805 219)" fill="none" stroke="#ffd99d" stroke-width="6" opacity=".67"/>
       <ellipse cx="805" cy="219" rx="112" ry="25" transform="rotate(-21 805 219)" fill="none" stroke="#fff1d2" stroke-width="1.5" opacity=".8"/>
-      <circle cx="805" cy="219" r="79" fill="url(#theme-planet-sheen)" stroke="#ffdfbd" stroke-width="2"/>
+      <circle cx="805" cy="219" r="79" fill="url(#theme-planet-sheen)" stroke="#ffdfbd" stroke-width="2" filter="url(#theme-planet-shadow)"/>
       <g clip-path="url(#theme-planet-clip)" fill="none" stroke-linecap="round">
+        <circle cx="778" cy="193" r="15" fill="#352f72" fill-opacity=".32" stroke="#ffd7e8" stroke-opacity=".3" stroke-width="2"/>
+        <ellipse cx="837" cy="239" rx="12" ry="8" fill="#233d7d" fill-opacity=".36" stroke="#c6f3ff" stroke-opacity=".28" stroke-width="2"/>
+        <circle cx="839" cy="179" r="6" fill="#f3a9d8" fill-opacity=".3" stroke="#ffe5ef" stroke-opacity=".32" stroke-width="1.5"/>
         <path d="M724 193c42-19 91-14 154 12M720 225c49-18 105-13 171 10M728 257c46-16 97-12 153 7" stroke="#ffd1ca" stroke-width="11" opacity=".3"/>
         <path d="M747 158c21 34 31 77 25 126M807 139c-12 46-5 96 14 152M852 151c-13 28-14 69 1 113" stroke="#c5f7ff" stroke-width="5" opacity=".27"/>
         <path d="M730 208c45-17 96-12 156 9" stroke="#fff3d4" stroke-width="2" opacity=".72"/>
       </g>
+      <circle cx="779" cy="190" r="18" fill="none" stroke="#fff0f8" stroke-width="2" opacity=".22"/>
+      <path d="M746 178c14-25 34-40 59-46" fill="none" stroke="#fff0f8" stroke-width="3" stroke-linecap="round" opacity=".64"/>
       <ellipse cx="805" cy="219" rx="118" ry="29" transform="rotate(-21 805 219)" fill="none" stroke="#f8a5da" stroke-width="3" stroke-dasharray="3 7"/>
     </g>
     <g fill="#e9f4ff" filter="url(#theme-starlight)">
@@ -212,22 +240,40 @@ transitionJar.innerHTML = `
   <svg class="theme-transition-jar-art" viewBox="0 -11 1000 800" preserveAspectRatio="none" focusable="false">
     <defs>
       <linearGradient id="theme-jar-glass" x1="0" x2="1">
-        <stop stop-color="#99e5ff" stop-opacity=".25"/>
-        <stop offset=".16" stop-color="#e9fbff" stop-opacity=".04"/>
-        <stop offset=".5" stop-color="#bdeaff" stop-opacity=".1"/>
-        <stop offset=".84" stop-color="#d7f6ff" stop-opacity=".05"/>
-        <stop offset="1" stop-color="#82d8ff" stop-opacity=".3"/>
+        <stop stop-color="#99e5ff" stop-opacity=".42"/>
+        <stop offset=".08" stop-color="#e9fbff" stop-opacity=".12"/>
+        <stop offset=".2" stop-color="#e9fbff" stop-opacity=".025"/>
+        <stop offset=".5" stop-color="#bdeaff" stop-opacity=".08"/>
+        <stop offset=".82" stop-color="#d7f6ff" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#82d8ff" stop-opacity=".38"/>
+      </linearGradient>
+      <linearGradient id="theme-jar-glass-shade" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#102440" stop-opacity=".54"/>
+        <stop offset=".1" stop-color="#c5f4ff" stop-opacity=".16"/>
+        <stop offset=".28" stop-color="#ffffff" stop-opacity=".025"/>
+        <stop offset=".76" stop-color="#d8f8ff" stop-opacity=".035"/>
+        <stop offset=".92" stop-color="#a8e7ff" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#102440" stop-opacity=".58"/>
       </linearGradient>
       <linearGradient id="theme-jar-cork" x1="0" y1="0" x2="1" y2="1">
         <stop stop-color="#f2d89d"/>
         <stop offset=".5" stop-color="#98744b"/>
         <stop offset="1" stop-color="#e3c28a"/>
       </linearGradient>
+      <linearGradient id="theme-jar-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#fff5c8"/>
+        <stop offset=".48" stop-color="#d8ad62"/>
+        <stop offset="1" stop-color="#8c6339"/>
+      </linearGradient>
       <linearGradient id="theme-jar-liquid" x1="0" y1="0" x2="0" y2="1">
         <stop stop-color="#77eaff" stop-opacity=".06"/>
         <stop offset=".42" stop-color="#52caff" stop-opacity=".3"/>
         <stop offset="1" stop-color="#7c62df" stop-opacity=".48"/>
       </linearGradient>
+      <pattern id="theme-jar-cork-grain" width="19" height="15" patternUnits="userSpaceOnUse">
+        <path d="M2 4 5 2m4 8 4-3m2 6 2-2" stroke="#684a31" stroke-width="1" opacity=".45"/>
+        <circle cx="13" cy="3" r="1" fill="#fff0c8" opacity=".65"/>
+      </pattern>
       <clipPath id="theme-jar-interior">
         <path d="M432 76H568V132C568 171 595 190 631 214 672 241 690 271 690 312V658C690 696 663 724 626 724H374C337 724 310 696 310 658V312C310 271 328 241 369 214 405 190 432 171 432 132Z"/>
       </clipPath>
@@ -235,7 +281,14 @@ transitionJar.innerHTML = `
         <feGaussianBlur stdDeviation="5" result="blur"/>
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
+      <filter id="theme-jar-shadow" x="-30%" y="-20%" width="160%" height="170%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/>
+        <feOffset in="blur" dx="0" dy="18" result="shadow"/>
+        <feComponentTransfer in="shadow" result="shadow-alpha"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+        <feMerge><feMergeNode in="shadow-alpha"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
     </defs>
+    <path d="M420 60H580V128C580 163 604 183 640 207 682 235 704 267 704 310V660C704 707 671 740 628 740H372C329 740 296 707 296 660V310C296 267 318 235 360 207 396 183 420 163 420 128Z" fill="#030715" opacity=".62" filter="url(#theme-jar-shadow)"/>
     <g clip-path="url(#theme-jar-interior)">
       <path d="M290 594Q380 574 464 596T640 594 720 592V750H280Z" fill="url(#theme-jar-liquid)"/>
       <path d="M300 610Q380 590 464 612T640 610 710 608" fill="none" stroke="#9af3ff" stroke-width="3" opacity=".68"/>
@@ -244,21 +297,31 @@ transitionJar.innerHTML = `
       <circle cx="642" cy="526" r="4" fill="#b9f4ff" opacity=".68"/>
       <circle cx="402" cy="630" r="3" fill="#fff0bd" opacity=".8"/>
       <circle cx="600" cy="578" r="3" fill="#fff0bd" opacity=".74"/>
+      <circle cx="452" cy="550" r="7" fill="none" stroke="#e8fbff" stroke-width="2" opacity=".54"/>
+      <circle cx="567" cy="649" r="9" fill="none" stroke="#bcefff" stroke-width="2" opacity=".42"/>
+      <path d="M342 681Q410 698 472 686M528 690Q587 700 650 680" fill="none" stroke="#f4fcff" stroke-width="2" opacity=".32"/>
     </g>
     <path d="M420 60H580V128C580 163 604 183 640 207 682 235 704 267 704 310V660C704 707 671 740 628 740H372C329 740 296 707 296 660V310C296 267 318 235 360 207 396 183 420 163 420 128Z" fill="url(#theme-jar-glass)" stroke="#bcefff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M420 60H580V128C580 163 604 183 640 207 682 235 704 267 704 310V660C704 707 671 740 628 740H372C329 740 296 707 296 660V310C296 267 318 235 360 207 396 183 420 163 420 128Z" fill="url(#theme-jar-glass-shade)" opacity=".56"/>
     <path d="M432 69H568V128C568 166 594 185 628 208M372 728H628" fill="none" stroke="#f4fcff" stroke-width="4" stroke-linecap="round" opacity=".74"/>
     <path d="M434 60V38Q500 18 566 38V60Z" fill="url(#theme-jar-cork)" stroke="#f4dca8" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M434 60V38Q500 18 566 38V60Z" fill="url(#theme-jar-cork-grain)" opacity=".48"/>
     <path d="M447 43Q500 29 553 43M451 52H549" fill="none" stroke="#fff0c8" stroke-width="3" stroke-linecap="round" opacity=".78"/>
+    <ellipse cx="500" cy="61" rx="81" ry="10" fill="#94d6ed" fill-opacity=".3" stroke="#f4fcff" stroke-width="4"/>
     <path d="M412 75H588M414 91H586" fill="none" stroke="#f5d99b" stroke-width="5" stroke-linecap="round"/>
     <path d="M326 325V642C326 675 340 695 366 708M674 325V642C674 675 660 695 634 708" fill="none" stroke="#ecfaff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    <path d="M342 314V611C342 651 350 678 375 697M658 314V611C658 651 650 678 625 697" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".44"/>
     <path d="M344 232Q392 201 408 165M656 232Q608 201 592 165" fill="none" stroke="#f1d59a" stroke-width="4" stroke-linecap="round" opacity=".8"/>
     <path d="M354 272Q374 257 391 251M646 272Q626 257 609 251" fill="none" stroke="#e5f8ff" stroke-width="3" stroke-linecap="round" opacity=".66"/>
     <circle cx="350" cy="411" r="15" fill="#0b1638" fill-opacity=".36" stroke="#f0d99f" stroke-width="3"/>
     <circle cx="650" cy="411" r="15" fill="#0b1638" fill-opacity=".36" stroke="#f0d99f" stroke-width="3"/>
-    <path d="m350 400 3.2 7.6 8.2.7-6.2 5.4 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.4 8.2-.7zM650 400l3.2 7.6 8.2.7-6.2 5.4 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.4 8.2-.7z" fill="#ffe9ad" filter="url(#theme-jar-glow)"/>
+    <path d="m350 400 3.2 7.6 8.2.7-6.2 5.4 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.4 8.2-.7zM650 400l3.2 7.6 8.2.7-6.2 5.4 1.8 8-7-4.3-7 4.3 1.8-8-6.2-5.4 8.2-.7z" fill="url(#theme-jar-gold)" filter="url(#theme-jar-glow)"/>
     <path d="M366 685Q500 714 634 685" fill="none" stroke="#f3d9a1" stroke-width="3" opacity=".76"/>
     <circle cx="388" cy="487" r="4" fill="#dffaff" opacity=".8"/>
     <circle cx="612" cy="527" r="5" fill="#dffaff" opacity=".76"/>
+    <path d="M390 295C378 315 374 340 374 367M610 295C622 315 626 340 626 367" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+    <path d="M407 135Q406 178 384 199M593 135Q594 178 616 199" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".58"/>
+    <ellipse cx="500" cy="733" rx="122" ry="12" fill="#d9f7ff" fill-opacity=".18"/>
   </svg>
 `;
 document.body.append(themeButton, themeAnnouncer, transitionSpace, transitionJar);
@@ -481,6 +544,107 @@ document.addEventListener("click", (event) => {
   }, 500);
 });
 
+const videoConfirmation = document.querySelector("[data-video-confirmation]");
+
+if (videoConfirmation instanceof HTMLDialogElement) {
+  const videoConfirmationStep = videoConfirmation.querySelector("[data-video-confirmation-step]");
+  const videoConfirmationTitle = videoConfirmation.querySelector("[data-video-confirmation-title]");
+  const videoConfirmationMessage = videoConfirmation.querySelector("[data-video-confirmation-message]");
+  const videoConfirmationCancel = videoConfirmation.querySelector("[data-video-cancel]");
+  const videoConfirmationContinue = videoConfirmation.querySelector("[data-video-continue]");
+  const videoPrompts = [
+    {
+      title: "Are you sure?",
+      message: "You're about to leave this page and open a project video on YouTube.",
+      cancel: "No, stay here",
+      proceed: "Yes, continue"
+    },
+    {
+      title: "Are you really sure??",
+      message: "It is still YouTube. You can stay here and explore the projects instead.",
+      cancel: "Actually, I'll stay",
+      proceed: "Yes, I'm really sure"
+    },
+    {
+      title: "Please don't.",
+      message: "Last chance to change your mind. Do you still want to open the video?",
+      cancel: "Fine, I'll stay",
+      proceed: "I insist, open it"
+    }
+  ];
+  let pendingVideoUrl = "";
+  let videoPromptIndex = 0;
+
+  function showVideoPrompt() {
+    const prompt = videoPrompts[videoPromptIndex];
+    videoConfirmationStep.textContent = `VIDEO CHECK / ${videoPromptIndex + 1} OF ${videoPrompts.length}`;
+    videoConfirmationTitle.textContent = prompt.title;
+    videoConfirmationMessage.textContent = prompt.message;
+    videoConfirmationCancel.textContent = prompt.cancel;
+    videoConfirmationContinue.textContent = prompt.proceed;
+  }
+
+  function cancelVideoOpening() {
+    pendingVideoUrl = "";
+    videoPromptIndex = 0;
+    videoConfirmation.close();
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+
+    const videoButton = event.target.closest("[data-video-url]");
+    if (!(videoButton instanceof HTMLButtonElement) || videoConfirmation.open) {
+      return;
+    }
+
+    const videoUrl = videoButton.dataset.videoUrl;
+    if (!videoUrl) {
+      console.error("A project video button is missing its destination URL.");
+      return;
+    }
+
+    pendingVideoUrl = videoUrl;
+    videoPromptIndex = 0;
+    showVideoPrompt();
+    videoConfirmation.showModal();
+    videoConfirmationCancel.focus();
+  });
+
+  videoConfirmationCancel.addEventListener("click", cancelVideoOpening);
+  videoConfirmationContinue.addEventListener("click", () => {
+    videoPromptIndex += 1;
+    if (videoPromptIndex < videoPrompts.length) {
+      showVideoPrompt();
+      videoConfirmationTitle.focus();
+      return;
+    }
+
+    const videoUrl = pendingVideoUrl;
+    pendingVideoUrl = "";
+    videoPromptIndex = 0;
+    videoConfirmation.close();
+    window.open(videoUrl, "_blank", "noopener,noreferrer");
+  });
+  videoConfirmation.addEventListener("cancel", () => {
+    pendingVideoUrl = "";
+    videoPromptIndex = 0;
+  });
+  videoConfirmation.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      cancelVideoOpening();
+    }
+  });
+  videoConfirmation.addEventListener("click", (event) => {
+    if (event.target === videoConfirmation) {
+      cancelVideoOpening();
+    }
+  });
+}
+
 const game = document.querySelector("[data-game]");
 
 if (game) {
@@ -501,6 +665,9 @@ if (game) {
   const rollHeadline = game.querySelector("[data-roll-headline]");
   const rollDetails = game.querySelector("[data-roll-details]");
   const rollOpponent = game.querySelector("[data-roll-opponent]");
+  const gameOverOverlay = game.querySelector("[data-game-over]");
+  const gameOverTitle = game.querySelector("[data-game-over-title]");
+  const gameOverRetry = game.querySelector("[data-game-retry]");
   const status = game.querySelector("[data-game-status]");
   const playerHp = game.querySelector("[data-player-hp]");
   const enemyHp = game.querySelector("[data-enemy-hp]");
@@ -552,6 +719,7 @@ if (game) {
     rollTimeout = 0;
     attackDie.classList.remove("is-rolling");
     diceOverlay.classList.remove("is-visible", "has-result");
+    delete diceOverlay.dataset.result;
   }
 
   function resolveAttack(playerRoll) {
@@ -613,6 +781,18 @@ if (game) {
     enemyHp.textContent = fighter.enemyHp;
     playerBar.style.width = `${fighter.playerHp * 5}%`;
     enemyBar.style.width = `${fighter.enemyHp * 5}%`;
+    const showGameOver = fighter.finished && !fighter.rolling;
+    if (showGameOver) {
+      const victory = fighter.enemyHp <= 0;
+      gameOverTitle.textContent = victory ? `${opponentName()} has been slain` : "You are defeated";
+      gameOverRetry.textContent = victory ? "Slay another" : "Try again";
+    }
+    const gameJustFinished = showGameOver && !gameOverOverlay.classList.contains("is-visible");
+    gameOverOverlay.classList.toggle("is-visible", showGameOver);
+    gameOverOverlay.setAttribute("aria-hidden", String(!showGameOver));
+    if (gameJustFinished) {
+      gameOverRetry.focus();
+    }
     attackButton.disabled = fighter.finished || fighter.rolling;
     status.textContent = fighter.rolling
       ? "ROLLING"
@@ -630,6 +810,28 @@ if (game) {
 
     for (const stat of ["attack", "armor"]) {
       game.querySelector(`[data-stat-value="${stat}"]`).textContent = fighter[stat];
+    }
+  }
+
+  function resetGame(focusAttack = false) {
+    stopAttackRoll();
+    fighter.playerHp = 20;
+    fighter.enemyHp = 20;
+    fighter.attack = 4;
+    fighter.armor = 4;
+    fighter.round = 0;
+    fighter.finished = false;
+    fighter.rolling = false;
+    attackDieFace.textContent = "20";
+    rollHeadline.textContent = "";
+    rollDetails.textContent = "";
+    rollOpponent.textContent = "";
+    gameOverTitle.textContent = "";
+    log.replaceChildren();
+    writeLog("Choose a loadout, then start the encounter.");
+    updateGame();
+    if (focusAttack) {
+      attackButton.focus();
     }
   }
 
@@ -673,22 +875,9 @@ if (game) {
       return;
     }
 
-    if (event.target.closest("[data-reset]")) {
-      stopAttackRoll();
-      fighter.playerHp = 20;
-      fighter.enemyHp = 20;
-      fighter.attack = 4;
-      fighter.armor = 4;
-      fighter.round = 0;
-      fighter.finished = false;
-      fighter.rolling = false;
-      attackDieFace.textContent = "20";
-      rollHeadline.textContent = "";
-      rollDetails.textContent = "";
-      rollOpponent.textContent = "";
-      log.replaceChildren();
-      writeLog("Choose a loadout, then start the encounter.");
-      updateGame();
+    const retryButton = event.target.closest("[data-game-retry]");
+    if (retryButton || event.target.closest("[data-reset]")) {
+      resetGame(Boolean(retryButton));
     }
 
   });

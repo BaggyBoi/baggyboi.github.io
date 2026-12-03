@@ -67,9 +67,9 @@
     <circle cx="47" cy="49" r="5"/><circle cx="593" cy="49" r="5"/>
     <circle cx="47" cy="431" r="5"/><circle cx="593" cy="431" r="5"/>
   </g>
-  <text x="54" y="70" fill="#4b3023" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="1.5">ORCHARD / GAME LOOP</text>
+  <text x="54" y="70" fill="#4b3023" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="1.5">ORCHARD GAME LOOP</text>
   <rect x="452" y="48" width="135" height="30" rx="8" fill="#6b482d" stroke="url(#brass)" stroke-width="3"/>
-  <text x="470" y="68" fill="#fff0bd" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="1">CATCH / DODGE</text>
+  <text x="470" y="68" fill="#fff0bd" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="1">CATCH AND DODGE</text>
   <path d="M54 84h532" stroke="#9e7941" stroke-width="2"/>
   <path d="M54 87h532" stroke="#fff4d7" stroke-width="1" opacity=".8"/>
 
@@ -115,11 +115,11 @@
 
   <g font-family="Georgia, serif" font-weight="bold" text-anchor="middle">
     <rect x="96" y="210" width="102" height="25" rx="7" fill="#6b482d" stroke="url(#brass)" stroke-width="2"/>
-    <text x="147" y="227" fill="#fff0bd" font-size="12">APPLE / +10</text>
+    <text x="147" y="227" fill="#fff0bd" font-size="12">APPLE PLUS 10</text>
     <rect x="238" y="210" width="108" height="25" rx="7" fill="#6b482d" stroke="url(#brass)" stroke-width="2"/>
-    <text x="292" y="227" fill="#fff0bd" font-size="12">GRAPES / +50</text>
+    <text x="292" y="227" fill="#fff0bd" font-size="12">GRAPES PLUS 50</text>
     <rect x="383" y="210" width="110" height="25" rx="7" fill="#6b482d" stroke="url(#brass)" stroke-width="2"/>
-    <text x="438" y="227" fill="#fff0bd" font-size="12">MELON / +250</text>
+    <text x="438" y="227" fill="#fff0bd" font-size="12">MELON PLUS 250</text>
   </g>
   <rect x="490" y="271" width="76" height="24" rx="7" fill="#6b482d" stroke="url(#brass)" stroke-width="2"/>
   <text x="528" y="287" fill="#fff0bd" font-family="Georgia, serif" font-size="11" font-weight="bold" text-anchor="middle">AVOID</text>

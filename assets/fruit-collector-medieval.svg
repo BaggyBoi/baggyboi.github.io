@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Moonlit harvest run</title>
+  <desc id="desc">Apples and berries fall into a woven basket beneath a crescent moon, while a marked danger fruit should be avoided.</desc>
+  <defs>
+    <linearGradient id="slate" x2="0" y2="1"><stop stop-color="#293d4b"/><stop offset="1" stop-color="#101a24"/></linearGradient>
+    <linearGradient id="silver" x2="1" y2="1"><stop stop-color="#eff4ed"/><stop offset=".5" stop-color="#91a9b5"/><stop offset="1" stop-color="#526a78"/></linearGradient>
+    <linearGradient id="apple" x2=".8" y2="1"><stop stop-color="#f6d47f"/><stop offset=".38" stop-color="#d65d4b"/><stop offset="1" stop-color="#713946"/></linearGradient>
+    <clipPath id="basket-weave"><path d="M215 310h210l-22 70q-83 30-166 0z"/></clipPath>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="480" rx="18" fill="#101a24"/>
+  <rect x="18" y="18" width="604" height="444" rx="14" fill="url(#slate)" stroke="#8195a2" stroke-width="3"/>
+  <rect x="30" y="30" width="580" height="420" rx="9" fill="none" stroke="#d3b76d" stroke-width="1.5"/>
+  <text x="52" y="70" fill="#e8eee5" font-family="Georgia,serif" font-size="21" letter-spacing="2">THE MOONLIT ORCHARD</text>
+  <text x="52" y="108" fill="#d2b96e" font-family="Georgia,serif" font-size="14" letter-spacing="2">GATHER FRUIT AND EVADE CURSES</text>
+  <path d="M527 58a24 24 0 1 0 27 35 28 28 0 1 1-27-35" fill="#f3d982"/>
+  <g fill="#e6d589"><path d="m471 86 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="m570 119 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+  <g stroke="#d3b76d" stroke-width="3" stroke-dasharray="5 8" opacity=".8"><path d="M154 144v105m0-13 0 13-7-10m7 10 7-10"/><path d="M317 144v105m0-13 0 13-7-10m7 10 7-10"/><path d="M477 144v105m0-13 0 13-7-10m7 10 7-10"/></g>
+  <g filter="url(#shadow)">
+    <path d="M154 142q-2-15 10-20m-7 12q14-9 23-2" fill="none" stroke="#8cae81" stroke-width="6" stroke-linecap="round"/>
+    <path d="M154 132c-30-13-42 14-29 34 10 17 39 18 51-1 13-20-4-44-22-33z" fill="url(#apple)" stroke="#e9cb8b" stroke-width="3"/>
+    <g fill="#a88ac0" stroke="#e4d7ed" stroke-width="2"><circle cx="302" cy="145" r="13"/><circle cx="322" cy="137" r="13"/><circle cx="339" cy="150" r="13"/><circle cx="309" cy="164" r="13"/><circle cx="330" cy="167" r="13"/></g>
+    <circle cx="478" cy="146" r="24" fill="#342e43" stroke="#c3a3b9" stroke-width="3"/>
+    <path d="m462 130 32 32m0-32-32 32" stroke="#e9a29b" stroke-width="5"/>
+  </g>
+  <text x="154" y="210" fill="#e8eee5" text-anchor="middle" font-family="Georgia,serif" font-size="14">APPLE PLUS 10</text>
+  <text x="320" y="210" fill="#e8eee5" text-anchor="middle" font-family="Georgia,serif" font-size="14">BERRIES PLUS 50</text>
+  <text x="478" y="210" fill="#e8eee5" text-anchor="middle" font-family="Georgia,serif" font-size="14">CURSED FRUIT AVOID</text>
+  <ellipse cx="320" cy="351" rx="130" ry="16" fill="#080f15" opacity=".5"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M210 310q110-90 220 0" fill="none" stroke="url(#silver)" stroke-width="14"/>
+    <path d="M215 310h210l-22 70q-83 30-166 0z" fill="#674b4e" stroke="#d3b76d" stroke-width="4"/>
+    <g clip-path="url(#basket-weave)">
+      <path d="M224 330h192m-198 17h180m-186 17h168m-174 17h150" stroke="#c99d68" stroke-width="7"/>
+      <path d="M244 321v60m32-68v76m32-83v89m32-89v89m32-83v80m30-74v65" stroke="#a77855" stroke-width="5"/>
+    </g>
+  </g>
+  <rect x="214" y="402" width="212" height="28" rx="6" fill="#172630" stroke="#8296a3"/>
+  <text x="320" y="421" text-anchor="middle" fill="#e8eee5" font-family="Georgia,serif" font-size="14" letter-spacing="1">MOVE THE BASKET</text>
+</svg>

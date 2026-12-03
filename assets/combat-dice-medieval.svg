@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Moonlit realm D20 fighter manual</title>
+  <desc id="desc">A silver-edged jade twenty-sided die and a carved six-sided damage die on a moonlit slate field manual.</desc>
+  <defs>
+    <linearGradient id="slate" x2="0" y2="1"><stop stop-color="#293d4b"/><stop offset="1" stop-color="#101a24"/></linearGradient>
+    <linearGradient id="silver" x2="1" y2="1"><stop stop-color="#eff4ed"/><stop offset=".48" stop-color="#91a9b5"/><stop offset="1" stop-color="#526a78"/></linearGradient>
+    <linearGradient id="jade" x2=".8" y2="1"><stop stop-color="#b7dfbc"/><stop offset=".45" stop-color="#4f927e"/><stop offset="1" stop-color="#1b4945"/></linearGradient>
+    <linearGradient id="ruby" x2=".8" y2="1"><stop stop-color="#eab098"/><stop offset="1" stop-color="#783f48"/></linearGradient>
+    <clipPath id="d20-face"><path d="m204 145 106 55 23 98-65 76h-128l-65-76 23-98z"/></clipPath>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="480" rx="18" fill="#101a24"/>
+  <rect x="18" y="18" width="604" height="444" rx="14" fill="url(#slate)" stroke="#8195a2" stroke-width="3"/>
+  <rect x="30" y="30" width="580" height="420" rx="9" fill="none" stroke="#d3b76d" stroke-width="1.5"/>
+  <path d="M48 95h544M48 365h544" stroke="#8da0aa" opacity=".65"/>
+  <g fill="#f3d982"><path d="m546 49 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="m580 70 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+  <text x="54" y="70" fill="#e8eee5" font-family="Georgia,serif" font-size="21" letter-spacing="2">MOONLIT TRIAL</text>
+  <text x="54" y="123" fill="#d2b96e" font-family="Georgia,serif" font-size="15" letter-spacing="2">ATTACK D20 BONUS</text>
+  <ellipse cx="204" cy="338" rx="82" ry="12" fill="#080f15" opacity=".55"/>
+  <g transform="translate(57 67) scale(.72)" filter="url(#shadow)" stroke-linejoin="round">
+    <path d="m204 145 106 55 23 98-65 76h-128l-65-76 23-98z" fill="#183c3a" stroke="url(#silver)" stroke-width="7"/>
+    <g clip-path="url(#d20-face)">
+      <path d="m204 145 106 55-106 37-106-37m106 37v128m0-128 129 24m-129-24L75 224m129 61-64 89m64-89 64 89m-129-89h129" fill="none" stroke="#c6e0d0" stroke-width="2.5"/>
+      <path d="m204 237 106-37 23 98-129 25-129-25 23-98z" fill="url(#jade)" stroke="#e6ebd9" stroke-width="3"/>
+      <path d="m204 237 106-37-106 62-106-62m106 62v-62m0 62 129-25m-129 25-129-25" fill="none" stroke="#f0f0d7" stroke-width="1.5"/>
+    </g>
+    <text x="166" y="268" fill="#fff2c4" font-family="Georgia,serif" font-size="42" font-weight="bold">20</text>
+  </g>
+  <text x="418" y="123" fill="#d2b96e" font-family="Georgia,serif" font-size="15" letter-spacing="2">DAMAGE D6</text>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="m462 192 76-37 75 37-75 38z" fill="#e6d6a5" stroke="url(#silver)" stroke-width="5"/>
+    <path d="m462 192 76 38v96l-76-38z" fill="url(#ruby)" stroke="#d5c695" stroke-width="4"/>
+    <path d="m538 230 75-38v96l-75 38z" fill="#b9c9b8" stroke="#d5c695" stroke-width="4"/>
+    <g fill="#f7edcf"><circle cx="488" cy="210" r="5"/><circle cx="514" cy="223" r="5"/><circle cx="488" cy="238" r="5"/><circle cx="555" cy="217" r="5"/><circle cx="587" cy="200" r="5"/><circle cx="555" cy="250" r="5"/><circle cx="587" cy="234" r="5"/></g>
+  </g>
+  <path d="M325 245h98m-17-16 17 16-17 16" fill="none" stroke="#d2b96e" stroke-width="4"/>
+  <rect x="124" y="388" width="392" height="38" rx="8" fill="#172630" stroke="#8296a3"/>
+  <text x="320" y="413" text-anchor="middle" fill="#e8eee5" font-family="Georgia,serif" font-size="15" letter-spacing="1.5">NATURAL ONE ALWAYS MISSES</text>
+</svg>

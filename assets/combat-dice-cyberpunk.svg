@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Cyberpunk dice combat interface</title>
+  <desc id="desc">A neon cyan twenty-sided attack die feeds into a magenta six-sided damage die in a dark digital combat interface.</desc>
+  <defs>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#151e2a"/><stop offset="1" stop-color="#080c10"/></linearGradient>
+    <linearGradient id="cyan" x2=".8" y2="1"><stop stop-color="#a1fff1"/><stop offset=".4" stop-color="#15d9d0"/><stop offset="1" stop-color="#087b9a"/></linearGradient>
+    <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#ffb2e8"/><stop offset=".48" stop-color="#eb3cac"/><stop offset="1" stop-color="#702875"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="480" rx="18" fill="#080c10"/>
+  <path d="M26 50V26h46M568 26h46v46M26 430v24h46m496 0h46v-46" fill="none" stroke="#15d9d0" stroke-width="3"/>
+  <rect x="38" y="38" width="564" height="404" rx="8" fill="url(#panel)" stroke="#426273" stroke-width="2"/>
+  <path d="M42 130h556M42 374h556" stroke="#344653"/>
+  <text x="62" y="82" fill="#15d9d0" font-family="monospace" font-size="20" letter-spacing="3">COMBAT DICE ENGINE</text>
+  <text x="62" y="112" fill="#9cb1bf" font-family="monospace" font-size="14">ATTACK BONUS PLUS D20 DAMAGE D6</text>
+  <g stroke="#15d9d0" opacity=".45"><path d="M145 149v195M120 174h50M120 319h50"/><path d="M493 149v195M468 174h50M468 319h50"/></g>
+  <circle cx="251" cy="251" r="105" fill="#12d9cf" opacity=".11" filter="url(#glow)"/>
+  <path d="m251 153 89 47 20 81-55 67h-108l-55-67 20-81z" fill="#12363d" stroke="url(#cyan)" stroke-width="5"/>
+  <path d="m251 153 89 47-89 36-89-36m89 36v107m0-107 109 16m-109-16-109 16m109 52-55 55m55-55 54 55m-109-55h109" fill="none" stroke="#8affef" stroke-width="2"/>
+  <text x="251" y="261" text-anchor="middle" fill="#eaffff" font-family="monospace" font-size="42" font-weight="bold">20</text>
+  <path d="M373 250h58m-15-14 15 14-15 14" fill="none" stroke="#ff55bd" stroke-width="4"/>
+  <circle cx="509" cy="251" r="79" fill="#ed3bac" opacity=".13" filter="url(#glow)"/>
+  <g stroke="#ff9bdf" stroke-width="4" stroke-linejoin="round"><path d="m457 216 52-27 53 27-53 28z" fill="#65315d"/><path d="m457 216 52 28v73l-52-28z" fill="url(#pink)"/><path d="m509 244 53-28v73l-53 28z" fill="#672d65"/></g>
+  <g fill="#fff"><circle cx="476" cy="224" r="4"/><circle cx="493" cy="234" r="4"/><circle cx="476" cy="245" r="4"/><circle cx="476" cy="265" r="4"/><circle cx="493" cy="275" r="4"/><circle cx="476" cy="286" r="4"/><circle cx="523" cy="236" r="4"/><circle cx="541" cy="226" r="4"/><circle cx="523" cy="255" r="4"/><circle cx="541" cy="246" r="4"/></g>
+  <rect x="135" y="394" width="370" height="28" rx="4" fill="#111a24" stroke="#15d9d0"/>
+  <text x="320" y="413" text-anchor="middle" fill="#ff75cb" font-family="monospace" font-size="14" letter-spacing="2">NATURAL ONE ALWAYS MISSES</text>
+</svg>

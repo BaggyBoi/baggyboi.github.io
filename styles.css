@@ -833,6 +833,54 @@ h2 em,
   text-transform: uppercase;
 }
 
+.game-over-overlay {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: inherit;
+  background: rgba(34, 26, 20, 0.95);
+  box-shadow: inset 0 0 0 5px rgba(238, 210, 156, 0.55);
+  color: var(--paper-light);
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity 500ms ease, visibility 500ms;
+  visibility: hidden;
+}
+
+.game-over-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.game-over-kicker {
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.game-over-overlay h3 {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.game-over-overlay .action-button {
+  justify-content: center;
+  min-width: 145px;
+}
+
 @keyframes combat-die-roll {
   0% { transform: translateY(22px) rotateX(0) rotateY(0) rotateZ(0) scale(0.55); }
   18% { transform: translateY(-56px) rotateX(130deg) rotateY(75deg) rotateZ(90deg) scale(1.12); }
@@ -1238,8 +1286,16 @@ h2 em,
   padding: 10px 12px;
   border: 1px dashed var(--rule);
   color: var(--ink-soft);
+  cursor: pointer;
   font-size: 8px;
   letter-spacing: 0.07em;
+  text-decoration: none;
+}
+
+.course-placeholder:hover,
+.course-placeholder:focus-visible {
+  border-style: solid;
+  color: var(--orange);
 }
 
 .github-shelf {
@@ -3745,7 +3801,7 @@ h2 em,
   border: 1px solid #bcae91;
   background: #071c28;
   color: #e6d9bb;
-  content: "THEME / " attr(data-current);
+  content: "THEME: " attr(data-current);
   font: 10px "Courier New", Courier, monospace;
   letter-spacing: 0.08em;
   opacity: 0;
@@ -8836,4 +8892,706 @@ h2 em,
 .pirate-site[data-theme="pixel-frontier"] .footnote-symbol,
 .pirate-site[data-theme="pixel-frontier"] .course-placeholder {
   color: #e6ddc7;
+}
+
+.pirate-site[data-theme] .course-card-copy .course-video-link {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid #c00;
+  border-left: 5px solid #f00;
+  border-radius: 5px;
+  background: transparent;
+  color: #a90000;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.025em;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  appearance: none;
+}
+
+.pirate-site[data-theme] .course-card-copy .course-video-link:hover,
+.pirate-site[data-theme] .course-card-copy .course-video-link:focus-visible {
+  border-color: #a90000;
+  background: transparent;
+  color: #800;
+}
+
+.youtube-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c00;
+  font-size: 1.08em;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.youtube-play {
+  display: inline-grid;
+  width: 18px;
+  height: 13px;
+  place-items: center;
+  border-radius: 4px;
+  background: #f00;
+  color: #fff;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.pirate-site[data-theme] .video-confirmation {
+  border-color: #c2a05d;
+  background: #14252b;
+  color: #f5e9c7;
+}
+
+.pirate-site[data-theme] .video-confirmation h2 {
+  color: #fff3d4;
+}
+
+.pirate-site[data-theme] .video-confirmation p {
+  color: #d7e0d9;
+}
+
+.pirate-site[data-theme] .video-confirmation-kicker {
+  color: #e6b866;
+}
+
+.pirate-site[data-theme] .video-confirmation-actions .reset-button {
+  border-color: #c2a05d;
+  color: #f5e9c7;
+}
+
+.pirate-site[data-theme] .video-confirmation-actions .action-button {
+  border-color: #c2a05d;
+  background: #8d342b;
+  color: #fff3d4;
+}
+
+.pirate-site[data-theme] .video-confirmation-actions .action-button:hover:not(:disabled) {
+  background: #a94336;
+  color: #fff3d4;
+}
+
+.video-confirmation {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 3px double var(--orange);
+  border-radius: 12px;
+  background: var(--paper-light);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+}
+
+.video-confirmation::backdrop {
+  background: rgba(10, 17, 20, 0.74);
+  backdrop-filter: blur(3px);
+}
+
+.video-confirmation-content {
+  display: grid;
+  gap: 16px;
+  padding: clamp(24px, 6vw, 38px);
+}
+
+.video-confirmation-kicker {
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.video-confirmation h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(32px, 8vw, 46px);
+  line-height: 1;
+}
+
+.video-confirmation p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.video-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.video-confirmation-actions .action-button {
+  justify-content: center;
+}
+
+/* Keep the medieval theme recognizable without burying its content in ornament. */
+.pirate-site[data-theme="medieval"] .site-header {
+  min-height: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(187, 204, 214, 0.38);
+  border-radius: 0;
+  background: #101a24;
+  box-shadow: 0 6px 20px rgba(4, 9, 15, 0.24);
+}
+
+.pirate-site[data-theme="medieval"] .brand-copy small,
+.pirate-site[data-theme="medieval"] .site-nav a,
+.pirate-site[data-theme="medieval"] .github-link {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a span,
+.pirate-site[data-theme="medieval"] .brand-copy small {
+  color: #c3d0c4;
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a span {
+  color: #d09585;
+}
+
+.pirate-site[data-theme="medieval"] .hero,
+.pirate-site[data-theme="medieval"] .work-section {
+  border: 1px solid rgba(174, 193, 205, 0.42);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #172630, #1d2d34);
+  box-shadow: 0 16px 36px rgba(3, 8, 14, 0.32);
+}
+
+.pirate-site[data-theme="medieval"] .hero::before {
+  display: none;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-sheet {
+  border: 1px solid #9aabb4;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(3, 8, 14, 0.32);
+}
+
+.pirate-site[data-theme="medieval"] .portrait-frame {
+  border-radius: 8px;
+}
+
+.pirate-site[data-theme="medieval"] .course-card,
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2),
+.pirate-site[data-theme="medieval"] .course-card:nth-child(3) {
+  min-height: 300px;
+  padding: 26px 24px;
+  border: 1px solid rgba(158, 177, 190, 0.48);
+  border-radius: 12px;
+  background: #1b2b35;
+  box-shadow: 0 8px 20px rgba(3, 8, 13, 0.28);
+  text-align: left;
+}
+
+.pirate-site[data-theme="medieval"] .course-card .course-number {
+  width: 38px;
+  height: 38px;
+  justify-self: start;
+  border: 1px solid #b5c3cb;
+  border-radius: 8px;
+  background: #293d4b;
+  box-shadow: none;
+  color: #f5d276;
+  font-family: var(--mono);
+  font-size: 14px;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .course-card h3 {
+  color: #eef0e9;
+  font-size: 24px;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy,
+.pirate-site[data-theme="medieval"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="medieval"] .course-card-copy > p:not(.eyebrow) {
+  color: #d2dbd8;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy > p:not(.eyebrow) {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy .course-video-link {
+  color: #ff7461;
+}
+
+.pirate-site[data-theme="medieval"] .course-card-copy .course-video-link:hover,
+.pirate-site[data-theme="medieval"] .course-card-copy .course-video-link:focus-visible {
+  border-color: #ff9a87;
+  color: #ff9a87;
+}
+
+.pirate-site[data-theme="medieval"] .youtube-brand {
+  color: #ff7461;
+}
+
+.pirate-site[data-theme="medieval"] .youtube-play {
+  width: 22px;
+  height: 16px;
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .github-shelf {
+  padding: 32px;
+  border: 1px solid rgba(167, 189, 209, 0.48);
+  border-radius: 14px;
+  background: #121f29;
+  box-shadow: 0 16px 36px rgba(3, 8, 13, 0.3);
+}
+
+.pirate-site[data-theme="medieval"] .github-project-card {
+  border: 1px solid rgba(167, 189, 209, 0.45);
+  border-radius: 10px;
+  background: #1b2b35;
+  box-shadow: 0 6px 16px rgba(3, 8, 13, 0.25);
+}
+
+.pirate-site[data-theme="medieval"] .github-project-art {
+  border: 1px solid rgba(245, 210, 118, 0.7);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-art figcaption {
+  border-radius: 0 0 7px 7px;
+  background: rgba(13, 21, 31, 0.92);
+  color: #f1f3eb;
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .projects-intro > p:last-child,
+.pirate-site[data-theme="medieval"] .about-copy,
+.pirate-site[data-theme="medieval"] .about-colophon,
+.pirate-site[data-theme="medieval"] .browser-game {
+  border: 1px solid rgba(167, 189, 209, 0.42);
+  border-radius: 10px;
+  background: #172630;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip,
+.pirate-site[data-theme="medieval"] .facts-strip > div {
+  border-color: rgba(167, 189, 209, 0.4);
+}
+
+.pirate-site[data-theme="medieval"] .game-panel {
+  border: 1px solid #8397a4;
+  border-radius: 12px;
+  background: #131f29;
+  box-shadow: 0 12px 28px rgba(3, 8, 13, 0.3);
+}
+
+.pirate-site[data-theme="medieval"] .fighter {
+  border-radius: 8px;
+}
+
+.pirate-site[data-theme="medieval"] .step-button,
+.pirate-site[data-theme="medieval"] .reset-button,
+.pirate-site[data-theme="medieval"] .action-button {
+  border-radius: 8px;
+}
+
+.pirate-site[data-theme="medieval"] .about-colophon {
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.pirate-site[data-theme="medieval"] .colophon-mark {
+  border: 1px solid #f5d276;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .project-footnote {
+  border: 1px solid rgba(167, 189, 209, 0.45);
+  border-radius: 10px;
+  background: #172630;
+  box-shadow: none;
+  color: #e8eee5;
+}
+
+.pirate-site[data-theme="medieval"] .project-footnote strong,
+.pirate-site[data-theme="medieval"] .project-footnote .footnote-symbol {
+  color: #f5d276;
+}
+
+.pirate-site[data-theme="medieval"] .site-footer {
+  border: 1px solid rgba(167, 189, 209, 0.4);
+  border-radius: 12px;
+  background: #101a24;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .retro-stamp {
+  border: 1px solid #b7c8d0;
+  border-radius: 6px;
+  box-shadow: none;
+  transform: none;
+}
+
+.pirate-site[data-theme="medieval"] .theme-jar {
+  border: 1px solid var(--folio-gold);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(255, 243, 193, 0.12);
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard {
+  border-width: 1px;
+  border-radius: 8px;
+}
+
+.pirate-site[data-theme="medieval"] .video-confirmation {
+  border-width: 1px;
+}
+
+.pirate-site[data-theme="medieval"] .brand-copy small,
+.pirate-site[data-theme="medieval"] .page-kicker,
+.pirate-site[data-theme="medieval"] .page-kicker span,
+.pirate-site[data-theme="medieval"] .eyebrow,
+.pirate-site[data-theme="medieval"] .eyebrow span,
+.pirate-site[data-theme="medieval"] .course-card-copy .eyebrow,
+.pirate-site[data-theme="medieval"] .issue-tag,
+.pirate-site[data-theme="medieval"] .shelf-count,
+.pirate-site[data-theme="medieval"] .fact-label,
+.pirate-site[data-theme="medieval"] .index-stamp,
+.pirate-site[data-theme="medieval"] .index-number,
+.pirate-site[data-theme="medieval"] .portrait-topline,
+.pirate-site[data-theme="medieval"] .portrait-label,
+.pirate-site[data-theme="medieval"] .portrait-side-note,
+.pirate-site[data-theme="medieval"] .portrait-sheet figcaption,
+.pirate-site[data-theme="medieval"] .portrait-sheet figcaption a,
+.pirate-site[data-theme="medieval"] .list-footnote,
+.pirate-site[data-theme="medieval"] .project-num,
+.pirate-site[data-theme="medieval"] .project-name small,
+.pirate-site[data-theme="medieval"] .statement-seal,
+.pirate-site[data-theme="medieval"] .statement-seal span,
+.pirate-site[data-theme="medieval"] .facts-strip small,
+.pirate-site[data-theme="medieval"] .browser-game-external,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-heading .eyebrow,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-heading > p,
+.pirate-site[data-theme="medieval"] .browser-game-player-form label,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-rank,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-date,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-status,
+.pirate-site[data-theme="medieval"] .browser-game-status,
+.pirate-site[data-theme="medieval"] .game-topline,
+.pirate-site[data-theme="medieval"] .game-status,
+.pirate-site[data-theme="medieval"] .fighter-label,
+.pirate-site[data-theme="medieval"] .hp-text,
+.pirate-site[data-theme="medieval"] .loadout-heading,
+.pirate-site[data-theme="medieval"] .stat-name,
+.pirate-site[data-theme="medieval"] .combat-log p span,
+.pirate-site[data-theme="medieval"] .reset-button,
+.pirate-site[data-theme="medieval"] .video-confirmation-kicker,
+.pirate-site[data-theme="medieval"] .game-over-kicker,
+.pirate-site[data-theme="medieval"] .footer-brand,
+.pirate-site[data-theme="medieval"] .footer-brand span,
+.pirate-site[data-theme="medieval"] .site-footer p,
+.pirate-site[data-theme="medieval"] .site-footer .retro-stamp,
+.pirate-site[data-theme="medieval"] .site-footer > a:last-child,
+.pirate-site[data-theme="medieval"] .site-footer > a:last-child span {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pirate-site[data-theme="medieval"] .project-blurb,
+.pirate-site[data-theme="medieval"] .about-colophon p,
+.pirate-site[data-theme="medieval"] .project-footnote,
+.pirate-site[data-theme="medieval"] .project-footnote p,
+.pirate-site[data-theme="medieval"] .project-footnote strong,
+.pirate-site[data-theme="medieval"] .project-footnote .footnote-symbol,
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-heading > p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pirate-site[data-theme="medieval"] .combat-log p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard-list li {
+  font-size: 13px;
+}
+
+.pirate-site[data-theme="medieval"] .game-over-kicker,
+.pirate-site[data-theme="medieval"] .dice-roll-opponent {
+  font-size: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-leaderboard {
+  border-color: rgba(167, 189, 209, 0.55);
+  background-color: #172630;
+  background-image:
+    linear-gradient(rgba(23, 38, 48, 0.78), rgba(16, 26, 36, 0.84)),
+    url("assets/fantasy-landscape.svg");
+  background-position: center 43%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.pirate-site[data-theme="medieval"] .browser-game-player-form input {
+  border-color: rgba(167, 189, 209, 0.55);
+  background: #101a24;
+}
+
+.pirate-site[data-theme="medieval"] .github-project-art {
+  background: #172630;
+}
+
+.pirate-site[data-theme="cyberpunk"] .github-project-art {
+  background: #080c10;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .github-project-art {
+  background: #192633;
+}
+
+.pirate-site[data-theme="medieval"] .video-confirmation p,
+.pirate-site[data-theme="medieval"] .video-confirmation-actions button {
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .pirate-site[data-theme="medieval"] .github-shelf {
+    padding: 22px 16px;
+  }
+
+  .pirate-site[data-theme="medieval"] .course-card,
+  .pirate-site[data-theme="medieval"] .course-card:nth-child(2),
+  .pirate-site[data-theme="medieval"] .course-card:nth-child(3) {
+    min-height: 0;
+    padding: 22px 18px;
+  }
+}
+
+.pirate-site[data-theme="medieval"] {
+  --mono: "Segoe UI", "Trebuchet MS", sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+}
+
+.pirate-site[data-theme="medieval"]::before {
+  background-color: #111a24;
+  background-image:
+    linear-gradient(rgba(17, 26, 36, 0.3), rgba(17, 26, 36, 0.42)),
+    url("assets/fantasy-landscape.svg");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.pirate-site[data-theme="medieval"] .page-wrap {
+  border: 0;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .page-kicker {
+  border: 1px solid rgba(167, 189, 209, 0.4);
+  border-radius: 8px;
+  background: #172630;
+  background-image: none;
+}
+
+.pirate-site[data-theme="medieval"] .about-intro,
+.pirate-site[data-theme="medieval"] .projects-intro {
+  border: 1px solid rgba(167, 189, 209, 0.45);
+  border-radius: 14px;
+  background: #172630;
+  background-image: none;
+  box-shadow: 0 12px 28px rgba(3, 8, 14, 0.28);
+}
+
+.pirate-site[data-theme="medieval"] .section-heading,
+.pirate-site[data-theme="medieval"] .shelf-heading {
+  border: 0;
+  border-bottom: 1px solid rgba(167, 189, 209, 0.38);
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .play-heading {
+  border: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip {
+  border: 0;
+  background: none;
+  background-image: none;
+  gap: 12px;
+}
+
+.pirate-site[data-theme="medieval"] .facts-strip > div {
+  border: 1px solid rgba(167, 189, 209, 0.42);
+  border-radius: 8px;
+  background: #172630;
+  background-image: none;
+}
+
+.pirate-site[data-theme="medieval"] .project-row {
+  border: 1px solid rgba(167, 189, 209, 0.4);
+  border-radius: 10px;
+  background: #172630;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .statement-band {
+  border-block: 1px solid rgba(167, 189, 209, 0.4);
+  background: #101a24;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .site-nav a[aria-current="page"],
+.pirate-site[data-theme="medieval"] .site-nav a[aria-current="page"] span {
+  color: #f5d276;
+}
+
+.pirate-site[data-theme="medieval"] .fantasy-figure {
+  display: none;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-sheet {
+  background: #d9d9d2;
+  background-image: none;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-frame::after {
+  display: none;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-topline,
+.pirate-site[data-theme="medieval"] .portrait-sheet figcaption,
+.pirate-site[data-theme="medieval"] .portrait-sheet figcaption a {
+  color: #25353a;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-label {
+  border-radius: 8px;
+  background: #263a48;
+  color: #f5d276;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .portrait-side-note {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(16, 26, 36, 0.88);
+  color: #f1f3eb;
+  text-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .game-topline {
+  border-bottom: 1px solid rgba(167, 189, 209, 0.38);
+  border-bottom-style: solid;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .fighter {
+  border: 1px solid rgba(167, 189, 209, 0.45);
+  border-radius: 8px;
+  background: #1b2b35;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .fighter-enemy {
+  border-color: rgba(194, 123, 112, 0.68);
+  background: #30272c;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .versus {
+  border: 1px solid #8397a4;
+  border-radius: 50%;
+  background: #293d4b;
+  box-shadow: none;
+  color: #e0e5e8;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .loadout {
+  border: 1px solid rgba(167, 189, 209, 0.45);
+  border-radius: 8px;
+  background: #172630;
+  background-image: none;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .loadout-heading {
+  border-bottom: 1px solid rgba(167, 189, 209, 0.35);
+  border-bottom-style: solid;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .hp-track {
+  border: 1px solid rgba(167, 189, 209, 0.38);
+  border-radius: 999px;
+  background: #263d4b;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .combat-log {
+  padding: 12px 14px;
+  border: 1px solid rgba(167, 189, 209, 0.4);
+  border-radius: 8px;
+  background: #101a24;
+  box-shadow: none;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .step-button {
+  border: 1px solid #8ca2af;
+  border-radius: 8px;
+  background: #293d4b;
+  box-shadow: none;
+  color: #e0e5e8;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .step-button:hover:not(:disabled) {
+  background: #3c5260;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .action-button {
+  border: 1px solid #b4c5cf;
+  border-radius: 8px;
+  background: #405969;
+  box-shadow: none;
+  color: #f0eeea;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .action-button:hover:not(:disabled) {
+  background: #587282;
+}
+
+.pirate-site[data-theme="medieval"] .game-panel .reset-button {
+  border: 1px solid #8ca2af;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: #d3dce0;
+}
+
+.pirate-site[data-theme="medieval"] .course-card:nth-child(2) .course-number,
+.pirate-site[data-theme="medieval"] .course-card:nth-child(3) .course-number {
+  color: #f5d276;
+  border-color: #b5c3cb;
+  background: #293d4b;
+  text-shadow: none;
 }

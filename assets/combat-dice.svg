@@ -56,7 +56,7 @@
     <circle cx="47" cy="49" r="5"/><circle cx="593" cy="49" r="5"/>
     <circle cx="47" cy="431" r="5"/><circle cx="593" cy="431" r="5"/>
   </g>
-  <text x="54" y="72" fill="#4b3023" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="1.5">FIELD MANUAL / COMBAT RITUAL</text>
+  <text x="54" y="72" fill="#4b3023" font-family="Georgia, serif" font-size="16" font-weight="bold" letter-spacing="1.5">FIELD MANUAL FOR COMBAT</text>
   <text x="508" y="72" fill="#87502f" font-family="Georgia, serif" font-size="13" font-weight="bold">D20 TO D6</text>
   <path d="M54 84h532" stroke="#9e7941" stroke-width="2"/>
   <path d="M54 87h532" stroke="#fff4d7" stroke-width="1" opacity=".8"/>
@@ -85,7 +85,7 @@
       <text x="180" y="291">8</text>
     </g>
   </g>
-  <text x="116" y="352" fill="#593d28" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">ATTACK / D20 + BONUS</text>
+  <text x="116" y="352" fill="#593d28" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">ATTACK D20 PLUS BONUS</text>
 
   <g transform="translate(331 211)" filter="url(#object-shadow)">
     <path d="M-21-19h42v38l-21 17-21-17z" fill="url(#brass)" stroke="#6b492b" stroke-width="2"/>
@@ -110,7 +110,7 @@
     </g>
     <path d="m486 121 4 9 10 1-7 6 2 9-9-5-8 5 2-9-7-6 10-1z" fill="#fff1bf" stroke="none"/>
   </g>
-  <text x="428" y="352" fill="#593d28" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">DAMAGE / ROLL D6</text>
+  <text x="428" y="352" fill="#593d28" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="1">DAMAGE ROLL D6</text>
 
   <rect x="93" y="382" width="454" height="39" rx="8" fill="#6c482e" stroke="url(#brass)" stroke-width="3"/>
   <rect x="99" y="387" width="442" height="29" rx="5" fill="#e4cc91" stroke="#68482f" stroke-width="1.5"/>
