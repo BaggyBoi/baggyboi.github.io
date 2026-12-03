@@ -353,7 +353,7 @@ themeButton.addEventListener("click", () => {
   const nextTheme = themes[(currentIndex + 1) % themes.length];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (!reduceMotion && typeof document.startViewTransition === "function") {
+  if (document.body.dataset.theme === "pirate" && !reduceMotion && typeof document.startViewTransition === "function") {
     document.body.classList.add("theme-transition-active");
     themeButton.disabled = true;
     const transition = document.startViewTransition(() => applyTheme(nextTheme));
@@ -368,7 +368,7 @@ themeButton.addEventListener("click", () => {
   applyTheme(nextTheme);
 });
 
-if (!themeJarIntroWasSeen) {
+if (!themeJarIntroWasSeen && activeTheme === "pirate") {
   window.setTimeout(() => {
     localStorage.setItem(themeJarIntroKey, "true");
 
@@ -385,6 +385,8 @@ if (!themeJarIntroWasSeen) {
     themeButton.classList.remove("theme-jar--intro-pending");
     themeButton.classList.add("theme-jar--entering");
   }, 10000);
+} else {
+  themeButton.classList.remove("theme-jar--intro-pending");
 }
 
 const scriptBaseUrl = new URL(".", document.currentScript?.src || window.location.href);

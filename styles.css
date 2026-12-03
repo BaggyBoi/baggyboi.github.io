@@ -9363,6 +9363,89 @@ h2 em,
   background: #192633;
 }
 
+.pirate-site[data-theme]:not([data-theme="pirate"]) .theme-jar {
+  animation: none;
+}
+
+.pirate-site[data-theme] .site-nav a,
+.pirate-site[data-theme] .site-nav a span,
+.pirate-site[data-theme] .brand-copy small,
+.pirate-site[data-theme] .site-footer,
+.pirate-site[data-theme] .footer-brand span,
+.pirate-site[data-theme] .portrait-topline,
+.pirate-site[data-theme] .portrait-sheet figcaption,
+.pirate-site[data-theme] .portrait-label,
+.pirate-site[data-theme] .portrait-side-note,
+.pirate-site[data-theme] .index-stamp,
+.pirate-site[data-theme] .index-number,
+.pirate-site[data-theme] .list-footnote,
+.pirate-site[data-theme] .page-kicker,
+.pirate-site[data-theme] .eyebrow,
+.pirate-site[data-theme] .issue-tag,
+.pirate-site[data-theme] .shelf-count,
+.pirate-site[data-theme] .ticker-label,
+.pirate-site[data-theme] .game-topline,
+.pirate-site[data-theme] .game-status,
+.pirate-site[data-theme] .loadout-heading,
+.pirate-site[data-theme] .game-panel .fighter-label,
+.pirate-site[data-theme] .game-panel .hp-text,
+.pirate-site[data-theme] .game-panel .stat-name,
+.pirate-site[data-theme] .game-panel .versus {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.pirate-site[data-theme] .game-panel .versus {
+  font-size: 12px;
+}
+
+.pirate-site[data-theme] .github-project-art figcaption {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pirate-site[data-theme] .site-footer .footer-not-found {
+  padding-bottom: 3px;
+  border-bottom: 1px dashed var(--orange);
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.pirate-site[data-theme="pirate"] .course-card-copy .youtube-brand {
+  color: #a90000;
+}
+
+.pirate-site[data-theme="cyberpunk"] .course-card-copy .course-video-link {
+  border-color: #ff5c66;
+  color: #ff5c66;
+}
+
+.pirate-site[data-theme="cyberpunk"] .course-card-copy .youtube-brand {
+  color: #ff5c66;
+}
+
+.pirate-site[data-theme="cyberpunk"] .course-card-copy .course-video-link:hover,
+.pirate-site[data-theme="cyberpunk"] .course-card-copy .course-video-link:focus-visible {
+  border-color: #ff9a87;
+  color: #ff9a87;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .course-card-copy .course-video-link {
+  border-color: #ff9a87;
+  color: #ffb3a4;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .course-card-copy .youtube-brand {
+  color: #ffb3a4;
+}
+
+.pirate-site[data-theme="pixel-frontier"] .course-card-copy .course-video-link:hover,
+.pirate-site[data-theme="pixel-frontier"] .course-card-copy .course-video-link:focus-visible {
+  border-color: #ffd0c2;
+  color: #ffd0c2;
+}
+
 .pirate-site[data-theme="medieval"] .video-confirmation p,
 .pirate-site[data-theme="medieval"] .video-confirmation-actions button {
   font-size: 14px;

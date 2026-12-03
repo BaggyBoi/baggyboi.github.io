@@ -7,10 +7,13 @@ A static, three-page portfolio for the SITE 1101 personal website project. The d
 - `index.html` — home page, profile image, course context, and project index.
 - `about.html` — course-based profile and a playable browser remix of the public Python combat prototype.
 - `projects.html` — two visibly separate sections: three generic SITE 1101 project slots, followed by two public GitHub projects (D&D Fighter, a Python dice-fighting prototype, and Fruit Collector, playable in-browser through a Pygbag build of the original Pygame source).
+- `404.html` — themed page for unknown routes on GitHub Pages, also linked from each page footer.
 
 ## Run locally
 
 Serve the repository over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. The embedded Pygame build uses Pygbag's Python 3.11 runtime from its 0.8 archive and needs an internet connection. Its loader fetches Pygame wheels from the corresponding raw GitHub archive to avoid a compressed `Content-Length` mismatch on GitHub Pages. `games/fruit-collector-web/main.py` is a browser-adapted copy; the linked upstream game source remains unchanged.
+
+On GitHub Pages, any unrecognized path (for example, `/blabla`) automatically displays `404.html`. The themed footer link opens the page directly for a quick preview.
 
 ## Global leaderboard setup
 
