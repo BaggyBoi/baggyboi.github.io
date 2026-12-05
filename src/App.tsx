@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router-dom";
+import { Route } from "react-router-dom";
+import PageTransition from "./components/effects/PageTransition";
 import Footer from "./components/layout/Footer";
 import Navbar from "./components/layout/Navbar";
 import About from "./pages/About";
@@ -14,12 +15,12 @@ export default function App() {
         <div className="site-shell">
           <Navbar />
           <main className="page-content">
-            <Routes>
+            <PageTransition>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="*" element={<Home />} />
-            </Routes>
+            </PageTransition>
           </main>
           <Footer />
         </div>

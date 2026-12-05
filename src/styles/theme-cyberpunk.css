@@ -1,0 +1,810 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap");
+
+.jar-viewport[data-theme="cyberpunk"] {
+  --cyber-bg: #090a0f;
+  --cyber-panel: #11131b;
+  --cyber-panel-raised: #181b25;
+  --cyber-yellow: #fcee09;
+  --cyber-cyan: #00f0ff;
+  --cyber-red: #ff003c;
+  --cyber-text: #f2f4f3;
+  --cyber-muted: #9ba5ae;
+  --paper: var(--cyber-bg);
+  --ink: var(--cyber-text);
+  --muted: var(--cyber-muted);
+  --green: var(--cyber-cyan);
+  --green-light: #12282d;
+  --coral: var(--cyber-red);
+  --line: rgb(0 240 255 / 28%);
+  overflow-x: hidden;
+  color: var(--cyber-text);
+  background:
+    radial-gradient(ellipse at 53% 34%, rgb(0 240 255 / 8%), transparent 39rem),
+    radial-gradient(ellipse at 82% 61%, rgb(255 0 60 / 7%), transparent 34rem),
+    var(--cyber-bg);
+  font-family: "Rajdhani", "Arial Narrow", sans-serif;
+}
+
+.jar-viewport[data-theme="cyberpunk"] :is(h1, h2, h3, button, a) {
+  font-family: "Orbitron", "Arial Narrow", sans-serif;
+}
+
+.jar-viewport[data-theme="cyberpunk"] :is(p, li, small, code) {
+  font-family: "Rajdhani", "Arial Narrow", sans-serif;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .jar-stage,
+.jar-viewport[data-theme="cyberpunk"] .jar-stage--zoomed,
+.jar-viewport[data-theme="cyberpunk"] .jar-website {
+  background: transparent;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .site-shell {
+  position: relative;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .site-shell::before {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgb(0 240 255 / 9%) 4px
+  );
+  content: "";
+  opacity: 0.22;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .site-header {
+  position: relative;
+  min-height: 92px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(0 240 255 / 5%), transparent 60%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .site-header::after {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  color: var(--cyber-cyan);
+  content: "CV SYSTEM // ONLINE";
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .wordmark {
+  color: var(--cyber-text);
+  font-family: "Orbitron", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .wordmark-mark {
+  border: 1px solid var(--cyber-yellow);
+  border-radius: 0;
+  background: var(--cyber-yellow);
+  color: var(--cyber-bg);
+  font-family: "Orbitron", sans-serif;
+  box-shadow: 0 0 14px rgb(252 238 9 / 35%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .main-nav {
+  gap: 25px;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .nav-link {
+  color: var(--cyber-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .nav-link::before {
+  margin-right: 5px;
+  color: var(--cyber-cyan);
+  content: "//";
+}
+
+.jar-viewport[data-theme="cyberpunk"] .nav-link:hover,
+.jar-viewport[data-theme="cyberpunk"] .nav-link-active {
+  color: var(--cyber-yellow);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .nav-link-active::after {
+  bottom: 1px;
+  height: 2px;
+  background: var(--cyber-yellow);
+  box-shadow: 0 0 8px rgb(252 238 9 / 70%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page {
+  animation: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .eyebrow,
+.jar-viewport[data-theme="cyberpunk"] .section-index,
+.jar-viewport[data-theme="cyberpunk"] .project-note,
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-note code {
+  color: var(--cyber-cyan);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-hero {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgb(0 240 255 / 45%);
+  background:
+    radial-gradient(ellipse at 77% 42%, rgb(0 240 255 / 17%), transparent 39%),
+    radial-gradient(ellipse at 23% 82%, rgb(255 0 60 / 13%), transparent 44%),
+    linear-gradient(135deg, #121620, #0d0e15 72%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 24px) 0,
+    100% 24px,
+    100% 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
+  box-shadow:
+    0 0 36px rgb(0 240 255 / 8%),
+    inset 0 0 28px rgb(0 240 255 / 4%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49.9%, rgb(0 240 255 / 12%) 50%, transparent 50.1%),
+    linear-gradient(transparent 69%, rgb(0 240 255 / 10%) 69.2%, transparent 69.4%);
+  content: "";
+}
+
+.jar-viewport[data-theme="cyberpunk"] .hero-copy,
+.jar-viewport[data-theme="cyberpunk"] .portrait-card {
+  z-index: 1;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .hero-kicker {
+  color: var(--cyber-yellow);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .hero-kicker span {
+  color: var(--cyber-red);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-hero h1,
+.jar-viewport[data-theme="cyberpunk"] .page-heading h1 {
+  color: var(--cyber-yellow);
+  font-size: clamp(32px, 4.5vw, 58px);
+  letter-spacing: 0.015em;
+  line-height: 1.12;
+  text-shadow:
+    2px 0 rgb(255 0 60 / 65%),
+    -2px 0 rgb(0 240 255 / 65%);
+  text-transform: uppercase;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .hero-intro,
+.jar-viewport[data-theme="cyberpunk"] .draft-note {
+  color: #d3d8da;
+  font-size: 17px;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .draft-note {
+  color: var(--cyber-muted);
+  font-size: 13px;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-card {
+  transform: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-frame {
+  border: 1px solid var(--cyber-cyan);
+  background:
+    radial-gradient(ellipse at 50% 27%, rgb(252 238 9 / 30%) 0 13%, transparent 14%),
+    linear-gradient(145deg, #1a2830, #15141d 60%, #32121f);
+  box-shadow:
+    0 0 24px rgb(0 240 255 / 18%),
+    8px 8px 0 rgb(255 0 60 / 12%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-frame img {
+  filter: saturate(0.72) contrast(1.15);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-frame::before {
+  position: absolute;
+  z-index: 2;
+  inset: 8px;
+  border: 1px solid rgb(0 240 255 / 55%);
+  content: "";
+  pointer-events: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-frame::after {
+  position: absolute;
+  z-index: 3;
+  top: 15px;
+  left: 15px;
+  padding: 4px 6px;
+  background: rgb(9 10 15 / 82%);
+  color: var(--cyber-cyan);
+  content: "OBJ: STUDENT_DEV / 99.4%";
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7px;
+  letter-spacing: 0.04em;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-fallback {
+  color: var(--cyber-yellow);
+  font-family: "Rajdhani", sans-serif;
+  font-style: normal;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-caption {
+  color: var(--cyber-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .portrait-stamp {
+  border: 1px solid var(--cyber-red);
+  border-radius: 0;
+  background: var(--cyber-bg);
+  color: var(--cyber-red);
+  font-family: "JetBrains Mono", monospace;
+  box-shadow: 0 0 12px rgb(255 0 60 / 25%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .hero-decoration {
+  color: var(--cyber-cyan);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-next {
+  border-top: 1px solid var(--line);
+  gap: 24px;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-next > div {
+  padding: 19px;
+  border-left: 2px solid var(--cyber-yellow);
+  background: linear-gradient(110deg, rgb(0 240 255 / 8%), transparent 72%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-next h2,
+.jar-viewport[data-theme="cyberpunk"] .about-intro h2,
+.jar-viewport[data-theme="cyberpunk"] .detail-column h2,
+.jar-viewport[data-theme="cyberpunk"] .skill-tree-heading h2,
+.jar-viewport[data-theme="cyberpunk"] .skill-detail h3,
+.jar-viewport[data-theme="cyberpunk"] .project-title-line h2,
+.jar-viewport[data-theme="cyberpunk"] .game-showcase-copy h2,
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-heading h3 {
+  color: var(--cyber-text);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .home-next p,
+.jar-viewport[data-theme="cyberpunk"] .about-intro p:last-child,
+.jar-viewport[data-theme="cyberpunk"] .detail-list p,
+.jar-viewport[data-theme="cyberpunk"] .page-heading > p,
+.jar-viewport[data-theme="cyberpunk"] .projects-heading > p,
+.jar-viewport[data-theme="cyberpunk"] .project-card-body > p,
+.jar-viewport[data-theme="cyberpunk"] .game-showcase-copy > p:not(.eyebrow),
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-note {
+  color: var(--cyber-muted);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .round-link,
+.jar-viewport[data-theme="cyberpunk"] .button,
+.jar-viewport[data-theme="cyberpunk"] .text-link,
+.jar-viewport[data-theme="cyberpunk"] .github-link,
+.jar-viewport[data-theme="cyberpunk"] .game-launch {
+  border: 1px solid var(--cyber-cyan);
+  border-radius: 0;
+  background: #101922;
+  color: var(--cyber-cyan);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  font-family: "JetBrains Mono", monospace;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 0 12px rgb(0 240 255 / 12%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .button-dark,
+.jar-viewport[data-theme="cyberpunk"] .button-dark:hover {
+  border-color: var(--cyber-yellow);
+  background: var(--cyber-yellow);
+  color: var(--cyber-bg);
+  box-shadow: 0 0 18px rgb(252 238 9 / 28%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .text-link {
+  border-color: transparent;
+  background: transparent;
+  color: var(--cyber-yellow);
+  box-shadow: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .round-link:hover,
+.jar-viewport[data-theme="cyberpunk"] .github-link:hover {
+  background: var(--cyber-cyan);
+  color: var(--cyber-bg);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .content-card,
+.jar-viewport[data-theme="cyberpunk"] .detail-column,
+.jar-viewport[data-theme="cyberpunk"] .skill-tree-panel,
+.jar-viewport[data-theme="cyberpunk"] .skill-detail,
+.jar-viewport[data-theme="cyberpunk"] .project-card,
+.jar-viewport[data-theme="cyberpunk"] .game-showcase-main,
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-card {
+  border: 1px solid rgb(0 240 255 / 32%);
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgb(0 240 255 / 12%), transparent 45%),
+    radial-gradient(ellipse at 12% 90%, rgb(255 0 60 / 8%), transparent 42%),
+    var(--cyber-panel);
+  box-shadow:
+    0 0 24px rgb(0 240 255 / 5%),
+    inset 0 0 22px rgb(0 240 255 / 3%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+.jar-viewport[data-theme="cyberpunk"] .about-intro {
+  position: relative;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .about-spark,
+.jar-viewport[data-theme="cyberpunk"] .list-dot {
+  border-radius: 0;
+  background: var(--cyber-yellow);
+  color: var(--cyber-bg);
+  box-shadow: 0 0 12px rgb(252 238 9 / 32%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .list-dot-coral {
+  background: var(--cyber-red);
+  box-shadow: 0 0 12px rgb(255 0 60 / 35%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .xp-total,
+.jar-viewport[data-theme="cyberpunk"] .skill-detail-xp {
+  color: var(--cyber-yellow);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .skill-tree-intro,
+.jar-viewport[data-theme="cyberpunk"] .skill-node-copy small,
+.jar-viewport[data-theme="cyberpunk"] .skill-node-xp,
+.jar-viewport[data-theme="cyberpunk"] .skill-detail p {
+  color: var(--cyber-muted);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .skill-node {
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: rgb(255 255 255 / 3%);
+  color: var(--cyber-text);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .skill-node-selected {
+  border-color: var(--cyber-cyan);
+  background: rgb(0 240 255 / 10%);
+  box-shadow: inset 3px 0 var(--cyber-cyan);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .skill-node-number,
+.jar-viewport[data-theme="cyberpunk"] .status-pill,
+.jar-viewport[data-theme="cyberpunk"] .tag-list li,
+.jar-viewport[data-theme="cyberpunk"] .live-tag {
+  border: 1px solid rgb(0 240 255 / 35%);
+  border-radius: 0;
+  background: rgb(0 240 255 / 8%);
+  color: var(--cyber-cyan);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .skill-node-complete .skill-node-number,
+.jar-viewport[data-theme="cyberpunk"] .status-complete {
+  border-color: var(--cyber-yellow);
+  background: rgb(252 238 9 / 10%);
+  color: var(--cyber-yellow);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .status-in-progress {
+  border-color: var(--cyber-red);
+  background: rgb(255 0 60 / 9%);
+  color: var(--cyber-red);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .projects-heading h1 {
+  color: var(--cyber-yellow);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card {
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card:hover {
+  box-shadow:
+    0 0 22px rgb(0 240 255 / 18%),
+    0 0 30px rgb(255 0 60 / 9%);
+  transform: translateY(-3px);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-image-wrap {
+  position: relative;
+  background: #111720;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-image {
+  filter: saturate(0.78) contrast(1.12);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-image-wrap::before {
+  position: absolute;
+  z-index: 1;
+  inset: 8px;
+  border: 1px solid rgb(0 240 255 / 62%);
+  box-shadow: inset 0 0 16px rgb(0 240 255 / 12%);
+  content: "";
+  pointer-events: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-image-wrap::after {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 6px;
+  background: rgb(9 10 15 / 84%);
+  color: var(--cyber-cyan);
+  content: "OBJ: PROJECT / 98.7%";
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7px;
+  letter-spacing: 0.04em;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card:nth-child(1) .project-image-wrap::after {
+  content: "OBJ: COURSEWORK / 99.4%";
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card:nth-child(2) .project-image-wrap::after {
+  content: "OBJ: OUTREACH / 98.2%";
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card:nth-child(3) .project-image-wrap::after {
+  content: "OBJ: ROBOTICS / 97.9%";
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card:nth-child(4) .project-image-wrap::after {
+  content: "OBJ: GAME_BUILD / 99.1%";
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-number {
+  border: 1px solid var(--cyber-yellow);
+  border-radius: 0;
+  background: rgb(9 10 15 / 84%);
+  color: var(--cyber-yellow);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-title-line h2 {
+  color: var(--cyber-text);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .live-tag {
+  border-color: var(--cyber-red);
+  background: rgb(255 0 60 / 10%);
+  color: var(--cyber-red);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .tag-list li {
+  border-color: rgb(252 238 9 / 35%);
+  background: rgb(252 238 9 / 7%);
+  color: var(--cyber-yellow);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .project-card-body .project-note {
+  color: var(--cyber-red);
+  font-style: normal;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .game-preview {
+  position: relative;
+  filter: saturate(0.85) contrast(1.1);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .game-preview::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(0 240 255 / 62%);
+  content: "";
+  pointer-events: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .game-preview span {
+  background: rgb(9 10 15 / 84%);
+  color: var(--cyber-yellow);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .game-frame {
+  border: 1px solid var(--cyber-cyan);
+  background: var(--cyber-bg);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-heading h3 {
+  color: var(--cyber-text);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-icon {
+  border: 1px solid var(--cyber-yellow);
+  border-radius: 0;
+  background: rgb(252 238 9 / 10%);
+  color: var(--cyber-yellow);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-list li {
+  border-color: rgb(0 240 255 / 18%);
+  color: var(--cyber-muted);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-list li span:first-child {
+  color: var(--cyber-yellow);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-note code {
+  color: var(--cyber-cyan);
+  overflow-wrap: anywhere;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--cyber-muted);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .site-footer p {
+  color: var(--cyber-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .github-link {
+  border-color: rgb(0 240 255 / 35%);
+  color: var(--cyber-cyan);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page-transition {
+  position: relative;
+  isolation: isolate;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"] {
+  pointer-events: none;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"] .page-transition__content {
+  animation: cyberpunk-glitch-jitter 500ms steps(1, end) both;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"]::before,
+.jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"]::after {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  mix-blend-mode: screen;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"]::before {
+  background: linear-gradient(
+    to bottom,
+    transparent 0 12%,
+    rgb(0 240 255 / 54%) 12% 19%,
+    transparent 19% 43%,
+    rgb(0 240 255 / 38%) 43% 49%,
+    transparent 49% 76%,
+    rgb(0 240 255 / 42%) 76% 81%,
+    transparent 81%
+  );
+  animation: cyberpunk-glitch-cyan 500ms steps(1, end) both;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"]::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0 26%,
+    rgb(255 0 60 / 52%) 26% 32%,
+    transparent 32% 61%,
+    rgb(255 0 60 / 42%) 61% 68%,
+    transparent 68%
+  );
+  animation: cyberpunk-glitch-red 500ms steps(1, end) both;
+}
+
+@keyframes cyberpunk-glitch-jitter {
+  0%,
+  100% {
+    filter: none;
+    transform: translateX(0);
+  }
+  8% {
+    filter: drop-shadow(3px 0 var(--cyber-cyan)) drop-shadow(-3px 0 var(--cyber-red));
+    transform: translateX(-8px);
+  }
+  17% {
+    filter: contrast(1.35) saturate(1.5);
+    transform: translateX(6px) skewX(-0.4deg);
+  }
+  29% {
+    filter: drop-shadow(-4px 0 var(--cyber-cyan)) drop-shadow(4px 0 var(--cyber-red));
+    transform: translateX(-3px);
+  }
+  42% {
+    filter: contrast(1.25);
+    transform: translateX(4px);
+  }
+  57% {
+    filter: drop-shadow(2px 0 var(--cyber-red)) drop-shadow(-2px 0 var(--cyber-cyan));
+    transform: translateX(-2px);
+  }
+  76% {
+    filter: none;
+    transform: translateX(1px);
+  }
+}
+
+@keyframes cyberpunk-glitch-cyan {
+  0%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateX(0);
+  }
+  9% {
+    clip-path: inset(11% 0 77% 0);
+    opacity: 0.9;
+    transform: translateX(-13px);
+  }
+  22% {
+    clip-path: inset(36% 0 56% 0);
+    opacity: 0.8;
+    transform: translateX(9px);
+  }
+  37% {
+    clip-path: inset(66% 0 26% 0);
+    opacity: 0.75;
+    transform: translateX(-6px);
+  }
+  53% {
+    clip-path: inset(20% 0 69% 0);
+    opacity: 0.65;
+    transform: translateX(11px);
+  }
+  71% {
+    clip-path: inset(47% 0 43% 0);
+    opacity: 0.5;
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes cyberpunk-glitch-red {
+  0%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateX(0);
+  }
+  13% {
+    clip-path: inset(25% 0 69% 0);
+    opacity: 0.8;
+    transform: translateX(12px);
+  }
+  28% {
+    clip-path: inset(57% 0 35% 0);
+    opacity: 0.75;
+    transform: translateX(-10px);
+  }
+  45% {
+    clip-path: inset(31% 0 62% 0);
+    opacity: 0.65;
+    transform: translateX(7px);
+  }
+  64% {
+    clip-path: inset(73% 0 18% 0);
+    opacity: 0.55;
+    transform: translateX(-8px);
+  }
+  82% {
+    clip-path: inset(14% 0 80% 0);
+    opacity: 0.4;
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 800px) {
+  .jar-viewport[data-theme="cyberpunk"] .site-header {
+    padding-top: 13px;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .main-nav {
+    gap: 10px;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .nav-link {
+    font-size: 8px;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .home-hero {
+    gap: 30px;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 580px) {
+  .jar-viewport[data-theme="cyberpunk"] .site-header::after {
+    display: none;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .main-nav {
+    gap: 8px;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .nav-link::before {
+    content: "";
+    margin: 0;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .home-hero {
+    padding: 20px 16px;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .projects-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"] .page-transition__content,
+  .jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"]::before,
+  .jar-viewport[data-theme="cyberpunk"] .page-transition[data-phase="glitching"]::after {
+    animation-duration: 500ms !important;
+  }
+}

@@ -36,7 +36,7 @@ out vec2 vUv;
 
 void main() {
   vec2 position = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
-  vUv = position * 0.5;
+  vUv = position;
   gl_Position = vec4(position * 2.0 - 1.0, 0.0, 1.0);
 }`;
 
@@ -160,7 +160,8 @@ uniform sampler2D uDye;
 
 void main() {
   vec3 pigment = clamp(texture(uDye, vUv).rgb, 0.0, 1.0);
-  float alpha = min(max(max(pigment.r, pigment.g), pigment.b) * 0.92, 0.88);
+  float strength = max(max(pigment.r, pigment.g), pigment.b);
+  float alpha = min(sqrt(strength) * 0.85, 0.82);
   outColor = vec4(pigment, alpha);
 }`,
 };
@@ -296,8 +297,23 @@ export default function FluidBackground() {
     }
 
     function handlePointerMove(event: PointerEvent) {
-      const x = event.clientX / Math.max(window.innerWidth, 1);
-      const y = 1 - event.clientY / Math.max(window.innerHeight, 1);
+      const bounds = canvas.getBoundingClientRect();
+      const x = Math.max(
+        0,
+        Math.min(
+          1,
+          (event.clientX - bounds.left) / Math.max(bounds.width, 1),
+        ),
+      );
+      const y =
+        1 -
+        Math.max(
+          0,
+          Math.min(
+            1,
+            (event.clientY - bounds.top) / Math.max(bounds.height, 1),
+          ),
+        );
       if (pointer.lastX !== null && pointer.lastY !== null) {
         pointer.deltaX += x - pointer.lastX;
         pointer.deltaY += y - pointer.lastY;
@@ -474,7 +490,7 @@ export default function FluidBackground() {
         gl.uniform1f(gl.getUniformLocation(program, "uDt"), dt);
         gl.uniform1f(
           gl.getUniformLocation(program, "uDissipation"),
-          pair === targets?.velocity ? 0.99 : 0.994,
+          pair === targets?.velocity ? 0.99 : 0.992,
         );
       });
       pair.index = 1 - pair.index;
@@ -528,8 +544,8 @@ export default function FluidBackground() {
 
       if (pointer.pending) {
         const color = palette[colorIndex];
-        const velocityX = Math.max(-1.5, Math.min(1.5, pointer.deltaX * 14));
-        const velocityY = Math.max(-1.5, Math.min(1.5, pointer.deltaY * 14));
+        const velocityX = Math.max(-1.5, Math.min(1.5, pointer.deltaX * 18));
+        const velocityY = Math.max(-1.5, Math.min(1.5, pointer.deltaY * 18));
         splat(
           fluidTargets.velocity,
           [pointer.x, pointer.y],
@@ -541,7 +557,7 @@ export default function FluidBackground() {
           fluidTargets.dye,
           [pointer.x, pointer.y],
           [color[0], color[1], color[2], 0.8],
-          0.0025,
+          0.004,
           aspect,
         );
         pointer.deltaX = 0;
@@ -657,22 +673,28 @@ export default function FluidBackground() {
 
       const aspect =
         targets!.velocity.targets[0].width / targets!.velocity.targets[0].height;
-      for (let index = 0; index < 3; index += 1) {
-        const x = 0.25 + index * 0.25;
-        const y = 0.45 + (index % 2) * 0.1;
-        const color = palette[index];
+      const startingSplats = [
+        { x: 0.12, y: 0.2, vx: 0.2, vy: 0.14 },
+        { x: 0.8, y: 0.18, vx: -0.18, vy: 0.22 },
+        { x: 0.48, y: 0.48, vx: 0.2, vy: -0.16 },
+        { x: 0.2, y: 0.8, vx: 0.18, vy: 0.18 },
+        { x: 0.82, y: 0.76, vx: -0.2, vy: -0.16 },
+        { x: 0.62, y: 0.38, vx: -0.16, vy: 0.2 },
+      ];
+      for (const [index, seed] of startingSplats.entries()) {
+        const color = palette[index % palette.length];
         splat(
           targets!.velocity,
-          [x, y],
-          [(index - 1) * 0.18, (1 - index) * 0.12, 0, 0],
+          [seed.x, seed.y],
+          [seed.vx, seed.vy, 0, 0],
           0.0018,
           aspect,
         );
         splat(
           targets!.dye,
-          [x, y],
-          [color[0] * 0.78, color[1] * 0.78, color[2] * 0.78, 0.8],
-          0.006,
+          [seed.x, seed.y],
+          [color[0] * 0.9, color[1] * 0.9, color[2] * 0.9, 0.8],
+          0.004,
           aspect,
         );
       }
