@@ -2,6 +2,7 @@
 @import "./styles/theme-pirate.css";
 @import "./styles/theme-child.css";
 @import "./styles/theme-cyberpunk.css";
+@import "./styles/theme-fantasy.css";
 
 :root {
   font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;

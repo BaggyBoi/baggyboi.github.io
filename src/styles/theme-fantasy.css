@@ -1,0 +1,838 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap");
+
+.fantasy-hud {
+  display: none;
+}
+
+.jar-viewport[data-theme="fantasy"] {
+  --fantasy-night: #100d18;
+  --fantasy-stone: #292431;
+  --fantasy-stone-light: #706078;
+  --fantasy-gold: #e6b15f;
+  --fantasy-amber: #f0a449;
+  --fantasy-violet: #aa99bb;
+  --paper: #181420;
+  --ink: #eee5d0;
+  --muted: #b7aabd;
+  --green: #83b9a2;
+  --green-light: #263c39;
+  --coral: #e39b58;
+  --line: #65566e;
+  --serif: "Cinzel", Georgia, serif;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(
+      ellipse at 14% 12%,
+      rgb(240 164 73 / 16%),
+      transparent 32rem
+    ),
+    radial-gradient(
+      ellipse at 85% 43%,
+      rgb(113 79 151 / 20%),
+      transparent 42rem
+    ),
+    linear-gradient(160deg, #171320, #100d18 68%);
+  font-family: "VT323", "Courier New", monospace;
+}
+
+.jar-viewport[data-theme="fantasy"] :is(p, li, small, button, a) {
+  font-family: "VT323", "Courier New", monospace;
+}
+
+.jar-viewport[data-theme="fantasy"] :is(h1, h2, h3) {
+  color: #f0d7a2;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-shadow: 1px 2px 0 #17111d;
+}
+
+.jar-viewport[data-theme="fantasy"] :is(button, a) {
+  color: var(--ink);
+}
+
+.jar-viewport[data-theme="fantasy"] .jar-stage,
+.jar-viewport[data-theme="fantasy"] .jar-stage--zoomed,
+.jar-viewport[data-theme="fantasy"] .jar-website {
+  background: transparent;
+}
+
+.jar-viewport[data-theme="fantasy"] .site-shell {
+  position: relative;
+}
+
+.jar-viewport[data-theme="fantasy"] .site-header {
+  display: grid;
+  grid-template:
+    "brand nav" auto
+    "hud hud" auto / auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 24px;
+  min-height: 0;
+  margin-top: 12px;
+  padding: 15px 20px 13px;
+  border: 8px ridge #6b5a70;
+  outline: 2px solid #100d18;
+  background:
+    radial-gradient(
+      ellipse at 20% 0,
+      rgb(241 167 78 / 15%),
+      transparent 52%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 15px,
+      rgb(255 255 255 / 2%) 16px 17px
+    ),
+    #292431;
+  box-shadow:
+    0 8px 0 #100d18,
+    inset 0 0 0 2px rgb(230 177 95 / 32%),
+    0 12px 30px rgb(0 0 0 / 35%);
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .wordmark {
+  grid-area: brand;
+  gap: 11px;
+  color: #f0dfc0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+.jar-viewport[data-theme="fantasy"] .wordmark-mark {
+  width: 36px;
+  height: 36px;
+  border: 4px ridge #c49a5e;
+  border-radius: 0;
+  background: #352a3a;
+  color: #f3c66e;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  font-style: normal;
+  box-shadow: inset 0 0 0 2px #19131f;
+}
+
+.jar-viewport[data-theme="fantasy"] .main-nav {
+  grid-area: nav;
+  justify-self: end;
+  gap: 9px;
+}
+
+.jar-viewport[data-theme="fantasy"] .nav-link {
+  padding: 8px 12px;
+  border: 4px ridge #75667a;
+  background: linear-gradient(180deg, #514759, #302a38);
+  color: #e5d7bd;
+  font-size: 21px;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 1px 1px #15111a;
+  transition:
+    border-color 120ms steps(2, end),
+    background 120ms steps(2, end),
+    color 120ms steps(2, end);
+}
+
+.jar-viewport[data-theme="fantasy"] .nav-link:hover,
+.jar-viewport[data-theme="fantasy"] .nav-link-active {
+  border-color: #e0ad5a;
+  background: linear-gradient(180deg, #766044, #493642);
+  color: #ffe5a5;
+}
+
+.jar-viewport[data-theme="fantasy"] .nav-link-active::after {
+  display: none;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-hud {
+  grid-area: hud;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) minmax(145px, 1.1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border: 4px ridge #61536a;
+  background:
+    linear-gradient(90deg, rgb(240 164 73 / 8%), transparent 48%),
+    #17131e;
+  box-shadow: inset 0 0 0 1px rgb(230 177 95 / 20%);
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-hud__emblem {
+  width: 18px;
+  height: 27px;
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-hud__emblem--sword {
+  justify-self: end;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-hud__stats {
+  display: grid;
+  gap: 5px;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-stat {
+  display: grid;
+  grid-template-columns: 44px minmax(38px, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  color: #f0d7a2;
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-stat__label {
+  color: #f0c371;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-stat__value {
+  color: #e8dfd1;
+  text-align: right;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-stat__track {
+  height: 10px;
+  border: 2px solid #a68b61;
+  background: #100d18;
+  box-shadow: inset 1px 1px #08070c;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-stat__track > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8b3c38, #e0a253);
+  box-shadow: inset 0 1px rgb(255 235 174 / 45%);
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-stat--mana
+  .fantasy-stat__track
+  > span {
+  background: linear-gradient(90deg, #443e9a, #7dadd0);
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-hud__quest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c1adc9;
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+}
+
+.jar-viewport[data-theme="fantasy"] .fantasy-hud__quest strong {
+  color: #f2c873;
+  font-size: 7px;
+  font-weight: 400;
+}
+
+.jar-viewport[data-theme="fantasy"] .page {
+  animation: none;
+  color: var(--ink);
+}
+
+.jar-viewport[data-theme="fantasy"] .eyebrow,
+.jar-viewport[data-theme="fantasy"] .section-index,
+.jar-viewport[data-theme="fantasy"] .project-note,
+.jar-viewport[data-theme="fantasy"] .quest-kicker {
+  color: #e8b969;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.jar-viewport[data-theme="fantasy"] .home-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 460px;
+  border: 10px ridge #66556b;
+  background:
+    radial-gradient(
+      ellipse at 81% 23%,
+      rgb(245 167 71 / 18%),
+      transparent 33%
+    ),
+    linear-gradient(130deg, #2b2535, #17131f 66%, #21192a);
+  box-shadow:
+    0 0 0 3px #100d18,
+    inset 0 0 0 3px rgb(230 177 95 / 22%),
+    0 18px 34px rgb(0 0 0 / 35%);
+}
+
+.jar-viewport[data-theme="fantasy"] .hero-copy {
+  max-width: 600px;
+}
+
+.jar-viewport[data-theme="fantasy"] .hero-kicker {
+  color: #edbd6c;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+.jar-viewport[data-theme="fantasy"] .hero-kicker span {
+  color: #ffcd68;
+}
+
+.jar-viewport[data-theme="fantasy"] .home-hero h1,
+.jar-viewport[data-theme="fantasy"] .page-heading h1 {
+  color: #f3d9a1;
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: 0.025em;
+  line-height: 1.12;
+}
+
+.jar-viewport[data-theme="fantasy"] .hero-intro {
+  color: #ded3e0;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.jar-viewport[data-theme="fantasy"] .draft-note {
+  color: #a99ab1;
+  font-size: 18px;
+}
+
+.jar-viewport[data-theme="fantasy"] .portrait-card {
+  transform: none;
+}
+
+.jar-viewport[data-theme="fantasy"] .portrait-frame {
+  border: 10px ridge #9c8258;
+  background:
+    radial-gradient(ellipse at 50% 25%, #f0ba6c 0 11%, transparent 12%),
+    linear-gradient(145deg, #65566c, #342c3f 58%, #201a29);
+  box-shadow:
+    inset 0 0 0 3px #211a2b,
+    0 12px 30px rgb(0 0 0 / 38%);
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .portrait-fallback {
+  color: #f1d29a;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 30px;
+}
+
+.jar-viewport[data-theme="fantasy"] .portrait-caption {
+  color: #c0b2c5;
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  font-style: normal;
+}
+
+.jar-viewport[data-theme="fantasy"] .portrait-stamp {
+  border: 4px ridge #c39b60;
+  border-radius: 0;
+  background: #342a3b;
+  color: #f3ca79;
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+  transform: none;
+}
+
+.jar-viewport[data-theme="fantasy"] .hero-decoration {
+  color: #edb45f;
+  text-shadow: 0 0 16px rgb(240 164 73 / 62%);
+}
+
+.jar-viewport[data-theme="fantasy"] .hero-decoration-two {
+  color: #b6a4d0;
+}
+
+.jar-viewport[data-theme="fantasy"] .home-next {
+  border-top: 8px ridge #5a4a63;
+  background: linear-gradient(180deg, rgb(44 36 54 / 75%), transparent);
+}
+
+.jar-viewport[data-theme="fantasy"] .home-next h2,
+.jar-viewport[data-theme="fantasy"] .about-intro h2,
+.jar-viewport[data-theme="fantasy"] .detail-column h2,
+.jar-viewport[data-theme="fantasy"] .skill-tree-heading h2 {
+  color: #f0d5a0;
+  font-size: 22px;
+  letter-spacing: 0.025em;
+}
+
+.jar-viewport[data-theme="fantasy"] .home-next p,
+.jar-viewport[data-theme="fantasy"] .about-intro p:last-child,
+.jar-viewport[data-theme="fantasy"] .detail-list p,
+.jar-viewport[data-theme="fantasy"] .skill-tree-intro,
+.jar-viewport[data-theme="fantasy"] .skill-detail p,
+.jar-viewport[data-theme="fantasy"] .project-card-body > p,
+.jar-viewport[data-theme="fantasy"] .game-showcase-copy > p:not(.eyebrow),
+.jar-viewport[data-theme="fantasy"] .leaderboard-note {
+  color: #c0b6c8;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.jar-viewport[data-theme="fantasy"] .round-link {
+  border: 5px ridge #837087;
+  border-radius: 0;
+  background: linear-gradient(180deg, #55495d, #302838);
+  color: #f4cb79;
+  box-shadow: 0 3px 0 #100d18;
+}
+
+.jar-viewport[data-theme="fantasy"] .button {
+  border: 5px ridge #9a7b51;
+  border-radius: 0;
+  background: linear-gradient(180deg, #776044, #493646);
+  color: #ffdfa0;
+  font-size: 21px;
+  font-weight: 400;
+  box-shadow: 0 4px 0 #100d18;
+}
+
+.jar-viewport[data-theme="fantasy"] .button:hover {
+  background: linear-gradient(180deg, #987244, #604348);
+  transform: translateY(-2px);
+}
+
+.jar-viewport[data-theme="fantasy"] .text-link {
+  color: #f0c574;
+  font-size: 20px;
+}
+
+.jar-viewport[data-theme="fantasy"] .page-heading {
+  max-width: 900px;
+  padding: 24px 28px;
+  border: 8px ridge #66556b;
+  background:
+    radial-gradient(ellipse at 12% 0, rgb(240 164 73 / 12%), transparent 50%),
+    #211b2a;
+  box-shadow: inset 0 0 0 2px rgb(230 177 95 / 18%);
+}
+
+.jar-viewport[data-theme="fantasy"] .page-heading > p,
+.jar-viewport[data-theme="fantasy"] .projects-heading > p {
+  color: #c1b6c8;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.jar-viewport[data-theme="fantasy"] .projects-heading {
+  max-width: 100%;
+  text-align: left;
+}
+
+.jar-viewport[data-theme="fantasy"] .projects-heading h1 {
+  color: #f3d9a1;
+}
+
+.jar-viewport[data-theme="fantasy"] .content-card,
+.jar-viewport[data-theme="fantasy"] .about-intro {
+  border: 9px double #95794f;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(64 45 42 / 10%) 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(135deg, #45384a, #282231 72%);
+  box-shadow:
+    0 0 0 3px #100d18,
+    inset 0 0 0 3px rgb(243 204 126 / 10%),
+    0 12px 24px rgb(0 0 0 / 28%);
+}
+
+.jar-viewport[data-theme="fantasy"] .about-intro {
+  max-width: 900px;
+  padding: 35px 42px;
+}
+
+.jar-viewport[data-theme="fantasy"] .about-spark {
+  border: 5px ridge #be985f;
+  border-radius: 0;
+  background: #33293e;
+  color: #f0c66f;
+  box-shadow: inset 0 0 0 2px #17121e;
+}
+
+.jar-viewport[data-theme="fantasy"] .detail-column {
+  padding: 22px;
+  border: 7px ridge #5f5168;
+  background: linear-gradient(145deg, rgb(47 39 58 / 95%), rgb(29 24 37 / 95%));
+  box-shadow: inset 0 0 0 2px rgb(230 177 95 / 12%);
+}
+
+.jar-viewport[data-theme="fantasy"] .detail-list li {
+  gap: 14px;
+}
+
+.jar-viewport[data-theme="fantasy"] .list-dot {
+  border: 2px solid #f5ca74;
+  border-radius: 0;
+  background: #bd6944;
+  box-shadow: 2px 2px 0 #17121e;
+}
+
+.jar-viewport[data-theme="fantasy"] .list-dot-coral {
+  background: #8e75b2;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-tree-panel {
+  border: 10px ridge #726079;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 85% 0, rgb(142 110 174 / 15%), transparent 42%),
+    linear-gradient(145deg, #2d2637, #191520);
+  box-shadow:
+    0 0 0 3px #100d18,
+    inset 0 0 0 2px rgb(230 177 95 / 18%);
+}
+
+.jar-viewport[data-theme="fantasy"] .xp-total {
+  color: #f1c673;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-node {
+  border: 4px ridge #67596e;
+  border-radius: 0;
+  background: #282230;
+  color: #eee5d0;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-node-selected {
+  border-color: #d3a75d;
+  background: #43364a;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-node-number {
+  border: 3px ridge #b79662;
+  border-radius: 0;
+  background: #211b29;
+  color: #f2c873;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-node-copy strong,
+.jar-viewport[data-theme="fantasy"] .skill-detail h3 {
+  color: #f0d5a0;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-node-copy small {
+  color: #bbaec2;
+  font-size: 17px;
+}
+
+.jar-viewport[data-theme="fantasy"] .skill-node-xp,
+.jar-viewport[data-theme="fantasy"] .skill-detail-xp {
+  color: #f0c574;
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+}
+
+.jar-viewport[data-theme="fantasy"] .status-pill {
+  border: 3px ridge #8e7755;
+  border-radius: 0;
+  background: #392f3f;
+  color: #f0ca7a;
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-card {
+  overflow: hidden;
+  border: 9px ridge #756078;
+  border-radius: 0;
+  background: linear-gradient(145deg, #30283a, #1d1925);
+  box-shadow:
+    0 0 0 3px #100d18,
+    inset 0 0 0 2px rgb(230 177 95 / 16%),
+    0 12px 26px rgb(0 0 0 / 30%);
+}
+
+.jar-viewport[data-theme="fantasy"] .project-card:hover {
+  box-shadow:
+    0 0 0 3px #100d18,
+    0 0 22px rgb(240 164 73 / 24%),
+    0 16px 30px rgb(0 0 0 / 34%);
+}
+
+.jar-viewport[data-theme="fantasy"] .project-image-wrap {
+  height: 210px;
+  border-bottom: 7px ridge #8b704b;
+  background: #241e2d;
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-image {
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-number {
+  border: 4px ridge #cfaa68;
+  border-radius: 0;
+  background: #211a29;
+  color: #f5ce77;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-card-body {
+  padding: 20px 22px 22px;
+}
+
+.jar-viewport[data-theme="fantasy"] .quest-kicker {
+  margin: 0 0 9px;
+  font-size: 7px;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-title-line h2 {
+  color: #f0d5a0;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+}
+
+.jar-viewport[data-theme="fantasy"] .tag-list li {
+  border: 3px ridge #76667a;
+  border-radius: 0;
+  background: #332b3c;
+  color: #dfcfb3;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.jar-viewport[data-theme="fantasy"] .live-tag {
+  border: 3px ridge #879b7a;
+  border-radius: 0;
+  background: #28372f;
+  color: #b5d5a3;
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+}
+
+.jar-viewport[data-theme="fantasy"] .game-showcase-main,
+.jar-viewport[data-theme="fantasy"] .leaderboard-card {
+  border: 9px ridge #6e5d72;
+  border-radius: 0;
+  background: linear-gradient(145deg, #30283a, #1c1824);
+  box-shadow:
+    0 0 0 3px #100d18,
+    inset 0 0 0 2px rgb(230 177 95 / 14%);
+}
+
+.jar-viewport[data-theme="fantasy"] .game-showcase-copy h2,
+.jar-viewport[data-theme="fantasy"] .leaderboard-heading h3 {
+  color: #f0d5a0;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.jar-viewport[data-theme="fantasy"] .game-preview {
+  border: 6px ridge #8d744c;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="fantasy"] .game-frame {
+  border: 6px ridge #8d744c;
+}
+
+.jar-viewport[data-theme="fantasy"] .leaderboard-list li {
+  border-bottom: 2px solid rgb(230 177 95 / 20%);
+  color: #dfd4e4;
+  font-size: 18px;
+}
+
+.jar-viewport[data-theme="fantasy"] .leaderboard-list li > span:first-child,
+.jar-viewport[data-theme="fantasy"] .leaderboard-icon {
+  color: #f0c574;
+}
+
+.jar-viewport[data-theme="fantasy"] .site-footer {
+  border-top: 7px ridge #5e4d66;
+  color: #bbaec2;
+}
+
+.jar-viewport[data-theme="fantasy"] .site-footer p {
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  font-style: normal;
+}
+
+.jar-viewport[data-theme="fantasy"] .github-link {
+  color: #edbd6c;
+  font-size: 18px;
+}
+
+.jar-viewport[data-theme="fantasy"] .page-transition {
+  position: relative;
+  isolation: isolate;
+}
+
+.jar-viewport[data-theme="fantasy"] .page-transition[data-phase="dissolving"] {
+  pointer-events: none;
+}
+
+.fantasy-dither-canvas {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@container jar-content (max-width: 800px) {
+  .jar-viewport[data-theme="fantasy"] .site-header {
+    grid-template:
+      "brand" auto
+      "nav" auto
+      "hud" auto / minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .main-nav {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-hud {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-hud__emblem {
+    display: none;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-hud__quest {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-next {
+    grid-template-columns: minmax(0, 1fr) 42px;
+    gap: 20px 14px;
+    padding: 24px 8px 0;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-next > div:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-next > a:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .projects-heading {
+    display: block;
+    text-align: left;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .projects-heading h1 {
+    white-space: normal;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .projects-heading > p {
+    margin: 14px 0 0;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .about-details,
+  .jar-viewport[data-theme="fantasy"] .skill-tree-layout,
+  .jar-viewport[data-theme="fantasy"] .project-grid,
+  .jar-viewport[data-theme="fantasy"] .game-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container jar-content (max-width: 580px) {
+  .jar-viewport[data-theme="fantasy"] .site-header {
+    padding: 14px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-hud {
+    padding: 8px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-stat {
+    grid-template-columns: 36px minmax(24px, 1fr) 20px;
+    gap: 5px;
+    font-size: 6px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-hud__quest {
+    font-size: 6px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .fantasy-hud__quest strong {
+    font-size: 6px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-hero h1,
+  .jar-viewport[data-theme="fantasy"] .page-heading h1 {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .jar-viewport[data-theme="fantasy"] .portrait-card {
+    width: 195px;
+    margin-right: 35px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .portrait-frame {
+    width: 180px;
+    height: 220px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .home-next {
+    gap: 18px 8px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .page-heading {
+    padding: 18px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .about-intro {
+    display: block;
+    padding: 22px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .about-spark {
+    margin-bottom: 15px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .skill-tree-panel {
+    padding: 22px 16px;
+  }
+
+  .jar-viewport[data-theme="fantasy"] .skill-node {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .jar-viewport[data-theme="fantasy"] .skill-node-xp {
+    grid-column: 2;
+  }
+}

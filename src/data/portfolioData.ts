@@ -68,12 +68,12 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsButton: "Access projects",
   },
   fantasy: {
-    greeting: "Greetings, I'm",
-    homeHeading: "A journal of experiments and builds.",
-    aboutHeading: "The adventurer's notes",
-    projectsHeading: "Artifacts & inventions",
-    homeButton: "View the collection",
-    projectsButton: "View collection",
+    greeting: "Hail, traveler! I'm",
+    homeHeading: "Welcome to my guild hall",
+    aboutHeading: "Character sheet // field journal",
+    projectsHeading: "Quest log // artifacts",
+    homeButton: "Open the quest log",
+    projectsButton: "Accept this quest",
   },
 };
 

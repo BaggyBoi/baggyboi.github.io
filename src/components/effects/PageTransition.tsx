@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState, type PropsWithChildren } from "react";
 import { Routes, useLocation } from "react-router-dom";
+import PixelDitherDissolve, {
+  PIXEL_DITHER_DURATION_MS,
+} from "./PixelDitherDissolve";
 import { useThemeJar } from "../../context/ThemeJarContext";
 
-type TransitionPhase = "idle" | "glitching";
+type TransitionPhase = "idle" | "glitching" | "dissolving";
 
 export default function PageTransition({ children }: PropsWithChildren) {
   const location = useLocation();
   const { currentTheme } = useThemeJar();
   const [displayLocation, setDisplayLocation] = useState(location);
   const [phase, setPhase] = useState<TransitionPhase>("idle");
+  const [transitionRun, setTransitionRun] = useState(0);
   const previousPath = useRef(location.pathname);
   const themeRef = useRef(currentTheme);
 
@@ -22,18 +26,31 @@ export default function PageTransition({ children }: PropsWithChildren) {
     previousPath.current = location.pathname;
     const destination = location;
 
-    if (themeRef.current !== "Cyberpunk") {
+    const nextPhase: TransitionPhase | null =
+      themeRef.current === "Cyberpunk"
+        ? "glitching"
+        : themeRef.current === "Fantasy"
+          ? "dissolving"
+          : null;
+
+    if (nextPhase === null) {
       setDisplayLocation(destination);
       setPhase("idle");
       return;
     }
 
-    setPhase("glitching");
+    setTransitionRun((run) => run + 1);
+    const duration =
+      nextPhase === "glitching" ? 500 : PIXEL_DITHER_DURATION_MS;
+    setPhase(nextPhase);
     const routeTimer = window.setTimeout(
       () => setDisplayLocation(destination),
-      250,
+      duration / 2,
     );
-    const finishTimer = window.setTimeout(() => setPhase("idle"), 500);
+    const finishTimer = window.setTimeout(
+      () => setPhase("idle"),
+      duration,
+    );
 
     return () => {
       window.clearTimeout(routeTimer);
@@ -42,21 +59,30 @@ export default function PageTransition({ children }: PropsWithChildren) {
   }, [location.pathname]);
 
   const isGlitching = phase === "glitching" && currentTheme === "Cyberpunk";
+  const isDissolving = phase === "dissolving" && currentTheme === "Fantasy";
+  const isTransitioning = isGlitching || isDissolving;
 
   return (
     <div
       className="page-transition"
       data-theme={currentTheme.toLowerCase()}
-      data-phase={isGlitching ? "glitching" : "idle"}
-      aria-busy={isGlitching}
+      data-phase={
+        isGlitching ? "glitching" : isDissolving ? "dissolving" : "idle"
+      }
+      aria-busy={isTransitioning}
     >
       <div className="page-transition__content">
         <Routes
-          location={currentTheme === "Cyberpunk" ? displayLocation : location}
+          location={
+            currentTheme === "Cyberpunk" || currentTheme === "Fantasy"
+              ? displayLocation
+              : location
+          }
         >
           {children}
         </Routes>
       </div>
+      <PixelDitherDissolve active={isDissolving} run={transitionRun} />
     </div>
   );
 }

@@ -4,12 +4,17 @@ import { useThemeJar } from "../context/ThemeJarContext";
 
 export default function About() {
   const { about } = portfolioData;
-  const { themeCopyKey } = useThemeJar();
+  const { currentTheme, themeCopyKey } = useThemeJar();
+  const isFantasyTheme = currentTheme === "Fantasy";
 
   return (
     <div className="page about-page">
       <header className="page-heading">
-        <p className="eyebrow">A few notes about me</p>
+        <p className="eyebrow">
+          {isFantasyTheme
+            ? "Character sheet · adventurer profile"
+            : "A few notes about me"}
+        </p>
         <h1>{themeCopy[themeCopyKey].aboutHeading}</h1>
         <p>
           The person behind the projects — and a work-in-progress map of what
@@ -22,16 +27,22 @@ export default function About() {
           ✳
         </span>
         <div>
-          <p className="eyebrow">Background</p>
-          <h2>Start with the real story.</h2>
+          <p className="eyebrow">
+            {isFantasyTheme ? "Origin & background" : "Background"}
+          </p>
+          <h2>
+            {isFantasyTheme ? "The path so far." : "Start with the real story."}
+          </h2>
           <p>{about.background}</p>
         </div>
       </section>
 
       <div className="about-details">
         <section className="detail-column">
-          <p className="eyebrow">01 · Coursework</p>
-          <h2>Things I'm studying</h2>
+          <p className="eyebrow">
+            {isFantasyTheme ? "01 · Skills & training" : "01 · Coursework"}
+          </p>
+          <h2>{isFantasyTheme ? "Skills & training" : "Things I'm studying"}</h2>
           <ul className="detail-list">
             {about.coursework.map((item) => (
               <li key={item.title}>
@@ -45,8 +56,10 @@ export default function About() {
           </ul>
         </section>
         <section className="detail-column">
-          <p className="eyebrow">02 · Activities</p>
-          <h2>Outside the syllabus</h2>
+          <p className="eyebrow">
+            {isFantasyTheme ? "02 · Guilds & affiliations" : "02 · Activities"}
+          </p>
+          <h2>{isFantasyTheme ? "Guilds & affiliations" : "Outside the syllabus"}</h2>
           <ul className="detail-list">
             {about.activities.map((item) => (
               <li key={item.title}>

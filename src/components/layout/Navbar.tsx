@@ -29,6 +29,68 @@ export default function Navbar() {
           </NavLink>
         ))}
       </nav>
+      <div className="fantasy-hud" role="group" aria-label="Character status">
+        <svg
+          className="fantasy-hud__emblem"
+          viewBox="0 0 16 24"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="6" y="12" width="4" height="10" fill="#71402e" />
+          <rect x="4" y="19" width="8" height="3" fill="#c29a5a" />
+          <rect x="5" y="7" width="6" height="6" fill="#f3a347" />
+          <rect x="6" y="3" width="4" height="5" fill="#ffe18a" />
+          <rect x="7" y="0" width="2" height="4" fill="#fff2b7" />
+          <rect x="3" y="5" width="3" height="4" fill="#dc7545" />
+          <rect x="10" y="5" width="3" height="4" fill="#dc7545" />
+        </svg>
+        <div className="fantasy-hud__stats">
+          <div
+            className="fantasy-stat"
+            role="meter"
+            aria-label="Health"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={82}
+          >
+            <span className="fantasy-stat__label">HP</span>
+            <span className="fantasy-stat__track" aria-hidden="true">
+              <span style={{ width: "82%" }} />
+            </span>
+            <span className="fantasy-stat__value">82</span>
+          </div>
+          <div
+            className="fantasy-stat fantasy-stat--mana"
+            role="meter"
+            aria-label="Mana"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={64}
+          >
+            <span className="fantasy-stat__label">MANA</span>
+            <span className="fantasy-stat__track" aria-hidden="true">
+              <span style={{ width: "64%" }} />
+            </span>
+            <span className="fantasy-stat__value">64</span>
+          </div>
+        </div>
+        <div className="fantasy-hud__quest">
+          <span>QUEST</span>
+          <strong>03 · ACTIVE</strong>
+        </div>
+        <svg
+          className="fantasy-hud__emblem fantasy-hud__emblem--sword"
+          viewBox="0 0 16 24"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="6" y="0" width="4" height="13" fill="#d9d2d7" />
+          <rect x="5" y="3" width="2" height="8" fill="#fff5da" />
+          <rect x="4" y="12" width="8" height="3" fill="#c79b55" />
+          <rect x="7" y="15" width="2" height="6" fill="#79513b" />
+          <rect x="5" y="20" width="6" height="3" fill="#c79b55" />
+        </svg>
+      </div>
     </header>
   );
 }

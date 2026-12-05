@@ -9,6 +9,7 @@ export default function Home() {
   const { currentTheme, themeCopyKey } = useThemeJar();
   const copy = themeCopy[themeCopyKey];
   const isChildTheme = currentTheme === "Child";
+  const isFantasyTheme = currentTheme === "Fantasy";
 
   return (
     <div className="page home-page">
@@ -92,9 +93,19 @@ export default function Home() {
       <section className="home-next" aria-label="Explore the portfolio">
         <div>
           <span className="section-index">
-            {isChildTheme ? "01 / MY STORY" : "01 / THE BACKGROUND"}
+            {isChildTheme
+              ? "01 / MY STORY"
+              : isFantasyTheme
+                ? "01 / CHARACTER RECORD"
+                : "01 / THE BACKGROUND"}
           </span>
-          <h2>{isChildTheme ? "a little bit about me!" : "More than a list of links."}</h2>
+          <h2>
+            {isChildTheme
+              ? "a little bit about me!"
+              : isFantasyTheme
+                ? "The road so far."
+                : "More than a list of links."}
+          </h2>
           <p>
             A growing record of classwork, experiments, and the skills behind
             them.
@@ -109,9 +120,19 @@ export default function Home() {
         </ShipActionLink>
         <div>
           <span className="section-index">
-            {isChildTheme ? "02 / MY STUFF" : "02 / THE BUILDS"}
+            {isChildTheme
+              ? "02 / MY STUFF"
+              : isFantasyTheme
+                ? "02 / ACTIVE QUESTS"
+                : "02 / THE BUILDS"}
           </span>
-          <h2>{isChildTheme ? "look what i made!" : "Made, tested, learned."}</h2>
+          <h2>
+            {isChildTheme
+              ? "look what i made!"
+              : isFantasyTheme
+                ? "Enter the quest log."
+                : "Made, tested, learned."}
+          </h2>
           <p>
             Browse the course projects and try the little Fruit Collector game.
           </p>
