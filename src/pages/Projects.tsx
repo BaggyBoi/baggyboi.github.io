@@ -1,15 +1,17 @@
 import GameShowcase from "../components/projects/GameShowcase";
 import { portfolioData, themeCopy } from "../data/portfolioData";
+import { useThemeJar } from "../context/ThemeJarContext";
 
 export default function Projects() {
   const projects = portfolioData.projects;
+  const { themeCopyKey } = useThemeJar();
 
   return (
     <div className="page projects-page">
       <header className="page-heading projects-heading">
         <div>
           <p className="eyebrow">Selected coursework & experiments</p>
-          <h1>{themeCopy.pirate.projectsHeading}</h1>
+          <h1>{themeCopy[themeCopyKey].projectsHeading}</h1>
         </div>
         <p>
           A few things built, studied, or shared. The cards marked with notes

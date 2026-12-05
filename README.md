@@ -18,6 +18,8 @@ Create a production build with `npm run build`, then preview it with
 
 - `src/pages/` contains the Home, About, and Projects routes.
 - `src/components/layout/` contains the shared navigation and footer.
+- `src/components/jar/` and `src/context/ThemeJarContext.tsx` provide the
+  optional ship-in-a-jar view, shake animation, and rotating theme state.
 - `src/components/about/SkillTree.tsx` provides the interactive learning log.
 - `src/components/projects/GameShowcase.tsx` hosts the exported game and a
   placeholder for the Supabase top-five leaderboard.

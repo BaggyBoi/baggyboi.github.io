@@ -1,22 +1,25 @@
 import { Link } from "react-router-dom";
 import { portfolioData, themeCopy } from "../data/portfolioData";
+import { useThemeJar } from "../context/ThemeJarContext";
 
 export default function Home() {
   const { name, intro, profileImage } = portfolioData;
+  const { themeCopyKey } = useThemeJar();
+  const copy = themeCopy[themeCopyKey];
 
   return (
     <div className="page home-page">
       <section className="home-hero">
         <div className="hero-copy">
           <p className="eyebrow hero-kicker">
-            {themeCopy.pirate.greeting} {name} <span>✳</span>
+            {copy.greeting} {name} <span>✳</span>
           </p>
-          <h1>{themeCopy.pirate.homeHeading}</h1>
+          <h1>{copy.homeHeading}</h1>
           <p className="hero-intro">{intro}</p>
           <p className="draft-note">{portfolioData.introNote}</p>
           <div className="hero-actions">
             <Link className="button button-dark" to="/projects">
-              {themeCopy.pirate.homeButton} <span aria-hidden="true">↗</span>
+              {copy.homeButton} <span aria-hidden="true">↗</span>
             </Link>
             <Link className="text-link" to="/about">
               A little about me

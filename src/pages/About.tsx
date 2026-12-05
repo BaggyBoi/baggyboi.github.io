@@ -1,14 +1,16 @@
 import SkillTree from "../components/about/SkillTree";
 import { portfolioData, themeCopy } from "../data/portfolioData";
+import { useThemeJar } from "../context/ThemeJarContext";
 
 export default function About() {
   const { about } = portfolioData;
+  const { themeCopyKey } = useThemeJar();
 
   return (
     <div className="page about-page">
       <header className="page-heading">
         <p className="eyebrow">A few notes about me</p>
-        <h1>{themeCopy.pirate.aboutHeading}</h1>
+        <h1>{themeCopy[themeCopyKey].aboutHeading}</h1>
         <p>
           The person behind the projects — and a work-in-progress map of what
           I'm learning.
