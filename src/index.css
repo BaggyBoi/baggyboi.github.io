@@ -1321,56 +1321,173 @@ p {
 
 .jar-stage {
   position: relative;
+  width: 100%;
+  height: 100vh;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .jar-stage--zoomed {
-  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 42%, #f5f0e5 0, #d9d4ca 42%, #777a7b 100%);
 }
 
 .jar-scene {
-  position: relative;
-  flex: 0 0 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100vw;
-  min-height: 100vh;
-  transform: scale(1);
-  transform-origin: center;
-  transition: transform 760ms cubic-bezier(0.2, 0.72, 0.22, 1);
+  height: 100vh;
+  transform: scale(1.38);
+  transform-origin: center center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jar-scene--zoomed {
-  height: calc(100vh + 140px);
-  min-height: calc(100vh + 140px);
-  transform: scale(0.58);
-}
-
-.jar-scene--zoomed .jar-shake-layer {
-  min-height: calc(100vh + 140px);
-}
-
-.jar-scene--zoomed .jar-glass-art {
-  height: calc(100vh + 140px);
+  transform: scale(0.62);
 }
 
 .jar-shake-layer {
   position: relative;
-  min-height: 100vh;
-  transform-origin: center;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
 }
 
 .jar-shake-layer--shaking {
-  animation: jar-shake 500ms ease-in-out both;
+  animation: jar-shake 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .jar-website {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   z-index: 1;
+  width: 72.463768vw;
+  height: 72.463768vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  container-name: jar-content;
+  container-type: inline-size;
+  scrollbar-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.jar-website::-webkit-scrollbar {
+  display: none;
+}
+
+.jar-website .site-shell {
+  min-height: 100%;
+}
+
+.jar-stage--zoomed .jar-website {
+  top: 5%;
+  left: 4.5%;
+  width: 76%;
+  height: 85%;
+  border-radius: 8% 8% 10% 10% / 9% 9% 11% 11%;
+  clip-path: inset(0 round 8% 8% 10% 10% / 9% 9% 11% 11%);
+  transform: none;
+}
+
+@container jar-content (max-width: 800px) {
+  .site-shell {
+    width: min(calc(100% - 40px), 620px);
+  }
+
+  .home-page {
+    padding-top: 55px;
+  }
+
+  .home-hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 24px;
+    padding: 10px 8px 45px;
+  }
+
+  .portrait-card {
+    width: 205px;
+  }
+
+  .portrait-frame {
+    width: 190px;
+    height: 245px;
+  }
+
+  .home-next {
+    grid-template-columns: minmax(0, 1fr) 42px;
+    gap: 23px 16px;
+    padding: 27px 8px 0;
+  }
+
+  .home-next > div:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  .home-next > a:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .projects-heading {
+    display: block;
+    text-align: center;
+  }
+
+  .projects-heading h1 {
+    white-space: normal;
+  }
+
+  .projects-heading > p {
+    margin: 15px auto 0;
+  }
+
+  .game-showcase,
+  .about-details,
+  .skill-tree-layout,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-details {
+    gap: 32px;
+    margin-bottom: 38px;
+  }
+}
+
+@container jar-content (max-width: 580px) {
+  .site-shell {
+    width: calc(100% - 34px);
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 0 5px 37px;
+  }
+
+  .portrait-card {
+    width: 195px;
+    margin-right: 35px;
+  }
+
+  .portrait-frame {
+    width: 180px;
+    height: 220px;
+  }
+
+  .about-details,
+  .skill-tree-layout,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .jar-glass-art {
@@ -1460,35 +1577,35 @@ p {
 @keyframes jar-shake {
   0%,
   100% {
-    transform: translateX(0) rotate(0);
+    transform: translate3d(0, 0, 0) rotate(0);
   }
-  18% {
-    transform: translateX(-13px) rotate(-1.1deg);
+  12% {
+    transform: translate3d(-28px, 12px, 0) rotate(-6deg);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.84, 0.25);
   }
-  38% {
-    transform: translateX(12px) rotate(1deg);
+  28% {
+    transform: translate3d(24px, -14px, 0) rotate(5.5deg);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
   }
-  58% {
-    transform: translateX(-10px) rotate(-0.8deg);
+  44% {
+    transform: translate3d(-20px, 14px, 0) rotate(-4.5deg);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.84, 0.25);
+  }
+  60% {
+    transform: translate3d(28px, -10px, 0) rotate(6deg);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
   }
   78% {
-    transform: translateX(8px) rotate(0.6deg);
+    transform: translate3d(-16px, 12px, 0) rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.84, 0.25);
+  }
+  90% {
+    transform: translate3d(7px, -4px, 0) rotate(1.5deg);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
   }
 }
 
 @media (max-width: 580px) {
-  .jar-scene--zoomed {
-    height: calc(100vh + 100px);
-    min-height: calc(100vh + 100px);
-    transform: scale(0.44);
-  }
-
-  .jar-scene--zoomed .jar-shake-layer,
-  .jar-scene--zoomed .jar-glass-art {
-    height: calc(100vh + 100px);
-    min-height: calc(100vh + 100px);
-  }
-
   .floating-jar-btn {
     width: 52px;
     height: 52px;

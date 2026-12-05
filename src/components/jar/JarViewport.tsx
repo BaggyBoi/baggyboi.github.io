@@ -28,7 +28,14 @@ export default function JarViewport({ children }: PropsWithChildren) {
               isShaking ? { animationIterationCount: shakeIterations } : undefined
             }
           >
-            <div className="jar-website">{children}</div>
+            <div
+              className="jar-website"
+              role={isJarZoomed ? "region" : undefined}
+              aria-label={isJarZoomed ? "Website inside the jar" : undefined}
+              tabIndex={isJarZoomed ? 0 : undefined}
+            >
+              {children}
+            </div>
             <svg
               className="jar-glass-art"
               viewBox="0 0 1600 1000"
