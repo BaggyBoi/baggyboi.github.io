@@ -733,39 +733,41 @@
 
 .jar-viewport[data-theme="child"] .game-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(255px, 0.8fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
   margin-top: 40px;
 }
 
 .jar-viewport[data-theme="child"] .game-showcase-main {
   display: grid;
-  grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1fr);
-  min-height: 270px;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
 }
 
 .jar-viewport[data-theme="child"] .game-showcase-copy {
-  align-self: center;
-  padding: 25px;
+  align-self: stretch;
+  padding: clamp(24px, 4vw, 42px);
 }
 
 .jar-viewport[data-theme="child"] .game-showcase-copy h2,
 .jar-viewport[data-theme="child"] .leaderboard-heading h3 {
   color: #56427e;
   font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
-  font-size: 24px;
+  font-size: 30px;
 }
 
 .jar-viewport[data-theme="child"] .game-showcase-copy > p:not(.eyebrow) {
   color: #655d73;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .jar-viewport[data-theme="child"] .game-preview {
   position: relative;
-  min-height: 270px;
+  width: 100%;
+  min-height: 240px;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
   border-radius: 19% 27% 14% 22% / 14% 21% 13% 19%;
   background-color: #d2e7cb;
 }
@@ -784,7 +786,8 @@
 
 .jar-viewport[data-theme="child"] .game-frame {
   width: 100%;
-  min-height: 270px;
+  min-height: 240px;
+  aspect-ratio: 16 / 9;
   border: 3px dashed #8b75a5;
   border-radius: 13% 11% 15% 10% / 12% 15% 9% 12%;
 }
@@ -793,7 +796,7 @@
   min-height: 42px;
   margin-top: 5px;
   padding: 0 17px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .jar-viewport[data-theme="child"] .last-score {
@@ -801,7 +804,7 @@
 }
 
 .jar-viewport[data-theme="child"] .leaderboard-card {
-  padding: 23px 20px 18px;
+  padding: clamp(24px, 3vw, 36px);
 }
 
 .jar-viewport[data-theme="child"] .leaderboard-icon {
@@ -816,29 +819,31 @@
 
 .jar-viewport[data-theme="child"] .leaderboard-heading h3 {
   margin: 0;
-  font-size: 19px;
+  font-size: 23px;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-list {
+  --leaderboard-first: #80600f;
+  --leaderboard-second: #52616c;
+  --leaderboard-third: #8a482f;
 }
 
 .jar-viewport[data-theme="child"] .leaderboard-list li {
-  min-height: 34px;
+  min-height: 58px;
   border-bottom: 2px dotted #c6b8d5;
   color: #766c83;
-  font-size: 11px;
-}
-
-.jar-viewport[data-theme="child"] .leaderboard-list li span:first-child {
-  color: #b16c87;
+  font-size: 14px;
 }
 
 .jar-viewport[data-theme="child"] .leaderboard-note {
   color: #6e657e;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .jar-viewport[data-theme="child"] .leaderboard-note code {
   color: #51857d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .jar-viewport[data-theme="child"] .score-player-name {
@@ -857,8 +862,95 @@
 
 .jar-viewport[data-theme="child"] .game-repository-link {
   color: #4c766d;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.jar-viewport[data-theme="child"] .project-group-heading {
+  border-bottom: 3px dashed #c9b8db;
+}
+
+.jar-viewport[data-theme="child"] .project-group-heading h2,
+.jar-viewport[data-theme="child"] .desperate-attempt-heading h2 {
+  color: #56427e;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] .project-group-heading > p,
+.jar-viewport[data-theme="child"] .desperate-attempt-intro,
+.jar-viewport[data-theme="child"] .battle-rules-note {
+  color: #655d73;
+}
+
+.jar-viewport[data-theme="child"] .desperate-attempt {
+  --battle-hit: #c83d5b;
+  --battle-miss: #9c691d;
+  border: 3px dashed #8b75a5;
+  border-radius: 17% 13% 19% 12% / 12% 18% 11% 17%;
+  background: rgb(255 249 230 / 88%);
+  box-shadow: 5px 7px 0 rgb(83 64 122 / 15%);
+}
+
+.jar-viewport[data-theme="child"] .battle-combatant,
+.jar-viewport[data-theme="child"] .battle-log {
+  border: 2px dashed #9b83ad;
+  border-radius: 16% 21% 13% 19% / 17% 12% 20% 14%;
+  background: #fff8e6;
+  color: #50417b;
+}
+
+.jar-viewport[data-theme="child"] .battle-combatant:nth-child(even) {
+  border-radius: 22% 14% 18% 13% / 13% 20% 12% 18%;
+  transform: rotate(0.5deg);
+}
+
+.jar-viewport[data-theme="child"] .battle-combatant h3,
+.jar-viewport[data-theme="child"] .battle-field-control,
+.jar-viewport[data-theme="child"] .battle-combatant-stats,
+.jar-viewport[data-theme="child"] .battle-log li {
+  color: #594979;
+}
+
+.jar-viewport[data-theme="child"] .battle-field-control input,
+.jar-viewport[data-theme="child"] .battle-field-control select {
+  border: 2px dashed #8b75a5;
+  border-radius: 44% 56% 42% 58% / 19% 24% 17% 22%;
+  background: #fff9e6;
+  color: #594979;
+}
+
+.jar-viewport[data-theme="child"] .battle-health-track {
+  height: 16px;
+  border: 2px dashed #9b83ad;
+  border-radius: 52% 48% 57% 43% / 53% 46% 54% 47%;
+  background: #e2d9ec;
+}
+
+.jar-viewport[data-theme="child"] .battle-health-fill {
+  border-radius: 50% 46% 55% 48% / 48% 55% 45% 52%;
+  background: #58a68c;
+}
+
+.jar-viewport[data-theme="child"] .battle-health-fill[data-low-health="true"] {
+  background: var(--battle-hit);
+}
+
+.jar-viewport[data-theme="child"] .battle-popup {
+  border: 2px dashed #fff8e6;
+  border-radius: 45% 55% 42% 58% / 52% 45% 55% 48%;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 18px;
+  box-shadow: 3px 4px 0 rgb(83 64 122 / 20%);
+}
+
+.jar-viewport[data-theme="child"] .battle-status {
+  color: #568b7d;
+}
+
+.jar-viewport[data-theme="child"] .battle-log li + li {
+  border-top: 2px dashed #c9b8db;
 }
 
 .jar-viewport[data-theme="child"] .floating-jar-btn,

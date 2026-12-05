@@ -11,11 +11,14 @@ export interface ThemeCopy {
 
 export interface Project {
   number: string;
+  category: "course" | "personal";
   title: string;
   description: string;
   tags: string[];
   image: string;
   imageAlt: string;
+  badge?: string;
+  repositoryUrl?: string;
   imageClass?: string;
   note?: string;
 }
@@ -106,6 +109,7 @@ export const portfolioData = {
   projects: [
     {
       number: "01",
+      category: "course",
       title: "Principles of Information Systems",
       description:
         "Add the question you explored, the system or idea you studied, and one specific takeaway from Project 1.",
@@ -116,6 +120,7 @@ export const portfolioData = {
     },
     {
       number: "02",
+      category: "course",
       title: "Hour of Code",
       description:
         "A community coding outreach activity. Add who took part, what you introduced, and a moment or result you remember.",
@@ -126,6 +131,7 @@ export const portfolioData = {
     },
     {
       number: "03",
+      category: "course",
       title: "Robotics",
       description:
         "A hands-on hardware and robotics engineering project. Describe the build, the part you worked on, and what you would change next time.",
@@ -136,13 +142,28 @@ export const portfolioData = {
     },
     {
       number: "04",
+      category: "personal",
       title: "Low-Effort Python Game 2",
       description:
         "The original Python and Pygame arcade game: move a basket with the arrow keys to catch fruit, earn points for different items, and avoid bombs. Play the same code in the browser below.",
       tags: ["Python", "Pygame", "Arcade game"],
       image: "/images/low-effort-python-game-2/bg.png",
       imageAlt: "Pixel-art background from Low-Effort Python Game 2",
+      badge: "PLAYABLE",
       imageClass: "project-image-game",
+    },
+    {
+      number: "05",
+      category: "personal",
+      title: "Desperate Attempt",
+      description:
+        "A goofy Python D20 duel: balance attack and armor, roll to hit, and trade damage with Barug-og Shub. Try the browser version below.",
+      tags: ["Python", "D20", "Turn-based combat"],
+      image: "/images/project-placeholder.svg",
+      imageAlt: "Illustrated placeholder for the Desperate Attempt combat game",
+      badge: "PLAYABLE",
+      repositoryUrl: "https://github.com/BaggyBoi/desperate_attempt",
+      note: "The browser duel follows the original hit and miss rules.",
     },
   ] satisfies Project[],
   skillNodes: [

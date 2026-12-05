@@ -330,6 +330,26 @@
     0 4px 7px rgb(58 37 19 / 20%);
 }
 
+.jar-viewport[data-theme="pirate"] .game-showcase-copy h2,
+.jar-viewport[data-theme="pirate"] .leaderboard-heading h3 {
+  color: #49301b;
+}
+
+.jar-viewport[data-theme="pirate"] .game-showcase-copy > p:not(.eyebrow),
+.jar-viewport[data-theme="pirate"] .leaderboard-note {
+  color: #604b31;
+}
+
+.jar-viewport[data-theme="pirate"] .leaderboard-list {
+  --leaderboard-first: #78500e;
+  --leaderboard-second: #4a5964;
+  --leaderboard-third: #7b4424;
+}
+
+.jar-viewport[data-theme="pirate"] .leaderboard-list li {
+  border-color: rgb(96 75 49 / 30%);
+}
+
 .jar-viewport[data-theme="pirate"] .score-player-name {
   border: 2px inset #9b784b;
   border-radius: 3px;
@@ -344,6 +364,8 @@
 
 .jar-viewport[data-theme="pirate"] .game-repository-link {
   color: #49301b;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -384,6 +406,73 @@
 .jar-viewport[data-theme="pirate"] .projects-heading {
   padding-bottom: 13px;
   border-bottom: 5px ridge #9b7144;
+}
+
+.jar-viewport[data-theme="pirate"] .project-group-heading {
+  border-bottom: 5px ridge #9b7144;
+}
+
+.jar-viewport[data-theme="pirate"] .project-group-heading h2,
+.jar-viewport[data-theme="pirate"] .desperate-attempt-heading h2 {
+  color: #49301b;
+  font-family: "Pirata One", Georgia, serif;
+}
+
+.jar-viewport[data-theme="pirate"] .project-group-heading > p,
+.jar-viewport[data-theme="pirate"] .desperate-attempt-intro,
+.jar-viewport[data-theme="pirate"] .battle-rules-note {
+  color: #604b31;
+}
+
+.jar-viewport[data-theme="pirate"] .desperate-attempt {
+  --battle-hit: #a42620;
+  --battle-miss: #77500f;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-combatant,
+.jar-viewport[data-theme="pirate"] .battle-log {
+  border: 4px ridge #9e794b;
+  border-radius: 4px;
+  background: #e8d8b2;
+  color: #49301b;
+  box-shadow: inset 0 0 0 2px rgb(255 246 216 / 45%);
+}
+
+.jar-viewport[data-theme="pirate"] .battle-combatant h3,
+.jar-viewport[data-theme="pirate"] .battle-field-control,
+.jar-viewport[data-theme="pirate"] .battle-combatant-stats,
+.jar-viewport[data-theme="pirate"] .battle-log li {
+  color: #49301b;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-field-control input,
+.jar-viewport[data-theme="pirate"] .battle-field-control select {
+  border: 2px inset #9b784b;
+  border-radius: 3px;
+  background: #fff8e4;
+  color: #49301b;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-health-track {
+  background: #c9aa76;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-health-fill {
+  background: #39734c;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-health-fill[data-low-health="true"] {
+  background: var(--battle-hit);
+}
+
+.jar-viewport[data-theme="pirate"] .battle-popup {
+  border: 2px ridge #dec084;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgb(52 34 17 / 35%);
+}
+
+.jar-viewport[data-theme="pirate"] .battle-status {
+  color: #49301b;
 }
 
 .jar-viewport[data-theme="pirate"] .projects-heading::after,
@@ -528,7 +617,7 @@
 }
 
 .jar-viewport[data-theme="pirate"] .site-footer p,
-.jar-viewport[data-theme="pirate"] .github-link {
+.jar-viewport[data-theme="pirate"] .github-link:not(.game-repository-link) {
   color: #f0e2c1;
   font-size: 15px;
 }

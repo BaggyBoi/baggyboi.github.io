@@ -120,6 +120,18 @@ export default function PythonGameWidget() {
   const [submissionMessage, setSubmissionMessage] = useState<string | null>(null);
   const [submissionError, setSubmissionError] = useState(false);
   const gameFrame = useRef<HTMLIFrameElement>(null);
+  const gameArea = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    gameArea.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "center",
+    });
+  }, [gameInstance, isPlaying]);
 
   const loadLeaderboard = useCallback(async (): Promise<string | null> => {
     setIsLoading(true);
@@ -270,8 +282,8 @@ export default function PythonGameWidget() {
           <p className="eyebrow">Project 04 · playable Python game</p>
           <h2 id="game-title">Low-Effort Python Game 2</h2>
           <p>
-            Catch the fruit, avoid the bombs, and use the original arrow-key
-            controls. Click the game and press Space to start.
+            Use the Left and Right Arrow keys to move. Press Space inside the
+            game to start a run, catch fruit, and avoid bombs.
           </p>
           {lastScore !== null && (
             <p className="last-score" role="status">
@@ -290,7 +302,7 @@ export default function PythonGameWidget() {
             }}
             type="button"
           >
-            {isPlaying ? "Reload game" : "Play the game"}
+            {isPlaying ? "Restart the game" : "Start the game"}
           </button>
           <a
             className="github-link game-repository-link"
@@ -301,29 +313,31 @@ export default function PythonGameWidget() {
             View Python source on GitHub
           </a>
         </div>
-        {isPlaying ? (
-          <iframe
-            className="game-frame"
-            key={gameInstance}
-            ref={gameFrame}
-            src={gamePath}
-            title="Play Low-Effort Python Game 2"
-            allow="fullscreen"
-          />
-        ) : (
-          <div
-            className="game-preview"
-            style={{
-              backgroundImage: `linear-gradient(180deg, rgb(255 255 255 / 16%), transparent), url("${gameAssetBase}bg.png")`,
-            }}
-            aria-label="Low-Effort Python Game 2 preview"
-          >
-            <img src={`${gameAssetBase}apple.png`} alt="" />
-            <img src={`${gameAssetBase}grapes.png`} alt="" />
-            <img src={`${gameAssetBase}basket.png`} alt="" />
-            <span>PRESS SPACE TO START</span>
-          </div>
-        )}
+        <div className="game-play-area" ref={gameArea}>
+          {isPlaying ? (
+            <iframe
+              className="game-frame"
+              key={gameInstance}
+              ref={gameFrame}
+              src={gamePath}
+              title="Play Low-Effort Python Game 2"
+              allow="fullscreen"
+            />
+          ) : (
+            <div
+              className="game-preview"
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgb(255 255 255 / 16%), transparent), url("${gameAssetBase}bg.png")`,
+              }}
+              aria-label="Low-Effort Python Game 2 preview"
+            >
+              <img src={`${gameAssetBase}apple.png`} alt="" />
+              <img src={`${gameAssetBase}grapes.png`} alt="" />
+              <img src={`${gameAssetBase}basket.png`} alt="" />
+              <span>PRESS SPACE TO START</span>
+            </div>
+          )}
+        </div>
       </div>
 
       <aside className="leaderboard-card" aria-labelledby="leaderboard-title">
@@ -383,7 +397,10 @@ export default function PythonGameWidget() {
             <li className="leaderboard-empty">No scores yet. Be the first!</li>
           ) : (
             leaderboard.map((entry, index) => (
-              <li key={`${entry.player_id ?? entry.username}-${index}`}>
+              <li
+                key={`${entry.player_id ?? entry.username}-${index}`}
+                data-rank={index + 1}
+              >
                 <span className="leaderboard-rank">#{index + 1}</span>
                 <span className="leaderboard-name">{entry.username}</span>
                 <strong className="leaderboard-score">{entry.score}</strong>

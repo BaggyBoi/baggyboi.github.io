@@ -651,7 +651,12 @@
   font-size: 18px;
 }
 
-.jar-viewport[data-theme="fantasy"] .leaderboard-list li > span:first-child,
+.jar-viewport[data-theme="fantasy"] .leaderboard-list {
+  --leaderboard-first: #ffd36a;
+  --leaderboard-second: #d7d4e2;
+  --leaderboard-third: #e59b66;
+}
+
 .jar-viewport[data-theme="fantasy"] .leaderboard-icon {
   color: #f0c574;
 }
@@ -697,6 +702,100 @@
 .jar-viewport[data-theme="fantasy"] .github-link {
   color: #edbd6c;
   font-size: 18px;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-group-heading {
+  border-bottom: 7px ridge #6e5d72;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-group-heading h2,
+.jar-viewport[data-theme="fantasy"] .desperate-attempt-heading h2 {
+  color: #f0d5a0;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.jar-viewport[data-theme="fantasy"] .project-group-heading > p,
+.jar-viewport[data-theme="fantasy"] .desperate-attempt-intro,
+.jar-viewport[data-theme="fantasy"] .battle-rules-note {
+  color: #dfd4e4;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.jar-viewport[data-theme="fantasy"] .desperate-attempt {
+  --battle-hit: #ff6257;
+  --battle-miss: #f0c574;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-combatant,
+.jar-viewport[data-theme="fantasy"] .battle-log {
+  border: 7px ridge #756078;
+  border-radius: 0;
+  background: #201a28;
+  color: #dfd4e4;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-combatant h3,
+.jar-viewport[data-theme="fantasy"] .battle-field-control,
+.jar-viewport[data-theme="fantasy"] .battle-combatant-stats,
+.jar-viewport[data-theme="fantasy"] .battle-log li {
+  color: #dfd4e4;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-field-control input,
+.jar-viewport[data-theme="fantasy"] .battle-field-control select {
+  border: 4px ridge #8d744c;
+  border-radius: 0;
+  background: #201a28;
+  color: #f0d5a0;
+  font-family: "VT323", monospace;
+  font-size: 20px;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-health-track {
+  height: 18px;
+  border: 3px ridge #756078;
+  border-radius: 0;
+  background: #342b3b;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-health-fill {
+  border-radius: 0;
+  background: #a4b777;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-health-fill[data-low-health="true"] {
+  background: var(--battle-hit);
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-popup {
+  border: 4px ridge #cfaa68;
+  border-radius: 0;
+  background-color: #211a29;
+  color: #f0d5a0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  text-shadow: 2px 2px #100d18;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-popup--hit {
+  background-color: #7d2729;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-popup--miss {
+  background-color: #66501e;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-status {
+  color: #f0c574;
+  font-family: "VT323", monospace;
+  font-size: 20px;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-log li + li {
+  border-top: 2px solid rgb(230 177 95 / 20%);
 }
 
 .jar-viewport[data-theme="fantasy"] .page-transition {
