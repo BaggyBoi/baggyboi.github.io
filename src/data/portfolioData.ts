@@ -52,12 +52,12 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsButton: "Chart the haul",
   },
   child: {
-    greeting: "Hi, I'm",
-    homeHeading: "A little corner for things I make.",
-    aboutHeading: "A bit about me",
-    projectsHeading: "Look what I made",
-    homeButton: "Come see",
-    projectsButton: "Let's look",
+    greeting: "helo, i'm",
+    homeHeading: "welcom to my personl website!1!",
+    aboutHeading: "a bit about meee",
+    projectsHeading: "look what i made!",
+    homeButton: "come see!",
+    projectsButton: "looky look!",
   },
   cyberpunk: {
     greeting: "IDENTITY:",

@@ -1,11 +1,14 @@
 import { portfolioData, themeCopy } from "../data/portfolioData";
 import { useThemeJar } from "../context/ThemeJarContext";
 import ShipActionLink from "../components/themes/ShipActionLink";
+import ChildDoodles from "../components/effects/ChildDoodles";
+import DitheredTextCanvas from "../components/effects/DitheredTextCanvas";
 
 export default function Home() {
   const { name, intro, profileImage } = portfolioData;
-  const { themeCopyKey } = useThemeJar();
+  const { currentTheme, themeCopyKey } = useThemeJar();
   const copy = themeCopy[themeCopyKey];
+  const isChildTheme = currentTheme === "Child";
 
   return (
     <div className="page home-page">
@@ -14,7 +17,13 @@ export default function Home() {
           <p className="eyebrow hero-kicker">
             {copy.greeting} {name} <span>✳</span>
           </p>
-          <h1>{copy.homeHeading}</h1>
+          <h1 aria-label={isChildTheme ? copy.homeHeading : undefined}>
+            {isChildTheme ? (
+              <DitheredTextCanvas text={copy.homeHeading} />
+            ) : (
+              copy.homeHeading
+            )}
+          </h1>
           <p className="hero-intro">{intro}</p>
           <p className="draft-note">{portfolioData.introNote}</p>
           <div className="hero-actions">
@@ -22,7 +31,7 @@ export default function Home() {
               {copy.homeButton} <span aria-hidden="true">↗</span>
             </ShipActionLink>
             <ShipActionLink className="text-link" to="/about">
-              A little about me
+              {isChildTheme ? "abt me!" : "A little about me"}
             </ShipActionLink>
           </div>
         </div>
@@ -36,30 +45,56 @@ export default function Home() {
               }}
             />
             <span className="portrait-fallback" aria-hidden="true">
-              add
-              <br />
-              photo
+              {isChildTheme ? (
+                <>
+                  draw
+                  <br />
+                  me!
+                </>
+              ) : (
+                <>
+                  add
+                  <br />
+                  photo
+                </>
+              )}
             </span>
           </div>
-          <span className="portrait-caption">A spot for your photo</span>
+          <span className="portrait-caption">
+            {isChildTheme ? "my very own picture" : "A spot for your photo"}
+          </span>
           <span className="portrait-stamp" aria-hidden="true">
-            SITE
+            {isChildTheme ? "ME" : "SITE"}
             <br />
-            1101
+            {isChildTheme ? "!" : "1101"}
           </span>
         </div>
-        <span className="hero-decoration hero-decoration-one" aria-hidden="true">
-          ✳
-        </span>
-        <span className="hero-decoration hero-decoration-two" aria-hidden="true">
-          •
-        </span>
+        {isChildTheme ? (
+          <ChildDoodles />
+        ) : (
+          <>
+            <span
+              className="hero-decoration hero-decoration-one"
+              aria-hidden="true"
+            >
+              ✳
+            </span>
+            <span
+              className="hero-decoration hero-decoration-two"
+              aria-hidden="true"
+            >
+              •
+            </span>
+          </>
+        )}
       </section>
 
       <section className="home-next" aria-label="Explore the portfolio">
         <div>
-          <span className="section-index">01 / THE BACKGROUND</span>
-          <h2>More than a list of links.</h2>
+          <span className="section-index">
+            {isChildTheme ? "01 / MY STORY" : "01 / THE BACKGROUND"}
+          </span>
+          <h2>{isChildTheme ? "a little bit about me!" : "More than a list of links."}</h2>
           <p>
             A growing record of classwork, experiments, and the skills behind
             them.
@@ -73,8 +108,10 @@ export default function Home() {
           <span aria-hidden="true">↗</span>
         </ShipActionLink>
         <div>
-          <span className="section-index">02 / THE BUILDS</span>
-          <h2>Made, tested, learned.</h2>
+          <span className="section-index">
+            {isChildTheme ? "02 / MY STUFF" : "02 / THE BUILDS"}
+          </span>
+          <h2>{isChildTheme ? "look what i made!" : "Made, tested, learned."}</h2>
           <p>
             Browse the course projects and try the little Fruit Collector game.
           </p>

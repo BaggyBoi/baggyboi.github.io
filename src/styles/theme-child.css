@@ -1,0 +1,1136 @@
+@import url("https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap");
+
+.jar-viewport[data-theme="child"] {
+  --paper: #fff7e7;
+  --ink: #413456;
+  --muted: #6f6684;
+  --green: #458c83;
+  --green-light: #d8f0d7;
+  --coral: #e78391;
+  --line: #c9b8db;
+  position: relative;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 9%, rgb(255 231 127 / 34%), transparent 29rem),
+    #fff7e7;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] h1,
+.jar-viewport[data-theme="child"] h2,
+.jar-viewport[data-theme="child"] h3,
+.jar-viewport[data-theme="child"] button,
+.jar-viewport[data-theme="child"] a,
+.jar-viewport[data-theme="child"] p,
+.jar-viewport[data-theme="child"] li {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] h1,
+.jar-viewport[data-theme="child"] h2,
+.jar-viewport[data-theme="child"] h3 {
+  color: #50417b;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.jar-viewport[data-theme="child"] .fluid-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.jar-viewport[data-theme="child"] .fluid-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jar-viewport[data-theme="child"] .jar-stage,
+.jar-viewport[data-theme="child"] .jar-stage--zoomed {
+  z-index: 1;
+  background: transparent;
+}
+
+.jar-viewport[data-theme="child"] .jar-website {
+  background: transparent;
+}
+
+.jar-viewport[data-theme="child"] .site-shell {
+  position: relative;
+}
+
+.jar-viewport[data-theme="child"] .site-header {
+  position: relative;
+  min-height: 92px;
+  margin-top: 10px;
+  padding: 0 24px;
+  border: 3px dashed #7e67a2;
+  border-radius: 14% 12% 17% 9% / 37% 25% 31% 24%;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgb(255 255 255 / 84%), transparent 60%),
+    rgb(255 240 193 / 86%);
+  box-shadow:
+    4px 7px 0 rgb(131 98 164 / 14%),
+    inset 0 0 0 5px rgb(255 255 255 / 58%);
+}
+
+.jar-viewport[data-theme="child"] .wordmark {
+  gap: 10px;
+  color: #51416f;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.jar-viewport[data-theme="child"] .wordmark-mark {
+  width: 42px;
+  height: 39px;
+  border: 2px solid #db8d58;
+  border-radius: 47% 53% 56% 44% / 49% 42% 58% 51%;
+  background: #ffda66;
+  color: #795883;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 18px;
+  transform: rotate(-8deg);
+}
+
+.jar-viewport[data-theme="child"] .main-nav {
+  gap: 12px;
+}
+
+.jar-viewport[data-theme="child"] .nav-link {
+  padding: 8px 15px;
+  border: 2px dashed #a47aba;
+  border-radius: 40% 60% 48% 52% / 58% 39% 61% 42%;
+  background: rgb(255 255 255 / 62%);
+  color: #65547e;
+  font-size: 15px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.jar-viewport[data-theme="child"] .nav-link:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.jar-viewport[data-theme="child"] .nav-link:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.jar-viewport[data-theme="child"] .nav-link:hover,
+.jar-viewport[data-theme="child"] .nav-link-active {
+  background: #f5c5d2;
+  color: #513e78;
+}
+
+.jar-viewport[data-theme="child"] .nav-link-active::after {
+  right: 15px;
+  bottom: 3px;
+  left: 15px;
+  height: 2px;
+  border-radius: 55% 45% 50% 50%;
+  background: #e27d88;
+}
+
+.jar-viewport[data-theme="child"] .page {
+  position: relative;
+  padding: 52px clamp(18px, 4vw, 52px) 65px;
+}
+
+.jar-viewport[data-theme="child"] .home-page {
+  padding-top: 63px;
+}
+
+.jar-viewport[data-theme="child"] .home-hero {
+  position: relative;
+  min-height: 434px;
+  overflow: hidden;
+  border: 3px dashed #9474ad;
+  border-radius: 7% 12% 9% 13% / 11% 8% 14% 10%;
+  background:
+    radial-gradient(ellipse at 70% 15%, rgb(255 255 255 / 62%), transparent 48%),
+    rgb(255 242 200 / 64%);
+  box-shadow:
+    8px 10px 0 rgb(107 83 145 / 12%),
+    inset 0 0 0 6px rgb(255 255 255 / 48%);
+}
+
+.jar-viewport[data-theme="child"] .hero-copy {
+  z-index: 2;
+}
+
+.jar-viewport[data-theme="child"] .eyebrow {
+  color: #4c8580;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 12px;
+  letter-spacing: 0.045em;
+  text-transform: none;
+}
+
+.jar-viewport[data-theme="child"] .hero-kicker span {
+  color: #e88791;
+}
+
+.jar-viewport[data-theme="child"] .home-hero h1,
+.jar-viewport[data-theme="child"] .page-heading h1 {
+  color: #51407b;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: clamp(40px, 5vw, 62px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-shadow: 2px 3px 0 rgb(226 124 148 / 20%);
+}
+
+.jar-viewport[data-theme="child"] .home-hero h1 {
+  max-width: 570px;
+  margin-bottom: 20px;
+}
+
+.jar-viewport[data-theme="child"] .dithered-text-canvas {
+  display: block;
+  width: 100%;
+  min-height: 1.2em;
+  overflow: visible;
+}
+
+.jar-viewport[data-theme="child"] .dithered-text-canvas canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.jar-viewport[data-theme="child"] .hero-intro {
+  max-width: 485px;
+  color: #55496b;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.jar-viewport[data-theme="child"] .draft-note {
+  color: #907799;
+  font-size: 13px;
+}
+
+.jar-viewport[data-theme="child"] .button,
+.jar-viewport[data-theme="child"] .text-link,
+.jar-viewport[data-theme="child"] .round-link,
+.jar-viewport[data-theme="child"] .github-link {
+  border-radius: 39% 61% 48% 52% / 52% 42% 58% 48%;
+}
+
+.jar-viewport[data-theme="child"] .button {
+  min-height: 48px;
+  padding: 2px 24px;
+  border: 3px dashed #755b9b;
+  background: #f8c5d2;
+  box-shadow: 3px 5px 0 rgb(94 69 132 / 18%);
+  color: #4e3a73;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 13px;
+  transform: rotate(-1deg);
+}
+
+.jar-viewport[data-theme="child"] .button:hover {
+  background: #ffe28c;
+  transform: rotate(1deg) translateY(-2px);
+}
+
+.jar-viewport[data-theme="child"] .button-dark,
+.jar-viewport[data-theme="child"] .button-dark:hover {
+  background: #b6e0ae;
+  color: #3d665f;
+}
+
+.jar-viewport[data-theme="child"] .text-link {
+  padding: 6px 12px;
+  border: 2px dotted #6b8f89;
+  color: #4e6f77;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 13px;
+  text-decoration: none;
+  transform: rotate(2deg);
+}
+
+.jar-viewport[data-theme="child"] .hero-actions {
+  gap: 16px;
+}
+
+.jar-viewport[data-theme="child"] .portrait-card {
+  z-index: 1;
+  width: 280px;
+  transform: rotate(3deg);
+}
+
+.jar-viewport[data-theme="child"] .portrait-frame {
+  width: 260px;
+  height: 310px;
+  overflow: hidden;
+  border: 7px dashed #8a71a3;
+  border-radius: 44% 56% 49% 51% / 12% 14% 10% 11%;
+  background:
+    radial-gradient(ellipse at 50% 24%, #ffd989 0 13%, transparent 14%),
+    radial-gradient(ellipse at 51% 76%, #a9d8b5 0 34%, transparent 35%),
+    #c6e8dd;
+  box-shadow: 5px 8px 0 rgb(93 68 123 / 15%);
+}
+
+.jar-viewport[data-theme="child"] .portrait-frame img {
+  border-radius: 41% 59% 46% 54% / 13% 17% 11% 15%;
+}
+
+.jar-viewport[data-theme="child"] .portrait-fallback {
+  color: #657f75;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 30px;
+}
+
+.jar-viewport[data-theme="child"] .portrait-caption {
+  color: #6c6283;
+  font-size: 14px;
+}
+
+.jar-viewport[data-theme="child"] .portrait-stamp {
+  border: 2px dashed #d8877d;
+  border-radius: 48% 52% 42% 58% / 53% 42% 58% 47%;
+  background: #ffe18d;
+  color: #755477;
+  transform: rotate(13deg);
+}
+
+.jar-viewport[data-theme="child"] .child-doodles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.jar-viewport[data-theme="child"] .child-doodles svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jar-viewport[data-theme="child"] .child-doodle-sun {
+  transform: translate(430px, -15px) rotate(-5deg);
+  transform-origin: 100px 70px;
+}
+
+.jar-viewport[data-theme="child"] .child-doodle-stars {
+  transform: rotate(4deg);
+  transform-origin: 550px 120px;
+}
+
+.jar-viewport[data-theme="child"] .child-doodle-arrow {
+  stroke-dasharray: 9 4;
+}
+
+.jar-viewport[data-theme="child"] .home-next {
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px;
+  gap: 23px;
+  margin-top: 28px;
+  padding: 29px 35px 20px;
+  border: 2px dashed #8c78a9;
+  border-radius: 13% 8% 11% 9% / 15% 11% 18% 12%;
+  background: rgb(218 241 213 / 66%);
+  box-shadow: 6px 7px 0 rgb(86 118 105 / 13%);
+}
+
+.jar-viewport[data-theme="child"] .home-next > div {
+  max-width: 325px;
+}
+
+.jar-viewport[data-theme="child"] .section-index {
+  color: #9c657d;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+
+.jar-viewport[data-theme="child"] .home-next h2 {
+  color: #51417a;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.jar-viewport[data-theme="child"] .home-next p {
+  color: #5a6674;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.jar-viewport[data-theme="child"] .round-link {
+  width: 64px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed #7d68a1;
+  border-radius: 52% 48% 42% 58% / 59% 42% 58% 41%;
+  background: #ffe191;
+  color: #55427d;
+  font-size: 21px;
+  transform: rotate(-5deg);
+}
+
+.jar-viewport[data-theme="child"] .round-link:hover {
+  background: #f5bfd0;
+  color: #493972;
+}
+
+.jar-viewport[data-theme="child"] .site-footer {
+  min-height: 76px;
+  margin-top: 12px;
+  padding: 10px 24px;
+  border: 2px dashed #9278aa;
+  border-radius: 12% 9% 14% 10% / 24% 17% 23% 19%;
+  background: rgb(255 230 190 / 82%);
+  color: #645875;
+}
+
+.jar-viewport[data-theme="child"] .site-footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.jar-viewport[data-theme="child"] .github-link {
+  padding: 7px 13px;
+  border: 2px dotted #5e8a82;
+  background: rgb(255 255 255 / 60%);
+  color: #4d726b;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] .page-heading {
+  max-width: 700px;
+  margin: 0 auto 43px;
+  text-align: center;
+}
+
+.jar-viewport[data-theme="child"] .page-heading h1 {
+  margin-bottom: 13px;
+  font-size: clamp(39px, 5vw, 54px);
+}
+
+.jar-viewport[data-theme="child"] .page-heading > p,
+.jar-viewport[data-theme="child"] .projects-heading > p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #686078;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.jar-viewport[data-theme="child"] .content-card,
+.jar-viewport[data-theme="child"] .detail-column,
+.jar-viewport[data-theme="child"] .skill-tree-panel,
+.jar-viewport[data-theme="child"] .skill-detail,
+.jar-viewport[data-theme="child"] .project-card,
+.jar-viewport[data-theme="child"] .game-showcase-main,
+.jar-viewport[data-theme="child"] .leaderboard-card {
+  border: 3px dashed #8975a5;
+  border-radius: 13% 10% 16% 9% / 8% 12% 10% 13%;
+  background:
+    radial-gradient(ellipse at 19% 17%, rgb(255 255 255 / 62%), transparent 52%),
+    rgb(255 248 220 / 70%);
+  box-shadow:
+    6px 8px 0 rgb(98 77 131 / 13%),
+    inset 0 0 0 5px rgb(255 255 255 / 35%);
+}
+
+.jar-viewport[data-theme="child"] .about-intro {
+  position: relative;
+  max-width: 840px;
+  min-height: 180px;
+  padding: 35px 48px;
+}
+
+.jar-viewport[data-theme="child"] .about-intro::before,
+.jar-viewport[data-theme="child"] .skill-tree-panel::before {
+  position: absolute;
+  top: -10px;
+  left: 27%;
+  width: 108px;
+  height: 28px;
+  clip-path: polygon(3% 15%, 97% 0, 100% 80%, 5% 100%);
+  background: rgb(244 157 180 / 72%);
+  content: "";
+  transform: rotate(-4deg);
+}
+
+.jar-viewport[data-theme="child"] .about-spark {
+  border-radius: 48% 52% 61% 39% / 45% 55% 45% 55%;
+  background: #ffe18c;
+  color: #875b8d;
+}
+
+.jar-viewport[data-theme="child"] .about-intro h2,
+.jar-viewport[data-theme="child"] .detail-column h2,
+.jar-viewport[data-theme="child"] .skill-tree-heading h2 {
+  margin-bottom: 9px;
+  color: #54417f;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.jar-viewport[data-theme="child"] .about-intro p:last-child,
+.jar-viewport[data-theme="child"] .detail-list p {
+  color: #645b72;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.jar-viewport[data-theme="child"] .detail-column {
+  padding: 25px 26px;
+  background: rgb(255 237 198 / 66%);
+}
+
+.jar-viewport[data-theme="child"] .detail-list {
+  gap: 18px;
+}
+
+.jar-viewport[data-theme="child"] .detail-list li {
+  gap: 12px;
+}
+
+.jar-viewport[data-theme="child"] .list-dot {
+  width: 12px;
+  height: 12px;
+  flex-basis: 12px;
+  border-radius: 44% 56% 35% 65% / 49% 42% 58% 51%;
+  background: #58a797;
+}
+
+.jar-viewport[data-theme="child"] .list-dot-coral {
+  background: #e98291;
+}
+
+.jar-viewport[data-theme="child"] .detail-list h3 {
+  color: #584879;
+  font-size: 16px;
+}
+
+.jar-viewport[data-theme="child"] .skill-tree-panel {
+  position: relative;
+  max-width: 920px;
+  padding: 31px 35px 36px;
+  background: rgb(216 241 211 / 72%);
+}
+
+.jar-viewport[data-theme="child"] .skill-tree-heading h2 {
+  margin-bottom: 0;
+}
+
+.jar-viewport[data-theme="child"] .skill-tree-intro,
+.jar-viewport[data-theme="child"] .skill-node-copy small,
+.jar-viewport[data-theme="child"] .skill-node-xp {
+  color: #665c78;
+  font-size: 13px;
+}
+
+.jar-viewport[data-theme="child"] .xp-total {
+  color: #865f8c;
+  font-size: 14px;
+}
+
+.jar-viewport[data-theme="child"] .skill-node {
+  min-height: 58px;
+  padding: 8px 12px;
+  border: 2px dashed #91a993;
+  border-radius: 48% 52% 43% 57% / 31% 38% 29% 42%;
+  background: rgb(255 255 255 / 77%);
+  color: #514772;
+}
+
+.jar-viewport[data-theme="child"] .skill-node:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+.jar-viewport[data-theme="child"] .skill-node:nth-child(odd) {
+  transform: rotate(-0.7deg);
+}
+
+.jar-viewport[data-theme="child"] .skill-node:hover {
+  transform: translateX(2px) rotate(1deg);
+}
+
+.jar-viewport[data-theme="child"] .skill-node-selected {
+  border-color: #e28d91;
+  background: #fff0c8;
+}
+
+.jar-viewport[data-theme="child"] .skill-node-number,
+.jar-viewport[data-theme="child"] .status-pill,
+.jar-viewport[data-theme="child"] .tag-list li,
+.jar-viewport[data-theme="child"] .live-tag {
+  border-radius: 48% 52% 41% 59% / 54% 44% 56% 46%;
+}
+
+.jar-viewport[data-theme="child"] .skill-node-number {
+  width: 28px;
+  height: 27px;
+  background: #f4c0cf;
+  color: #624777;
+}
+
+.jar-viewport[data-theme="child"] .skill-node-complete .skill-node-number {
+  background: #a7d8a5;
+  color: #416b64;
+}
+
+.jar-viewport[data-theme="child"] .skill-detail {
+  min-height: 255px;
+  padding: 22px;
+  background: rgb(255 255 255 / 73%);
+}
+
+.jar-viewport[data-theme="child"] .status-pill {
+  padding: 6px 11px;
+  background: #f7d8a3;
+  color: #76557f;
+  font-size: 11px;
+}
+
+.jar-viewport[data-theme="child"] .status-complete {
+  background: #c5e8bd;
+}
+
+.jar-viewport[data-theme="child"] .status-in-progress {
+  background: #ffe39a;
+}
+
+.jar-viewport[data-theme="child"] .skill-detail h3 {
+  margin: 15px 0 7px;
+  color: #57437d;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 22px;
+}
+
+.jar-viewport[data-theme="child"] .skill-detail p {
+  color: #655b75;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.jar-viewport[data-theme="child"] .skill-detail-xp {
+  color: #568b7d;
+  font-size: 12px;
+}
+
+.jar-viewport[data-theme="child"] .projects-heading {
+  max-width: 920px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  text-align: left;
+}
+
+.jar-viewport[data-theme="child"] .projects-heading h1 {
+  margin-bottom: 0;
+}
+
+.jar-viewport[data-theme="child"] .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.jar-viewport[data-theme="child"] .project-card {
+  position: relative;
+  overflow: hidden;
+  border: 3px dashed #8b75a5;
+  border-radius: 12% 14% 10% 16% / 9% 12% 8% 14%;
+  background: rgb(255 252 232 / 74%);
+  transform: rotate(-0.7deg);
+}
+
+.jar-viewport[data-theme="child"] .project-card:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.jar-viewport[data-theme="child"] .project-card::before {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  left: 22%;
+  width: 94px;
+  height: 23px;
+  clip-path: polygon(2% 13%, 98% 0, 94% 93%, 0 76%);
+  background: rgb(247 177 188 / 72%);
+  content: "";
+  transform: rotate(-3deg);
+}
+
+.jar-viewport[data-theme="child"] .project-image-wrap {
+  height: 200px;
+  overflow: hidden;
+  border-radius: 36% 49% 9% 12% / 9% 12% 6% 10%;
+  background: #c6e8db;
+}
+
+.jar-viewport[data-theme="child"] .project-image {
+  border-radius: 37% 48% 8% 11% / 9% 12% 5% 9%;
+}
+
+.jar-viewport[data-theme="child"] .project-number {
+  top: 13px;
+  left: 14px;
+  min-width: 34px;
+  height: 29px;
+  border: 2px dashed #8975a5;
+  border-radius: 48% 52% 45% 55% / 55% 43% 57% 45%;
+  background: #fff0c4;
+  color: #625180;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] .project-card-body {
+  padding: 22px 23px 20px;
+}
+
+.jar-viewport[data-theme="child"] .project-title-line h2 {
+  color: #55427c;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 21px;
+}
+
+.jar-viewport[data-theme="child"] .project-card-body > p {
+  color: #635b72;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.jar-viewport[data-theme="child"] .tag-list {
+  gap: 8px;
+}
+
+.jar-viewport[data-theme="child"] .tag-list li {
+  padding: 5px 10px;
+  border: 1px dashed #9b83ad;
+  background: #e2f0d5;
+  color: #5d5673;
+  font-size: 11px;
+}
+
+.jar-viewport[data-theme="child"] .live-tag {
+  padding: 5px 9px;
+  background: #f9d1db;
+  color: #754d7c;
+  font-size: 9px;
+}
+
+.jar-viewport[data-theme="child"] .project-card-body .project-note {
+  color: #8b728e;
+  font-size: 12px;
+}
+
+.jar-viewport[data-theme="child"] .game-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(255px, 0.8fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.jar-viewport[data-theme="child"] .game-showcase-main {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1fr);
+  min-height: 270px;
+}
+
+.jar-viewport[data-theme="child"] .game-showcase-copy {
+  align-self: center;
+  padding: 25px;
+}
+
+.jar-viewport[data-theme="child"] .game-showcase-copy h2,
+.jar-viewport[data-theme="child"] .leaderboard-heading h3 {
+  color: #56427e;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  font-size: 24px;
+}
+
+.jar-viewport[data-theme="child"] .game-showcase-copy > p:not(.eyebrow) {
+  color: #655d73;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.jar-viewport[data-theme="child"] .game-preview {
+  position: relative;
+  min-height: 270px;
+  overflow: hidden;
+  border-radius: 19% 27% 14% 22% / 14% 21% 13% 19%;
+  background-color: #d2e7cb;
+}
+
+.jar-viewport[data-theme="child"] .game-preview span {
+  top: 18px;
+  left: 50%;
+  padding: 6px 12px;
+  border: 2px dashed #8171a0;
+  border-radius: 48% 52% 43% 57% / 54% 45% 55% 46%;
+  background: rgb(255 248 220 / 85%);
+  color: #594979;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 12px;
+}
+
+.jar-viewport[data-theme="child"] .game-frame {
+  width: 100%;
+  min-height: 270px;
+  border: 3px dashed #8b75a5;
+  border-radius: 13% 11% 15% 10% / 12% 15% 9% 12%;
+}
+
+.jar-viewport[data-theme="child"] .game-launch {
+  min-height: 42px;
+  margin-top: 5px;
+  padding: 0 17px;
+  font-size: 12px;
+}
+
+.jar-viewport[data-theme="child"] .last-score {
+  color: #47887e !important;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-card {
+  padding: 23px 20px 18px;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-icon {
+  width: 39px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 44% 56% 39% 61% / 54% 42% 58% 46%;
+  background: #ffd879;
+  color: #9d6381;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-list li {
+  min-height: 34px;
+  border-bottom: 2px dotted #c6b8d5;
+  color: #766c83;
+  font-size: 11px;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-list li span:first-child {
+  color: #b16c87;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-note {
+  color: #6e657e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.jar-viewport[data-theme="child"] .leaderboard-note code {
+  color: #51857d;
+  font-size: 11px;
+}
+
+.jar-viewport[data-theme="child"] .floating-jar-btn,
+.jar-viewport[data-theme="child"] .shake-jar-btn {
+  border: 2px dashed #8168a0;
+  border-radius: 45% 55% 48% 52% / 54% 42% 58% 46%;
+  background: #f2bdd0;
+  color: #513e76;
+  box-shadow: 4px 6px 0 rgb(83 64 122 / 22%);
+}
+
+.jar-viewport[data-theme="child"] .floating-jar-btn:hover,
+.jar-viewport[data-theme="child"] .shake-jar-btn:hover:not(:disabled) {
+  background: #ffdf86;
+}
+
+.jar-viewport[data-theme="child"] :is(button, a, input, textarea, select, iframe) {
+  border-radius: 44% 56% 52% 48% / 57% 43% 54% 46%;
+}
+
+@container jar-content (max-width: 800px) {
+  .jar-viewport[data-theme="child"] .home-hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 20px;
+    padding: 18px 22px 36px;
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-card {
+    width: 175px;
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-frame {
+    width: 165px;
+    height: 215px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 20px 15px;
+    padding: 25px 23px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next > div:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next > a:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .jar-viewport[data-theme="child"] .projects-heading {
+    display: block;
+    text-align: center;
+  }
+
+  .jar-viewport[data-theme="child"] .projects-heading > p {
+    margin: 15px auto 0;
+  }
+
+  .jar-viewport[data-theme="child"] .game-showcase,
+  .jar-viewport[data-theme="child"] .about-details,
+  .jar-viewport[data-theme="child"] .skill-tree-layout,
+  .jar-viewport[data-theme="child"] .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jar-viewport[data-theme="child"] .about-details {
+    gap: 28px;
+  }
+}
+
+@container jar-content (max-width: 580px) {
+  .jar-viewport[data-theme="child"] .home-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 16px 31px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-hero h1 {
+    font-size: clamp(35px, 10vw, 49px);
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-card {
+    width: 170px;
+    margin: 0 auto;
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-frame {
+    width: 160px;
+    height: 205px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next {
+    grid-template-columns: minmax(0, 1fr) 58px;
+    gap: 19px 10px;
+    padding: 21px 14px;
+  }
+
+  .jar-viewport[data-theme="child"] .about-intro {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 23px 18px;
+  }
+
+  .jar-viewport[data-theme="child"] .about-spark {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .jar-viewport[data-theme="child"] .skill-tree-panel {
+    padding: 24px 16px;
+  }
+
+  .jar-viewport[data-theme="child"] .skill-detail {
+    min-height: auto;
+  }
+
+  .jar-viewport[data-theme="child"] .skill-detail p {
+    min-height: auto;
+  }
+
+  .jar-viewport[data-theme="child"] .project-image-wrap {
+    height: 180px;
+  }
+
+  .jar-viewport[data-theme="child"] .game-showcase-main {
+    grid-template-columns: 1fr;
+  }
+
+  .jar-viewport[data-theme="child"] .game-preview,
+  .jar-viewport[data-theme="child"] .game-frame {
+    min-height: 225px;
+  }
+}
+
+@media (max-width: 800px) {
+  .jar-viewport[data-theme="child"] .site-shell {
+    width: min(100% - 40px, 620px);
+  }
+
+  .jar-viewport[data-theme="child"] .home-hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 20px;
+    padding: 18px 22px 36px;
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-card {
+    width: 175px;
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-frame {
+    width: 165px;
+    height: 215px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 20px 15px;
+    padding: 25px 23px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next > div:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next > a:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .jar-viewport[data-theme="child"] .projects-heading {
+    display: block;
+    text-align: center;
+  }
+
+  .jar-viewport[data-theme="child"] .projects-heading > p {
+    margin: 15px auto 0;
+  }
+
+  .jar-viewport[data-theme="child"] .game-showcase,
+  .jar-viewport[data-theme="child"] .about-details,
+  .jar-viewport[data-theme="child"] .skill-tree-layout,
+  .jar-viewport[data-theme="child"] .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .jar-viewport[data-theme="child"] .site-shell {
+    width: calc(100% - 34px);
+  }
+
+  .jar-viewport[data-theme="child"] .site-header {
+    min-height: 75px;
+    padding: 0 12px;
+  }
+
+  .jar-viewport[data-theme="child"] .main-nav {
+    gap: 4px;
+  }
+
+  .jar-viewport[data-theme="child"] .nav-link {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .jar-viewport[data-theme="child"] .page {
+    padding: 40px 13px 50px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-page {
+    padding-top: 42px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 16px 31px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-hero h1 {
+    font-size: clamp(35px, 10vw, 49px);
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-card {
+    width: 170px;
+    margin: 0 auto;
+  }
+
+  .jar-viewport[data-theme="child"] .portrait-frame {
+    width: 160px;
+    height: 205px;
+  }
+
+  .jar-viewport[data-theme="child"] .home-next {
+    grid-template-columns: minmax(0, 1fr) 58px;
+    gap: 19px 10px;
+    padding: 21px 14px;
+  }
+
+  .jar-viewport[data-theme="child"] .site-footer {
+    min-height: 68px;
+    padding: 9px 14px;
+  }
+
+  .jar-viewport[data-theme="child"] .site-footer p {
+    max-width: 210px;
+    font-size: 12px;
+  }
+
+  .jar-viewport[data-theme="child"] .page-heading h1 {
+    font-size: 40px;
+  }
+
+  .jar-viewport[data-theme="child"] .about-intro {
+    align-items: flex-start;
+    gap: 13px;
+    padding: 23px 18px;
+  }
+
+  .jar-viewport[data-theme="child"] .about-spark {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .jar-viewport[data-theme="child"] .skill-tree-panel {
+    padding: 24px 16px;
+  }
+
+  .jar-viewport[data-theme="child"] .skill-detail {
+    min-height: auto;
+  }
+
+  .jar-viewport[data-theme="child"] .skill-detail p {
+    min-height: auto;
+  }
+
+  .jar-viewport[data-theme="child"] .project-image-wrap {
+    height: 180px;
+  }
+
+  .jar-viewport[data-theme="child"] .game-showcase-main {
+    grid-template-columns: 1fr;
+  }
+
+  .jar-viewport[data-theme="child"] .game-preview,
+  .jar-viewport[data-theme="child"] .game-frame {
+    min-height: 225px;
+  }
+}

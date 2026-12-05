@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/theme-pirate.css";
+@import "./styles/theme-child.css";
 
 :root {
   font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;
