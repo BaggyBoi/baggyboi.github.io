@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 import FloatingJarBtn from "./FloatingJarBtn";
 import ShakeJarBtn from "./ShakeJarBtn";
+import PirateOceanBg from "../themes/PirateOceanBg";
 import { useThemeJar } from "../../context/ThemeJarContext";
 
 export default function JarViewport({ children }: PropsWithChildren) {
@@ -16,6 +17,7 @@ export default function JarViewport({ children }: PropsWithChildren) {
       className={`jar-viewport${isJarZoomed ? " jar-viewport--zoomed" : ""}`}
       data-theme={currentTheme.toLowerCase()}
     >
+      {currentTheme === "Pirate" && <PirateOceanBg />}
       <div
         className={`jar-stage${isJarZoomed ? " jar-stage--zoomed" : ""}`}
       >

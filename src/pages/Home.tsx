@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { portfolioData, themeCopy } from "../data/portfolioData";
 import { useThemeJar } from "../context/ThemeJarContext";
+import ShipActionLink from "../components/themes/ShipActionLink";
 
 export default function Home() {
   const { name, intro, profileImage } = portfolioData;
@@ -18,12 +18,12 @@ export default function Home() {
           <p className="hero-intro">{intro}</p>
           <p className="draft-note">{portfolioData.introNote}</p>
           <div className="hero-actions">
-            <Link className="button button-dark" to="/projects">
+            <ShipActionLink className="button button-dark" to="/projects">
               {copy.homeButton} <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="text-link" to="/about">
+            </ShipActionLink>
+            <ShipActionLink className="text-link" to="/about">
               A little about me
-            </Link>
+            </ShipActionLink>
           </div>
         </div>
         <div className="portrait-card">
@@ -65,9 +65,13 @@ export default function Home() {
             them.
           </p>
         </div>
-        <Link className="round-link" to="/about" aria-label="Read about me">
+        <ShipActionLink
+          className="round-link"
+          to="/about"
+          aria-label="Read about me"
+        >
           <span aria-hidden="true">↗</span>
-        </Link>
+        </ShipActionLink>
         <div>
           <span className="section-index">02 / THE BUILDS</span>
           <h2>Made, tested, learned.</h2>
@@ -75,13 +79,13 @@ export default function Home() {
             Browse the course projects and try the little Fruit Collector game.
           </p>
         </div>
-        <Link
+        <ShipActionLink
           className="round-link"
           to="/projects"
           aria-label="Browse projects"
         >
           <span aria-hidden="true">↗</span>
-        </Link>
+        </ShipActionLink>
       </section>
     </div>
   );

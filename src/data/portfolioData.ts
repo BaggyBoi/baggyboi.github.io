@@ -44,12 +44,12 @@ export const leaderboardSchema = {
 
 export const themeCopy: Record<ThemeName, ThemeCopy> = {
   pirate: {
-    greeting: "Ahoy, I'm",
-    homeHeading: "A small portfolio, charting new waters.",
-    aboutHeading: "The story so far",
-    projectsHeading: "Things made along the way",
-    homeButton: "See the projects",
-    projectsButton: "Explore the work",
+    greeting: "Ahoy, matey! I'm",
+    homeHeading: "Welcome to my private cabin",
+    aboutHeading: "The captain's log",
+    projectsHeading: "Barrels of treasure",
+    homeButton: "Sail to projects",
+    projectsButton: "Chart the haul",
   },
   child: {
     greeting: "Hi, I'm",
