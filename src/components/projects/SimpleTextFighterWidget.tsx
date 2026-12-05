@@ -1,5 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { useThemeJar } from "../../context/ThemeJarContext";
+import type { ThemeName } from "../../data/portfolioData";
 
 const maximumHealth = 20;
 const enemyTemplate = {
@@ -8,6 +10,41 @@ const enemyTemplate = {
   armorClass: 2,
 };
 const repositoryUrl = "https://github.com/BaggyBoi/desperate_attempt";
+
+const themeEndings: Record<
+  ThemeName,
+  {
+    victoryTitle: string;
+    victoryAction: string;
+    defeatTitle: string;
+    defeatAction: string;
+  }
+> = {
+  pirate: {
+    victoryTitle: "The Cap'n been hung!",
+    victoryAction: "hang another",
+    defeatTitle: "The Cap'n got the last laugh!",
+    defeatAction: "try again",
+  },
+  child: {
+    victoryTitle: "you defeated the monste!",
+    victoryAction: "defeat another",
+    defeatTitle: "the monste defeated you!",
+    defeatAction: "try again!",
+  },
+  cyberpunk: {
+    victoryTitle: "target eliminated",
+    victoryAction: "move on to the next quest",
+    defeatTitle: "operator down",
+    defeatAction: "retry mission",
+  },
+  fantasy: {
+    victoryTitle: "the dragon has been slain",
+    victoryAction: "slay another",
+    defeatTitle: "the dragon defeated you",
+    defeatAction: "face the dragon again",
+  },
+};
 
 type BattleSide = "player" | "enemy";
 type BattleState = "setup" | "active" | "victory" | "defeat";
@@ -34,7 +71,8 @@ function rollDie(sides: number): number {
   return Math.floor(Math.random() * sides) + 1;
 }
 
-export default function DesperateAttemptWidget() {
+export default function SimpleTextFighterWidget() {
+  const { themeCopyKey } = useThemeJar();
   const [playerName, setPlayerName] = useState("");
   const [attackBonus, setAttackBonus] = useState(4);
   const [setupError, setSetupError] = useState<string | null>(null);
@@ -45,6 +83,8 @@ export default function DesperateAttemptWidget() {
   const [battleLog, setBattleLog] = useState<BattleLogEntry[]>([]);
   const [popups, setPopups] = useState<BattlePopup[]>([]);
   const nextId = useRef(0);
+  const attackButton = useRef<HTMLButtonElement>(null);
+  const resultButton = useRef<HTMLButtonElement>(null);
 
   function makeLogEntry(text: string): BattleLogEntry {
     return { id: nextId.current++, text };
@@ -65,6 +105,25 @@ export default function DesperateAttemptWidget() {
     setBattleState("active");
     setBattleLog([
       makeLogEntry(`${name} enters the arena. Barug-og Shub is ready to fight.`),
+    ]);
+    setPopups([
+      {
+        id: nextId.current++,
+        side: "enemy",
+        result: "start",
+        text: "FIGHT!",
+      },
+    ]);
+  }
+
+  function startNextDuel() {
+    if (!player) return;
+
+    setPlayerHealth(maximumHealth);
+    setEnemyHealth(maximumHealth);
+    setBattleState("active");
+    setBattleLog([
+      makeLogEntry(`${player.name} enters the arena again. The duel begins!`),
     ]);
     setPopups([
       {
@@ -167,15 +226,6 @@ export default function DesperateAttemptWidget() {
     setPopups(turnPopups);
   }
 
-  function resetBattle() {
-    setBattleState("setup");
-    setPlayer(null);
-    setPlayerHealth(maximumHealth);
-    setEnemyHealth(maximumHealth);
-    setBattleLog([]);
-    setPopups([]);
-  }
-
   const playerStatus = player
     ? `Attack +${player.attackBonus} · Armor ${player.armorClass}`
     : `Attack +${attackBonus} · Armor ${8 - attackBonus}`;
@@ -185,13 +235,24 @@ export default function DesperateAttemptWidget() {
       : battleState === "defeat"
         ? "Defeat. Barug-og Shub wins this round."
         : "Your move — click Attack to roll.";
+  const isFinished = battleState === "victory" || battleState === "defeat";
+  const hasWon = battleState === "victory";
+  const ending = themeEndings[themeCopyKey];
+
+  useEffect(() => {
+    if (isFinished) {
+      resultButton.current?.focus();
+    } else if (battleState === "active") {
+      attackButton.current?.focus();
+    }
+  }, [battleState, isFinished]);
 
   return (
-    <section className="game-showcase-main desperate-attempt" aria-labelledby="desperate-attempt-title">
-      <header className="desperate-attempt-heading">
+    <section className="game-showcase-main simple-fighter" aria-labelledby="simple-fighter-title">
+      <header className="simple-fighter-heading">
         <div>
           <p className="eyebrow">PERSONAL PROJECT · D20 DUEL</p>
-          <h2 id="desperate-attempt-title">Desperate Attempt</h2>
+          <h2 id="simple-fighter-title">Simple Text-Based Fighter Game</h2>
         </div>
         <a
           className="github-link game-repository-link"
@@ -202,7 +263,7 @@ export default function DesperateAttemptWidget() {
           View original Python source ↗
         </a>
       </header>
-      <p className="desperate-attempt-intro">
+      <p className="simple-fighter-intro">
         A browser-sized duel based on my original Python rules. Choose your
         attack and armor, then follow every D20 roll, hit, and miss as you fight
         Barug-og Shub.
@@ -249,7 +310,9 @@ export default function DesperateAttemptWidget() {
           )}
         </form>
       ) : (
-        <>
+        <div
+          className={`battle-session${isFinished ? " battle-session--finished" : ""}`}
+        >
           <p className="battle-status" role="status" aria-live="polite">
             {battleStatus}
           </p>
@@ -318,28 +381,44 @@ export default function DesperateAttemptWidget() {
           <div className="battle-actions">
             <button
               className="button button-dark battle-attack-button"
+              ref={attackButton}
               disabled={battleState !== "active"}
               onClick={attack}
               type="button"
             >
               {battleState === "active" ? "Attack!" : "Duel finished"}
             </button>
-            {battleState !== "active" && (
-              <button
-                className="button battle-reset-button"
-                onClick={resetBattle}
-                type="button"
-              >
-                Fight again
-              </button>
-            )}
           </div>
           <ol className="battle-log" aria-label="Battle log" aria-live="polite">
             {battleLog.map((entry) => (
               <li key={entry.id}>{entry.text}</li>
             ))}
           </ol>
-        </>
+          {isFinished && (
+            <div
+              className={`battle-result-overlay battle-result-overlay--${battleState}`}
+              role="alert"
+              aria-labelledby="battle-result-title"
+            >
+              <div className="battle-result-card">
+                <p className="battle-result-outcome">
+                  {hasWon ? "YOU WON" : "YOU LOST"}
+                </p>
+                <h3 id="battle-result-title">
+                  {hasWon ? ending.victoryTitle : ending.defeatTitle}
+                </h3>
+                <button
+                  className="button button-dark battle-result-action"
+                  onClick={startNextDuel}
+                  ref={resultButton}
+                  type="button"
+                >
+                  {hasWon ? ending.victoryAction : ending.defeatAction}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       )}
       <p className="battle-rules-note">
         You have 8 points to split between attack bonus and armor. Natural 1

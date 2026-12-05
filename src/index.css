@@ -24,6 +24,17 @@
   --serif: Georgia, "Times New Roman", serif;
 }
 
+@keyframes battle-result-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -1024,32 +1035,32 @@ p {
   text-underline-offset: 3px;
 }
 
-.desperate-attempt {
+.simple-fighter {
   --battle-hit: #a82633;
   --battle-miss: #8a5a0b;
   margin-top: 28px;
   padding: clamp(24px, 4vw, 40px);
 }
 
-.desperate-attempt-heading {
+.simple-fighter-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
 }
 
-.desperate-attempt-heading .eyebrow {
+.simple-fighter-heading .eyebrow {
   margin-bottom: 7px;
 }
 
-.desperate-attempt-heading h2 {
+.simple-fighter-heading h2 {
   margin: 0;
   font-family: var(--serif);
   font-size: clamp(28px, 3vw, 40px);
   font-weight: 400;
 }
 
-.desperate-attempt-intro {
+.simple-fighter-intro {
   max-width: 820px;
   margin: 12px 0 22px;
   color: var(--muted);
@@ -1088,7 +1099,7 @@ p {
 
 .battle-start-button,
 .battle-attack-button,
-.battle-reset-button {
+.battle-result-action {
   min-height: 43px;
   padding: 0 16px;
 }
@@ -1237,6 +1248,63 @@ p {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
+}
+
+.battle-session {
+  position: relative;
+  isolation: isolate;
+}
+
+.battle-session--finished {
+  min-height: 390px;
+}
+
+.battle-result-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(8 10 14 / 78%);
+  backdrop-filter: blur(4px);
+}
+
+.battle-result-card {
+  width: min(100%, 500px);
+  padding: clamp(24px, 4vw, 38px);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 38%);
+  text-align: center;
+  animation: battle-result-arrive 420ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.battle-result-outcome {
+  margin: 0 0 9px;
+  color: var(--battle-hit);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.battle-result-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.battle-result-action {
+  max-width: 100%;
+  min-height: 38px;
+  margin-top: 18px;
+  padding: 6px 16px;
+  font-size: 12px;
+  white-space: normal;
 }
 
 .leaderboard-card {
@@ -1509,7 +1577,7 @@ p {
       margin-top: 8px;
     }
 
-    .desperate-attempt-heading {
+    .simple-fighter-heading {
       display: block;
     }
 

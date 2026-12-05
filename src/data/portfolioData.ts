@@ -155,12 +155,12 @@ export const portfolioData = {
     {
       number: "05",
       category: "personal",
-      title: "Desperate Attempt",
+      title: "Simple Text-Based Fighter Game",
       description:
         "A goofy Python D20 duel: balance attack and armor, roll to hit, and trade damage with Barug-og Shub. Try the browser version below.",
       tags: ["Python", "D20", "Turn-based combat"],
       image: "/images/project-placeholder.svg",
-      imageAlt: "Illustrated placeholder for the Desperate Attempt combat game",
+      imageAlt: "Illustrated placeholder for the simple text-based fighter game",
       badge: "PLAYABLE",
       repositoryUrl: "https://github.com/BaggyBoi/desperate_attempt",
       note: "The browser duel follows the original hit and miss rules.",

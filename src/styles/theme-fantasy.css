@@ -709,22 +709,56 @@
 }
 
 .jar-viewport[data-theme="fantasy"] .project-group-heading h2,
-.jar-viewport[data-theme="fantasy"] .desperate-attempt-heading h2 {
+.jar-viewport[data-theme="fantasy"] .simple-fighter-heading h2 {
   color: #f0d5a0;
   font-family: "Cinzel", Georgia, serif;
 }
 
 .jar-viewport[data-theme="fantasy"] .project-group-heading > p,
-.jar-viewport[data-theme="fantasy"] .desperate-attempt-intro,
+.jar-viewport[data-theme="fantasy"] .simple-fighter-intro,
 .jar-viewport[data-theme="fantasy"] .battle-rules-note {
   color: #dfd4e4;
   font-family: "VT323", monospace;
   font-size: 18px;
 }
 
-.jar-viewport[data-theme="fantasy"] .desperate-attempt {
+.jar-viewport[data-theme="fantasy"] .simple-fighter {
   --battle-hit: #ff6257;
   --battle-miss: #f0c574;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-result-overlay {
+  background: rgb(16 13 24 / 85%);
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-result-card {
+  border: 9px ridge #756078;
+  border-radius: 0;
+  background: #201a28;
+  color: #dfd4e4;
+  box-shadow:
+    0 0 0 3px #100d18,
+    0 0 24px rgb(240 164 73 / 24%);
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-result-outcome {
+  color: #f0c574;
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-result-card h3 {
+  color: #f0d5a0;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.jar-viewport[data-theme="fantasy"] .battle-result-action {
+  border: 4px ridge #cfaa68;
+  border-radius: 0;
+  background: #392f3f;
+  color: #f0ca7a;
+  font-family: "VT323", monospace;
+  font-size: 20px;
 }
 
 .jar-viewport[data-theme="fantasy"] .battle-combatant,

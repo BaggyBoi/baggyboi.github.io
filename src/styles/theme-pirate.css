@@ -413,20 +413,47 @@
 }
 
 .jar-viewport[data-theme="pirate"] .project-group-heading h2,
-.jar-viewport[data-theme="pirate"] .desperate-attempt-heading h2 {
+.jar-viewport[data-theme="pirate"] .simple-fighter-heading h2 {
   color: #49301b;
   font-family: "Pirata One", Georgia, serif;
 }
 
 .jar-viewport[data-theme="pirate"] .project-group-heading > p,
-.jar-viewport[data-theme="pirate"] .desperate-attempt-intro,
+.jar-viewport[data-theme="pirate"] .simple-fighter-intro,
 .jar-viewport[data-theme="pirate"] .battle-rules-note {
   color: #604b31;
 }
 
-.jar-viewport[data-theme="pirate"] .desperate-attempt {
+.jar-viewport[data-theme="pirate"] .simple-fighter {
   --battle-hit: #a42620;
   --battle-miss: #77500f;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-result-overlay {
+  background: rgb(39 24 11 / 78%);
+}
+
+.jar-viewport[data-theme="pirate"] .battle-result-card {
+  border: 8px ridge #9e794b;
+  border-radius: 5px;
+  background: #e8d8b2;
+  color: #49301b;
+  box-shadow:
+    inset 0 0 0 3px rgb(255 246 216 / 54%),
+    0 8px 20px rgb(58 37 19 / 38%);
+}
+
+.jar-viewport[data-theme="pirate"] .battle-result-outcome,
+.jar-viewport[data-theme="pirate"] .battle-result-card h3 {
+  color: #49301b;
+  font-family: "Pirata One", Georgia, serif;
+}
+
+.jar-viewport[data-theme="pirate"] .battle-result-action {
+  border: 3px outset #bd955d;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #986339, #603a21);
+  color: #fff0c8;
 }
 
 .jar-viewport[data-theme="pirate"] .battle-combatant,

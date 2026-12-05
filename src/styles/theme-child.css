@@ -873,24 +873,50 @@
 }
 
 .jar-viewport[data-theme="child"] .project-group-heading h2,
-.jar-viewport[data-theme="child"] .desperate-attempt-heading h2 {
+.jar-viewport[data-theme="child"] .simple-fighter-heading h2 {
   color: #56427e;
   font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
 }
 
 .jar-viewport[data-theme="child"] .project-group-heading > p,
-.jar-viewport[data-theme="child"] .desperate-attempt-intro,
+.jar-viewport[data-theme="child"] .simple-fighter-intro,
 .jar-viewport[data-theme="child"] .battle-rules-note {
   color: #655d73;
 }
 
-.jar-viewport[data-theme="child"] .desperate-attempt {
+.jar-viewport[data-theme="child"] .simple-fighter {
   --battle-hit: #c83d5b;
   --battle-miss: #9c691d;
   border: 3px dashed #8b75a5;
   border-radius: 17% 13% 19% 12% / 12% 18% 11% 17%;
   background: rgb(255 249 230 / 88%);
   box-shadow: 5px 7px 0 rgb(83 64 122 / 15%);
+}
+
+.jar-viewport[data-theme="child"] .battle-result-overlay {
+  border-radius: 17% 13% 19% 12% / 12% 18% 11% 17%;
+  background: rgb(68 50 101 / 56%);
+}
+
+.jar-viewport[data-theme="child"] .battle-result-card {
+  border: 3px dashed #8b75a5;
+  border-radius: 22% 16% 19% 14% / 15% 20% 12% 18%;
+  background: #fff8e6;
+  color: #594979;
+  box-shadow: 5px 7px 0 rgb(83 64 122 / 24%);
+}
+
+.jar-viewport[data-theme="child"] .battle-result-outcome,
+.jar-viewport[data-theme="child"] .battle-result-card h3 {
+  color: #56427e;
+  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] .battle-result-action {
+  border: 2px dashed #8168a0;
+  border-radius: 45% 55% 48% 52% / 54% 42% 58% 46%;
+  background: #f2bdd0;
+  color: #513e76;
 }
 
 .jar-viewport[data-theme="child"] .battle-combatant,

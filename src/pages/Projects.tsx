@@ -1,5 +1,5 @@
 import PythonGameWidget from "../components/projects/PythonGameWidget";
-import DesperateAttemptWidget from "../components/projects/DesperateAttemptWidget";
+import SimpleTextFighterWidget from "../components/projects/SimpleTextFighterWidget";
 import { portfolioData, themeCopy } from "../data/portfolioData";
 import { useThemeJar } from "../context/ThemeJarContext";
 
@@ -97,7 +97,7 @@ export default function Projects() {
           {personalProjects.map(renderProjectCard)}
         </div>
         <PythonGameWidget />
-        <DesperateAttemptWidget />
+        <SimpleTextFighterWidget />
       </section>
     </div>
   );
