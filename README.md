@@ -71,7 +71,9 @@ with its own copy and visual styling.
 
 The workflow in `.github/workflows/deploy.yml` builds the site and deploys
 `dist/` whenever `main` is updated (or when started manually from the Actions
-tab). In repository **Settings → Pages**, set the source to **GitHub Actions**.
+tab). This user-site repository will be published at
+[`https://baggyboi.github.io/`](https://baggyboi.github.io/). In repository
+**Settings → Pages**, set the source to **GitHub Actions**.
 To enable the shared Supabase leaderboard on the published site, add repository
 Actions variables named `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under
 **Settings → Secrets and variables → Actions → Variables**. The publishable
