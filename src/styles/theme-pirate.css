@@ -330,6 +330,24 @@
     0 4px 7px rgb(58 37 19 / 20%);
 }
 
+.jar-viewport[data-theme="pirate"] .score-player-name {
+  border: 2px inset #9b784b;
+  border-radius: 3px;
+  background: #fff8e4;
+  color: #49301b;
+}
+
+.jar-viewport[data-theme="pirate"] .score-submit-form label,
+.jar-viewport[data-theme="pirate"] .score-feedback {
+  color: #604b31;
+}
+
+.jar-viewport[data-theme="pirate"] .game-repository-link {
+  color: #49301b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .jar-viewport[data-theme="pirate"] .about-intro {
   padding: 30px clamp(18px, 4vw, 48px);
 }

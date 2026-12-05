@@ -953,8 +953,44 @@ p {
 .game-frame {
   width: 100%;
   min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: #e5e9dd;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 760;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.game-control-hint {
+  width: 100%;
+  margin: 0;
+  padding: 5px 8px;
+  background: rgb(255 255 255 / 84%);
+  color: #46543f;
+  font-size: 9px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.game-error {
+  margin: 16px;
+  color: #a12626;
+  font-size: 12px;
+}
+
+.game-repository-link {
+  display: inline-block;
+  margin: 10px 0 0 10px;
+  font-size: 9px;
 }
 
 .leaderboard-card {
@@ -998,18 +1034,97 @@ p {
 }
 
 .leaderboard-list li {
-  min-height: 32px;
+  min-height: 42px;
   display: grid;
   grid-template-columns: 28px 1fr auto;
+  grid-template-areas:
+    "rank name score"
+    "date date date";
+  column-gap: 5px;
+  row-gap: 2px;
+  padding: 6px 0;
   align-items: center;
   border-bottom: 1px solid #eeece4;
   color: #929087;
   font-size: 9px;
 }
 
-.leaderboard-list li span:first-child {
+.leaderboard-rank {
+  grid-area: rank;
   color: #9a8b6b;
   font-weight: 700;
+}
+
+.leaderboard-name {
+  grid-area: name;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-score {
+  grid-area: score;
+}
+
+.leaderboard-date {
+  grid-area: date;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.leaderboard-list li.leaderboard-empty {
+  display: block;
+  padding: 12px 0;
+}
+
+.score-submit-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.score-submit-form label {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.score-player-name {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.score-submit-button {
+  justify-self: start;
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.score-submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.score-feedback,
+.leaderboard-error {
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 9px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.score-feedback-error,
+.leaderboard-error {
+  color: #a12626;
 }
 
 .leaderboard-note {

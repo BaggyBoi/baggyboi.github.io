@@ -656,6 +656,33 @@
   color: #f0c574;
 }
 
+.jar-viewport[data-theme="fantasy"] .score-player-name {
+  border: 4px ridge #8d744c;
+  border-radius: 0;
+  background: #201a28;
+  color: #f0d5a0;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+}
+
+.jar-viewport[data-theme="fantasy"] .score-submit-form label,
+.jar-viewport[data-theme="fantasy"] .leaderboard-date {
+  color: #dfd4e4;
+  font-family: "VT323", monospace;
+  font-size: 15px;
+}
+
+.jar-viewport[data-theme="fantasy"] .score-feedback {
+  color: #f0c574;
+  font-family: "VT323", monospace;
+  font-size: 15px;
+}
+
+.jar-viewport[data-theme="fantasy"] .score-feedback-error,
+.jar-viewport[data-theme="fantasy"] .leaderboard-error {
+  color: #ff8f8f;
+}
+
 .jar-viewport[data-theme="fantasy"] .site-footer {
   border-top: 7px ridge #5e4d66;
   color: #bbaec2;

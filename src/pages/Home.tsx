@@ -134,7 +134,8 @@ export default function Home() {
                 : "Made, tested, learned."}
           </h2>
           <p>
-            Browse the course projects and try the little Fruit Collector game.
+            Browse the course projects and try the Low-Effort Python Game 2
+            mini-version.
           </p>
         </div>
         <ShipActionLink

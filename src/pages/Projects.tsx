@@ -1,4 +1,4 @@
-import GameShowcase from "../components/projects/GameShowcase";
+import PythonGameWidget from "../components/projects/PythonGameWidget";
 import { portfolioData, themeCopy } from "../data/portfolioData";
 import { useThemeJar } from "../context/ThemeJarContext";
 
@@ -60,7 +60,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <GameShowcase />
+      <PythonGameWidget />
     </div>
   );
 }

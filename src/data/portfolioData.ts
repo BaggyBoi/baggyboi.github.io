@@ -136,24 +136,24 @@ export const portfolioData = {
     },
     {
       number: "04",
-      title: "Fruit Collector",
+      title: "Low-Effort Python Game 2",
       description:
-        "A Python and Pygame arcade game: move a basket to catch fruit, earn points for different items, and avoid bombs. The project includes a browser-exported build.",
-      tags: ["Python", "Pygame", "Pygbag"],
-      image: "/images/fruit-collector/bg.png",
-      imageAlt: "Pixel-art background from the Fruit Collector game",
+        "A Python and Pygame arcade game: move a basket to catch fruit, earn points for different items, and avoid bombs. Try the browser mini-version below or inspect the original source.",
+      tags: ["Python", "Pygame", "Arcade game"],
+      image: "/images/low-effort-python-game-2/bg.png",
+      imageAlt: "Pixel-art background from Low-Effort Python Game 2",
       imageClass: "project-image-game",
     },
   ] satisfies Project[],
   skillNodes: [
     {
-      id: "fruit-collector",
-      title: "Fruit Collector",
+      id: "low-effort-python-game-2",
+      title: "Low-Effort Python Game 2",
       category: "Python · game logic",
       status: "complete",
       xp: 80,
       description:
-        "A working game loop with keyboard movement, falling items, score rules, and a browser build. Open the Projects page to try it.",
+        "A Pygame arcade game with keyboard movement, falling items, score rules, and a browser mini-version. Open the Projects page to play.",
     },
     {
       id: "systems",

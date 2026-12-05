@@ -332,6 +332,30 @@
   box-shadow: 0 0 12px rgb(0 240 255 / 12%);
 }
 
+.jar-viewport[data-theme="cyberpunk"] .score-player-name {
+  border: 1px solid var(--cyber-cyan);
+  border-radius: 0;
+  background: #090a0f;
+  color: var(--cyber-text);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .score-submit-form label,
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-date {
+  color: var(--cyber-muted);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .score-feedback {
+  color: var(--cyber-cyan);
+}
+
+.jar-viewport[data-theme="cyberpunk"] .score-feedback-error,
+.jar-viewport[data-theme="cyberpunk"] .leaderboard-error {
+  color: var(--cyber-red);
+}
+
 .jar-viewport[data-theme="cyberpunk"] .button-dark,
 .jar-viewport[data-theme="cyberpunk"] .button-dark:hover {
   border-color: var(--cyber-yellow);

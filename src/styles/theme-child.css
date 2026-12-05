@@ -841,6 +841,30 @@
   font-size: 11px;
 }
 
+.jar-viewport[data-theme="child"] .score-player-name {
+  border: 2px dashed #8b75a5;
+  border-radius: 42% 58% 47% 53% / 19% 23% 17% 21%;
+  background: #fff9e6;
+  color: #594979;
+}
+
+.jar-viewport[data-theme="child"] .score-submit-form label,
+.jar-viewport[data-theme="child"] .score-feedback,
+.jar-viewport[data-theme="child"] .leaderboard-date {
+  color: #655d73;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+.jar-viewport[data-theme="child"] .game-repository-link {
+  color: #4c766d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jar-viewport[data-theme="child"] .game-control-hint {
+  border-radius: 40% 60% 48% 52% / 17% 22% 14% 20%;
+}
+
 .jar-viewport[data-theme="child"] .floating-jar-btn,
 .jar-viewport[data-theme="child"] .shake-jar-btn {
   border: 2px dashed #8168a0;
