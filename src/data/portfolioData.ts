@@ -138,7 +138,7 @@ export const portfolioData = {
       number: "04",
       title: "Low-Effort Python Game 2",
       description:
-        "A Python and Pygame arcade game: move a basket to catch fruit, earn points for different items, and avoid bombs. Try the browser mini-version below or inspect the original source.",
+        "The original Python and Pygame arcade game: move a basket with the arrow keys to catch fruit, earn points for different items, and avoid bombs. Play the same code in the browser below.",
       tags: ["Python", "Pygame", "Arcade game"],
       image: "/images/low-effort-python-game-2/bg.png",
       imageAlt: "Pixel-art background from Low-Effort Python Game 2",
@@ -153,7 +153,7 @@ export const portfolioData = {
       status: "complete",
       xp: 80,
       description:
-        "A Pygame arcade game with keyboard movement, falling items, score rules, and a browser mini-version. Open the Projects page to play.",
+        "The original Pygame arcade game, with keyboard movement, falling items, score rules, and its frame-based movement preserved in the browser build. Open the Projects page to play.",
     },
     {
       id: "systems",

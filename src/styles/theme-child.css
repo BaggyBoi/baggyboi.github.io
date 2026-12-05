@@ -861,10 +861,6 @@
   text-underline-offset: 3px;
 }
 
-.jar-viewport[data-theme="child"] .game-control-hint {
-  border-radius: 40% 60% 48% 52% / 17% 22% 14% 20%;
-}
-
 .jar-viewport[data-theme="child"] .floating-jar-btn,
 .jar-viewport[data-theme="child"] .shake-jar-btn {
   border: 2px dashed #8168a0;
