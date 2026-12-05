@@ -48,13 +48,9 @@ export default function JarViewport({ children }: PropsWithChildren) {
                   <stop offset=".48" stopColor="#b9e8ef" stopOpacity=".04" />
                   <stop offset="1" stopColor="#ffffff" stopOpacity=".2" />
                 </linearGradient>
-                <linearGradient id="jar-wood" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stopColor="#b87945" />
-                  <stop offset="1" stopColor="#70452f" />
-                </linearGradient>
               </defs>
               <path
-                d="M170 42H1190c72 0 116 47 116 119v179c0 42 23 62 65 62h117v196h-117c-42 0-65 20-65 62v179c0 72-44 119-116 119H170c-72 0-116-47-116-119V161c0-72 44-119 116-119Z"
+                d="M170 42H1190c72 0 116 47 116 119v179c0 42 23 62 65 62h117v196h-117c-42 0-65 20-65 62v179c0 72-44 119-116 119C900 965 520 965 170 930c-72 0-116-47-116-119V161c0-72 44-119 116-119Z"
                 fill="url(#jar-glass)"
                 stroke="#d7f0f2"
                 strokeWidth="12"
@@ -80,17 +76,11 @@ export default function JarViewport({ children }: PropsWithChildren) {
                 strokeWidth="8"
               />
               <path
-                d="M320 939h850l-38 52H358l-38-52Z"
-                fill="url(#jar-wood)"
-                stroke="#68432e"
-                strokeWidth="8"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M362 954h767m-744 23h718"
-                stroke="#e4b782"
-                strokeOpacity=".45"
-                strokeWidth="5"
+                d="M170 906c300 35 690 35 1010 0"
+                fill="none"
+                stroke="#fff"
+                strokeOpacity=".3"
+                strokeWidth="6"
                 strokeLinecap="round"
               />
             </svg>
