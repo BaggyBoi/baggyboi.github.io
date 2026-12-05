@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <rect width="1200" height="700" fill="#E5E9DC"/>
+  <circle cx="950" cy="143" r="118" fill="#D6DFD0"/>
+  <path d="M0 508 260 316l186 148 197-212 310 304H0v-48Z" fill="#C5D2C0"/>
+  <path d="m625 556 199-195 376 292H440l185-97Z" fill="#B5C9B6"/>
+  <rect x="365" y="188" width="470" height="302" rx="14" fill="#F7F5EC" stroke="#79927A" stroke-width="8"/>
+  <path d="M424 256h170m-170 53h314m-314 54h254" stroke="#A5B69F" stroke-linecap="round" stroke-width="15"/>
+  <circle cx="432" cy="428" r="24" fill="#D8785F"/>
+  <path d="M481 428h244" stroke="#D7D9CB" stroke-linecap="round" stroke-width="14"/>
+  <text x="600" y="620" fill="#526A53" font-family="Georgia,serif" font-size="28" text-anchor="middle">Add a project photo</text>
+</svg>
