@@ -1355,7 +1355,7 @@ p {
   width: 100%;
   height: 100%;
   /* Keep rotation centered on the bottle body, before the neck and cork. */
-  transform-origin: 39% 50%;
+  transform-origin: 34% 50%;
 }
 
 .jar-shake-layer--shaking {
