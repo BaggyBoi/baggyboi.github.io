@@ -80,7 +80,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
 export const portfolioData = {
   name: "Your Name",
   role: "SITE 1101 student · curious builder",
-  profileImage: "/images/profile.jpg",
+  profileImage: null,
   intro:
     "I'm a SITE 1101 student who likes turning a “what if?” into something I can test. This is my notebook for the projects I build, the things that surprise me, and the ideas I want to try next.",
   introNote: "A starting draft — edit it until it sounds like you.",

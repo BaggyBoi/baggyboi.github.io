@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { portfolioData } from "../../data/portfolioData";
 
 const links = [
   { to: "/", label: "Home", end: true },
@@ -7,13 +8,15 @@ const links = [
 ];
 
 export default function Navbar() {
+  const { name } = portfolioData;
+
   return (
     <header className="site-header">
-      <NavLink className="wordmark" to="/" aria-label="Your Name, home">
+      <NavLink className="wordmark" to="/" aria-label={`${name}, home`}>
         <span className="wordmark-mark" aria-hidden="true">
-          y.
+          {name.charAt(0).toLowerCase()}.
         </span>
-        <span>Your Name</span>
+        <span>{name}</span>
       </NavLink>
       <nav className="main-nav" aria-label="Main navigation">
         {links.map(({ to, label, end }) => (

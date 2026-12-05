@@ -38,13 +38,15 @@ export default function Home() {
         </div>
         <div className="portrait-card">
           <div className="portrait-frame">
-            <img
-              src={profileImage}
-              alt={`${name}, profile`}
-              onError={(event) => {
-                event.currentTarget.hidden = true;
-              }}
-            />
+            {profileImage && (
+              <img
+                src={profileImage}
+                alt={`${name}, profile`}
+                onError={(event) => {
+                  event.currentTarget.hidden = true;
+                }}
+              />
+            )}
             <span className="portrait-fallback" aria-hidden="true">
               {isChildTheme ? (
                 <>

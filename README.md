@@ -32,7 +32,11 @@ Create a production build with `npm run build`, then preview it with
   When regenerating, serve Pygbag's compressed archive as `.bin` and update its
   generated `platform.fopen` filename; Vite otherwise transparently decompresses
   `.gz` files before Pygbag reads them. The generated BrowserFS script reference
-  is also removed because the 0.9.3 CDN no longer provides that file.
+  is also removed because the 0.9.3 CDN no longer provides that file; the
+  runtime may still log a harmless BrowserFS warning for an unused hook
+  ([upstream issue](https://github.com/pygame-web/pygbag/issues/227)). The
+  loading overlay is hidden before the original, non-terminating game loop
+  starts so it does not cover gameplay.
 - `supabase/fruit-collector-leaderboard.sql` documents the leaderboard schema
   already present in the repository.
 
@@ -42,9 +46,11 @@ assets when publishing to GitHub Pages.
 ## Personalize before publishing
 
 Update the draft name, introduction, background, coursework, activities, and
-project descriptions in `src/data/portfolioData.ts`. Add your profile photo at
-`public/images/profile.jpg`; replace the first three project placeholder images
-with your own photos or screenshots. Project 4 links to the original
+project descriptions in `src/data/portfolioData.ts`. Add your profile photo
+under `public/images/` and set `profileImage` to its path; until then the page
+shows its built-in portrait placeholder without requesting a missing file.
+Replace the first three project placeholder images with your own photos or
+screenshots. Project 4 links to the original
 [Low-Effort Python Game 2 repository](https://github.com/BaggyBoi/low-effort-python-game-2)
 and runs the original Python game in the browser through Pygbag, preserving its
 arrow-key controls and per-frame movement. The leaderboard uses
@@ -60,3 +66,22 @@ the current browser and are not shared across devices.
 
 The portfolio supports the Pirate, Child, Cyberpunk, and Fantasy themes, each
 with its own copy and visual styling.
+
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` builds the site and deploys
+`dist/` whenever `main` is updated (or when started manually from the Actions
+tab). In repository **Settings → Pages**, set the source to **GitHub Actions**.
+To enable the shared Supabase leaderboard on the published site, add repository
+Actions variables named `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under
+**Settings → Secrets and variables → Actions → Variables**. The publishable
+anon key is intended for browser use; never add a service-role key. If those
+variables are absent, the deployed site falls back to browser-local scores.
+
+## Export the Copilot chat for submission
+
+In VS Code's Chat view, right-click the chat background and choose **Copy All**.
+Paste the copied Markdown into a new `.md` file and save it with your assignment
+submission. The **Chat: Export Chat...** command exports JSON rather than
+Markdown. See the [VS Code session history documentation](https://code.visualstudio.com/docs/agents/run/sessions/session-history)
+for the current chat copy/export options.
