@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { leaderboardSchema } from "../../data/portfolioData";
-import { isSupabaseConfigured, supabase } from "../../lib/supabaseClient";
+import { getSupabaseClient, isSupabaseConfigured } from "../../lib/supabaseClient";
 
 const gameRepositoryUrl = "https://github.com/BaggyBoi/low-effort-python-game-2";
 const playerIdStorageKey = "low-effort-python-game-2-player-id";
@@ -374,8 +374,9 @@ export default function PythonGameWidget() {
     setLeaderboardError(null);
 
     try {
-      if (supabase) {
-        const { data, error } = await supabase
+      const client = await getSupabaseClient();
+      if (client) {
+        const { data, error } = await client
           .from(leaderboardSchema.table)
           .select("username, score, achieved_at")
           .order("score", { ascending: false })
@@ -432,8 +433,9 @@ export default function PythonGameWidget() {
     }
 
     try {
-      if (supabase) {
-        const { error } = await supabase.rpc(leaderboardSchema.submitFunction, {
+      const client = await getSupabaseClient();
+      if (client) {
+        const { error } = await client.rpc(leaderboardSchema.submitFunction, {
           p_player_id: identity.id,
           p_username: username,
           p_score: finalScore,
