@@ -3,7 +3,7 @@ import { portfolioData } from "../../data/portfolioData";
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <p>Made with care, one small experiment at a time.</p>
+      <p>Vibe coded slop by none other than Humbat Allahverdiyev.</p>
       <a
         className="github-link"
         href={portfolioData.githubUrl}

@@ -471,8 +471,30 @@
   color: var(--cyber-red);
 }
 
+.jar-viewport[data-theme="cyberpunk"] .projects-heading {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: end;
+  gap: clamp(24px, 4vw, 48px);
+  margin: 0 0 43px;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .projects-heading > div {
+  min-width: 0;
+}
+
 .jar-viewport[data-theme="cyberpunk"] .projects-heading h1 {
   color: var(--cyber-yellow);
+  white-space: normal;
+}
+
+.jar-viewport[data-theme="cyberpunk"] .projects-heading > p {
+  width: 100%;
+  min-width: 0;
+  max-width: 340px;
+  margin: 0 0 5px;
 }
 
 .jar-viewport[data-theme="cyberpunk"] .project-card {
@@ -940,6 +962,17 @@
   .jar-viewport[data-theme="cyberpunk"] .home-hero {
     gap: 30px;
     padding: 25px;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .projects-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .jar-viewport[data-theme="cyberpunk"] .projects-heading > p {
+    max-width: 620px;
+    margin: 0;
   }
 }
 

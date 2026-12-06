@@ -1,9 +1,12 @@
+import { useEffect, useState } from "react";
 import type { PropsWithChildren } from "react";
 import FloatingJarBtn from "./FloatingJarBtn";
 import ShakeJarBtn from "./ShakeJarBtn";
 import FluidBackground from "../effects/FluidBackground";
 import PirateOceanBg from "../themes/PirateOceanBg";
 import { useThemeJar } from "../../context/ThemeJarContext";
+
+const jarAchievementStorageKey = "portfolio-jar-achievement-unlocked";
 
 export default function JarViewport({ children }: PropsWithChildren) {
   const {
@@ -12,6 +15,57 @@ export default function JarViewport({ children }: PropsWithChildren) {
     isShaking,
     shakeIterations,
   } = useThemeJar();
+  const [jarUnlocked, setJarUnlocked] = useState(false);
+  const [showJarAchievement, setShowJarAchievement] = useState(false);
+  const [showChildFluidWarning, setShowChildFluidWarning] = useState(false);
+
+  useEffect(() => {
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked =
+        window.localStorage.getItem(jarAchievementStorageKey) === "true";
+    } catch (error) {
+      console.error("Could not read the jar achievement from local storage.", error);
+    }
+
+    if (alreadyUnlocked) {
+      setJarUnlocked(true);
+      return;
+    }
+
+    const unlockTimer = window.setTimeout(() => {
+      setJarUnlocked(true);
+      setShowJarAchievement(true);
+      try {
+        window.localStorage.setItem(jarAchievementStorageKey, "true");
+      } catch (error) {
+        console.error("Could not save the jar achievement to local storage.", error);
+      }
+    }, 3000);
+
+    return () => window.clearTimeout(unlockTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!showJarAchievement) return;
+
+    const toastTimer = window.setTimeout(() => {
+      setShowJarAchievement(false);
+    }, 4500);
+
+    return () => window.clearTimeout(toastTimer);
+  }, [showJarAchievement]);
+
+  useEffect(() => {
+    setShowChildFluidWarning(false);
+    if (currentTheme !== "Child") return;
+
+    const warningTimer = window.setTimeout(() => {
+      setShowChildFluidWarning(true);
+    }, 60_000);
+
+    return () => window.clearTimeout(warningTimer);
+  }, [currentTheme]);
 
   return (
     <div
@@ -92,7 +146,31 @@ export default function JarViewport({ children }: PropsWithChildren) {
         </div>
         {isJarZoomed && <ShakeJarBtn />}
       </div>
-      <FloatingJarBtn />
+      {showJarAchievement && (
+        <div className="jar-achievement-toast" role="status" aria-live="polite">
+          <strong>Achievement unlocked!</strong>
+          <span>You found the jar.</span>
+        </div>
+      )}
+      {jarUnlocked && (
+        <FloatingJarBtn isUnlocking={showJarAchievement} />
+      )}
+      {showChildFluidWarning && currentTheme === "Child" && (
+        <aside
+          className="child-fluid-warning"
+          role="alert"
+          aria-label="Child theme fluid simulation warning"
+        >
+          <p>dont stay here too long, the webgl fluid simulation breaks!</p>
+          <button
+            type="button"
+            onClick={() => setShowChildFluidWarning(false)}
+            aria-label="Dismiss warning"
+          >
+            Got it
+          </button>
+        </aside>
+      )}
     </div>
   );
 }

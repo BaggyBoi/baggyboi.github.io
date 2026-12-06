@@ -27,7 +27,7 @@ export default function Projects() {
       <div className="project-card-body">
         {isFantasyTheme && (
           <p className="quest-kicker">
-            QUEST {project.number} · GUILD RECORD
+            QUEST {project.number} - GUILD RECORD
           </p>
         )}
         <div className="project-title-line">
@@ -52,6 +52,17 @@ export default function Projects() {
             View source on GitHub ↗
           </a>
         )}
+        {project.videoUrl && (
+          <a
+            className="github-link project-repository-link"
+            href={project.videoUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Watch instructor video for ${project.title}`}
+          >
+            Watch instructor video ↗
+          </a>
+        )}
       </div>
     </article>
   );
@@ -70,7 +81,7 @@ export default function Projects() {
         <p>
           {isFantasyTheme
             ? "Choose a quest record to inspect the skills, trials, and rewards earned along the way."
-            : "A few things built, studied, or shared. The cards marked with notes still need your own details and photos."}
+            : "Ain't much but it's honest work... well it isn't because I did only the imagining, not the doing."}
         </p>
       </header>
 

@@ -1,11 +1,17 @@
 import { useThemeJar } from "../../context/ThemeJarContext";
 
-export default function FloatingJarBtn() {
+interface FloatingJarBtnProps {
+  isUnlocking?: boolean;
+}
+
+export default function FloatingJarBtn({
+  isUnlocking = false,
+}: FloatingJarBtnProps) {
   const { isJarZoomed, toggleJarZoom } = useThemeJar();
 
   return (
     <button
-      className="floating-jar-btn"
+      className={`floating-jar-btn${isUnlocking ? " floating-jar-btn--unlocking" : ""}`}
       type="button"
       onClick={toggleJarZoom}
       aria-label={isJarZoomed ? "Return to the normal website view" : "View the website in a jar"}

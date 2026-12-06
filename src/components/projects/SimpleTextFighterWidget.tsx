@@ -28,7 +28,7 @@ const themeEndings: Record<
   },
   child: {
     victoryTitle: "you defeated the monste!",
-    victoryAction: "defeat another",
+    victoryAction: "defeat anotha one!",
     defeatTitle: "the monste defeated you!",
     defeatAction: "try again!",
   },
@@ -234,7 +234,7 @@ export default function SimpleTextFighterWidget() {
       ? "Victory! Barug-og Shub has been defeated."
       : battleState === "defeat"
         ? "Defeat. Barug-og Shub wins this round."
-        : "Your move — click Attack to roll.";
+        : "Your move - click Attack to roll.";
   const isFinished = battleState === "victory" || battleState === "defeat";
   const hasWon = battleState === "victory";
   const ending = themeEndings[themeCopyKey];
@@ -421,9 +421,7 @@ export default function SimpleTextFighterWidget() {
         </div>
       )}
       <p className="battle-rules-note">
-        You have 8 points to split between attack bonus and armor. Natural 1
-        always misses; otherwise, total attack must meet the target&apos;s AC +
-        13. Hits deal 1–6 damage.
+        You get 8 points to allocate between attack and armor. Max 6, min 2. The enemy has a fixed attack bonus of +6 and armor class of 2. You cannot choose this once you have started the game. To choose again, refresh the browser
       </p>
     </section>
   );

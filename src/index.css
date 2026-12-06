@@ -2032,6 +2032,64 @@ p {
   height: 30px;
 }
 
+.floating-jar-btn--unlocking {
+  animation: jar-achievement-arrive 900ms cubic-bezier(0.18, 0.9, 0.28, 1.18) both;
+  box-shadow:
+    0 0 0 0 rgb(246 215 157 / 70%),
+    0 8px 25px rgb(23 34 27 / 25%);
+}
+
+.jar-achievement-toast {
+  position: fixed;
+  z-index: 10000;
+  bottom: 91px;
+  left: 20px;
+  display: grid;
+  gap: 3px;
+  min-width: 210px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 12px;
+  color: #fff;
+  background: #284e3d;
+  box-shadow: 0 8px 25px rgb(23 34 27 / 30%);
+  animation: jar-achievement-toast-in 320ms ease-out both;
+}
+
+.jar-achievement-toast strong {
+  color: #f6d79d;
+  font-size: 13px;
+}
+
+.jar-achievement-toast span {
+  font-size: 12px;
+}
+
+@keyframes jar-achievement-arrive {
+  0% {
+    transform: translate3d(calc(50vw - 49px), calc(-50vh + 29px), 0)
+      scale(0.2)
+      rotate(-120deg);
+  }
+  65% {
+    transform: translate3d(-5px, 3px, 0) scale(1.12) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0);
+  }
+}
+
+@keyframes jar-achievement-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .shake-jar-btn {
   position: absolute;
   z-index: 10;
@@ -2103,6 +2161,11 @@ p {
   .floating-jar-btn {
     width: 52px;
     height: 52px;
+  }
+
+  .jar-achievement-toast {
+    bottom: 84px;
+    left: 16px;
   }
 
   .shake-jar-btn {

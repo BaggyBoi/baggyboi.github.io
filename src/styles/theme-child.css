@@ -49,6 +49,53 @@
   height: 100%;
 }
 
+.jar-viewport[data-theme="child"] .child-fluid-warning {
+  position: fixed;
+  z-index: 10001;
+  right: 20px;
+  bottom: 20px;
+  width: min(390px, calc(100vw - 40px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 3px dashed #7e67a2;
+  border-radius: 17% 12% 18% 10% / 30% 23% 34% 26%;
+  background: #fff0c1;
+  color: #413456;
+  box-shadow: 4px 5px 0 rgb(80 65 123 / 22%);
+  animation: child-fluid-warning-pop 360ms cubic-bezier(0.2, 0.85, 0.25, 1.2) both;
+}
+
+.jar-viewport[data-theme="child"] .child-fluid-warning p {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.jar-viewport[data-theme="child"] .child-fluid-warning button {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 2px dashed #458c83;
+  border-radius: 45% 55% 61% 39% / 53% 37% 63% 47%;
+  background: #d8f0d7;
+  color: #413456;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@keyframes child-fluid-warning-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-2deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
 .jar-viewport[data-theme="child"] .jar-stage,
 .jar-viewport[data-theme="child"] .jar-stage--zoomed {
   z-index: 1;

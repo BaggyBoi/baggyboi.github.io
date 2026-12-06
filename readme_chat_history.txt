@@ -497,3 +497,38 @@ Renamed the game to **Simple Text-Based Fighter Game** across the project listin
 Verified the Pirate victory overlay in the browser, and confirmed replay restores both fighters’ health. `npm run build` and `git diff --check` pass. Changes are not committed.
 
 Files: SimpleTextFighterWidget.tsx, Projects.tsx, theme-cyberpunk.css, theme-fantasy.css.
+
+User:
+these are the instructor given projects
+
+project 1 : https://www.youtube.com/watch?v=lIS4Zo6frZo
+project 2 : https://www.youtube.com/watch?v=ZX2LbqUZ51Y
+project 3 : https://www.youtube.com/watch?v=hjRbzqf18sA
+
+photos to each project should be somewhere in the assets folder
+descriptions for each project and their titles will be written manually.
+theire in the project images folder.
+
+Assistant:
+Added the three photos and matching instructor-video links to the course project cards. Titles and descriptions are now neutral placeholders for you to fill in manually.
+
+The production build passes, and browser checks confirmed all three images load and each link points to the supplied video.
+
+Updated portfolioData.ts and Projects.tsx. Changes are uncommitted.
+
+User:
+[Pasted image attached] theres this issue in cyberpunk theme.
+
+Assistant:
+Fixed the Cyberpunk Projects header in theme-cyberpunk.css. The oversized heading now wraps instead of squeezing the intro paragraph into a narrow column; on smaller screens, the intro stacks below the heading.
+
+The browser check showed the intro at a readable width, and npm.cmd run build passes. No commit created.
+
+User:
+do the same to readme chat history i think i am done prompting
+
+User:
+i meant update the readme chat history again. i am pretty sure everything else works fine
+
+Assistant:
+Updated readme_chat_history.txt with the recent project-image and Cyberpunk-fix exchanges, your clarification, and my final reply. I left the full-history backup untouched.
