@@ -61,7 +61,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
   },
   child: {
     greeting: "helo, i'm",
-    homeHeading: "welcom to my personl website!1!",
+    homeHeading: "welcom to my website!1!",
     aboutHeading: "a bit about meee",
     projectsHeading: "look what i imagined!",
     homeButton: "come see!",

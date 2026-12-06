@@ -1,8 +1,6 @@
 # Personal portfolio
 
-A Vite, React, TypeScript, and Tailwind CSS portfolio for the SITE 1101
-individual project. It includes Home, About, and Projects pages, an interactive
-learning/skill tree, and a browser showcase for Low-Effort Python Game 2 and its score leaderboard.
+Vibecoded site 1101 project 4 slop. uses vite react ( no idea what those are) 
 
 ## Run locally
 
