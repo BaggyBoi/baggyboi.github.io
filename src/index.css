@@ -310,6 +310,7 @@ p {
 
 .portrait-stamp {
   position: absolute;
+  z-index: 2;
   right: -17px;
   bottom: 45px;
   width: 62px;

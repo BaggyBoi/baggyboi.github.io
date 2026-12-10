@@ -88,7 +88,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
 export const portfolioData = {
   name: "Humbat",
   role: "SITE 1101 student - forced to vibe code",
-  profileImage: null,
+  profileImage: "/images/profile.png",
   intro:
     "I'm a SITE 1101 student. Before this website, I strongly despised vibe coded slop. Now, I can understand the reasoning behind this assigment. The future is only for those who embrace it, and I don't want to be stuck in the past.",
   introNote: "I used to learn front end web dev in 2022-2024, now the manual side of web dev is completely dead.",

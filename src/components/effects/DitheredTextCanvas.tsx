@@ -109,7 +109,9 @@ export default function DitheredTextCanvas({ text }: DitheredTextCanvasProps) {
         source.height,
       );
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-      const blockSize = Math.max(3, Math.round(4 * pixelRatio));
+      // Keep the pixels compact and close enough together that the letters
+      // read as solid shapes at the jar's normal viewing scale.
+      const blockSize = Math.max(2, Math.round(3 * pixelRatio));
       const activePointer = time < pointerActiveUntil;
       const pointerPixelX = pointerX * pixelRatio;
       const pointerPixelY = pointerY * pixelRatio;
@@ -153,15 +155,15 @@ export default function DitheredTextCanvas({ text }: DitheredTextCanvasProps) {
           const threshold =
             ((bayerMatrix[(y / blockSize) % 4][(x / blockSize) % 4] + 0.5) /
               16) *
-            0.84;
+              0.5;
 
           if (alpha > threshold) {
             output.fillStyle = "#55469c";
             output.fillRect(
               paintX,
               paintY,
-              blockSize - 1,
-              blockSize - 1,
+              blockSize,
+              blockSize,
             );
           }
         }

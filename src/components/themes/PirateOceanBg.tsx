@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 interface SailingShip {
   id: number;
@@ -9,6 +9,13 @@ interface SailingShip {
 }
 
 export default function PirateOceanBg() {
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [ripples, setRipples] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const [pickedShip, setPickedShip] = useState<number | null>(null);
+  const [droppedShips, setDroppedShips] = useState<Record<number, { x: number; y: number }>>({});
+  const nextRippleId = useRef(0);
+  const lastRipplePoint = useRef<{ x: number; y: number } | null>(null);
+  const pickedShipRef = useRef<number | null>(null);
   const ships = useMemo<SailingShip[]>(
     () =>
       Array.from({ length: 5 }, (_, id) => ({
@@ -21,23 +28,82 @@ export default function PirateOceanBg() {
     [],
   );
 
+  useEffect(() => {
+    const trackPointer = (event: PointerEvent) => {
+      const point = { x: event.clientX, y: event.clientY };
+      if (pickedShipRef.current !== null) setPointer(point);
+      const previous = lastRipplePoint.current;
+      if (previous && Math.hypot(point.x - previous.x, point.y - previous.y) < 28) return;
+
+      lastRipplePoint.current = point;
+      const id = nextRippleId.current++;
+      setRipples((current) => [...current.slice(-15), { id, ...point }]);
+    };
+
+    window.addEventListener("pointermove", trackPointer, { passive: true });
+    return () => window.removeEventListener("pointermove", trackPointer);
+  }, []);
+
+  const toggleShip = (shipId: number, x: number, y: number) => {
+    if (pickedShip === shipId) {
+      setDroppedShips((current) => ({ ...current, [shipId]: { x, y } }));
+      pickedShipRef.current = null;
+      setPickedShip(null);
+      return;
+    }
+    setDroppedShips((current) => {
+      const next = { ...current };
+      delete next[shipId];
+      return next;
+    });
+    setPointer({ x, y });
+    pickedShipRef.current = shipId;
+    setPickedShip(shipId);
+  };
+
   return (
-    <div className="pirate-ocean-bg" aria-hidden="true">
-      <div className="pirate-ocean-surface" />
-      <div className="pirate-ocean-wave pirate-ocean-wave-one" />
-      <div className="pirate-ocean-wave pirate-ocean-wave-two" />
-      <div className="pirate-ocean-wave pirate-ocean-wave-three" />
+    <div className="pirate-ocean-bg">
+      <div className="pirate-ocean-surface" aria-hidden="true" />
+      <div className="pirate-ocean-wave pirate-ocean-wave-one" aria-hidden="true" />
+      <div className="pirate-ocean-wave pirate-ocean-wave-two" aria-hidden="true" />
+      <div className="pirate-ocean-wave pirate-ocean-wave-three" aria-hidden="true" />
+      {ripples.map((ripple) => (
+        <span
+          key={ripple.id}
+          className="pirate-pointer-ripple"
+          aria-hidden="true"
+          style={{ left: ripple.x, top: ripple.y }}
+          onAnimationEnd={() => setRipples((current) => current.filter((item) => item.id !== ripple.id))}
+        />
+      ))}
       {ships.map((ship) => (
         <svg
           key={ship.id}
-          className="pirate-sailing-ship"
+          className={`pirate-sailing-ship${pickedShip === ship.id ? " pirate-sailing-ship-picked" : ""}${droppedShips[ship.id] ? " pirate-sailing-ship-dropped" : ""}`}
           viewBox="0 0 200 140"
           preserveAspectRatio="xMidYMid meet"
+          role="button"
+          tabIndex={0}
+          aria-label={`${pickedShip === ship.id ? "Drop" : "Pick up"} ship ${ship.id + 1}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleShip(ship.id, event.clientX, event.clientY);
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            const bounds = event.currentTarget.getBoundingClientRect();
+            toggleShip(ship.id, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+          }}
           style={{
-            top: `${ship.y}%`,
             width: `${ship.width}px`,
             animationDuration: `${ship.duration}s`,
             animationDelay: `-${ship.delay}s`,
+            ...(pickedShip === ship.id
+              ? { position: "fixed", left: pointer.x - ship.width / 2, top: pointer.y - ship.width * 0.35, animation: "none", zIndex: 3 }
+              : droppedShips[ship.id]
+                ? { position: "fixed", left: droppedShips[ship.id].x - ship.width / 2, top: droppedShips[ship.id].y - ship.width * 0.35, animation: "none", zIndex: 2 }
+                : { top: `${ship.y}%` }),
           }}
         >
           <defs>
@@ -123,6 +189,7 @@ export default function PirateOceanBg() {
             strokeWidth="2"
           />
           <path
+            className="pirate-ship-wake"
             d="M31 126c25-7 48-7 68 0s43 7 70 0"
             fill="none"
             stroke="#a8d1cf"

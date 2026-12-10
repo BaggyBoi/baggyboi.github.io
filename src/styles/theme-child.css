@@ -195,6 +195,8 @@
 }
 
 .jar-viewport[data-theme="child"] .home-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 38%);
+  gap: clamp(12px, 2vw, 28px);
   position: relative;
   min-height: 434px;
   overflow: hidden;
@@ -209,6 +211,7 @@
 }
 
 .jar-viewport[data-theme="child"] .hero-copy {
+  max-width: none;
   z-index: 2;
 }
 
@@ -253,10 +256,10 @@
 }
 
 .jar-viewport[data-theme="child"] .hero-intro {
-  max-width: 485px;
+  max-width: 100%;
   color: #55496b;
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .jar-viewport[data-theme="child"] .draft-note {
