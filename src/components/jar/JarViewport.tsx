@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { PropsWithChildren, TransitionEvent } from "react";
+import type { AnimationEvent, PropsWithChildren, TransitionEvent } from "react";
 import FloatingJarBtn from "./FloatingJarBtn";
 import ShakeJarBtn from "./ShakeJarBtn";
 import FluidBackground from "../effects/FluidBackground";
@@ -18,6 +18,7 @@ export default function JarViewport({ children }: PropsWithChildren) {
     shakeIterations,
     toggleJarZoom,
     finishShakeFlow,
+    completeJarShake,
   } = useThemeJar();
   const [jarUnlocked, setJarUnlocked] = useState(false);
   const [showJarAchievement, setShowJarAchievement] = useState(false);
@@ -78,6 +79,14 @@ export default function JarViewport({ children }: PropsWithChildren) {
       zoomFallbackTimer.current = null;
     }
     finishShakeFlow();
+  };
+
+  const handleJarShakeAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    if (
+      event.target !== event.currentTarget ||
+      event.animationName !== "jar-shake"
+    ) return;
+    completeJarShake();
   };
 
   useEffect(() => {
@@ -145,6 +154,7 @@ export default function JarViewport({ children }: PropsWithChildren) {
         >
           <div
             className={`jar-shake-layer${isShaking ? " jar-shake-layer--shaking" : ""}`}
+            onAnimationEnd={handleJarShakeAnimationEnd}
             style={
               isShaking ? { animationIterationCount: shakeIterations } : undefined
             }

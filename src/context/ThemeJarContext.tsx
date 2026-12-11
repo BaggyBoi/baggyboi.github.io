@@ -33,6 +33,7 @@ interface ThemeJarContextValue {
   finishShakeFlow: () => void;
   toggleJarZoom: () => void;
   triggerJarShake: () => void;
+  completeJarShake: () => void;
 }
 
 const ThemeJarContext = createContext<ThemeJarContextValue | null>(null);
@@ -45,8 +46,8 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
   const [isShaking, setIsShaking] = useState(false);
   const [isShakeFlowBusy, setIsShakeFlowBusy] = useState(false);
   const [shakeIterations, setShakeIterations] = useState(0);
-  const shakeTimeout = useRef<number | null>(null);
   const shakeFlowBusyRef = useRef(false);
+  const isShakingRef = useRef(false);
   const wasPhosphorUnlocked = useRef(isPhosphorUnlocked);
 
   useEffect(() => {
@@ -79,31 +80,25 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
   }, []);
 
   const triggerJarShake = useCallback(() => {
-    if (shakeTimeout.current !== null || shakeFlowBusyRef.current) return;
+    if (isShakingRef.current || shakeFlowBusyRef.current) return;
 
     const iterations = Math.floor(Math.random() * 4) + 2;
     shakeFlowBusyRef.current = true;
     setIsShakeFlowBusy(true);
     if (isJarZoomed) toggleJarZoom();
     setShakeIterations(iterations);
+    isShakingRef.current = true;
     setIsShaking(true);
-    shakeTimeout.current = window.setTimeout(() => {
-      setThemeIndex((previousIndex) =>
-        (previousIndex + 1) % (isPhosphorUnlocked ? themes.length : themes.length - 1),
-      );
-      setIsShaking(false);
-      shakeTimeout.current = null;
-    }, iterations * 500);
-  }, [isJarZoomed, isPhosphorUnlocked, toggleJarZoom]);
+  }, [isJarZoomed, toggleJarZoom]);
 
-  useEffect(
-    () => () => {
-      if (shakeTimeout.current !== null) {
-        window.clearTimeout(shakeTimeout.current);
-      }
-    },
-    [],
-  );
+  const completeJarShake = useCallback(() => {
+    if (!isShakingRef.current) return;
+    isShakingRef.current = false;
+    setThemeIndex((previousIndex) =>
+      (previousIndex + 1) % (isPhosphorUnlocked ? themes.length : themes.length - 1),
+    );
+    setIsShaking(false);
+  }, [isPhosphorUnlocked]);
 
   const value = useMemo(
     () => ({
@@ -119,6 +114,7 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       finishShakeFlow,
       toggleJarZoom,
       triggerJarShake,
+      completeJarShake,
     }),
     [
       themeIndex,
@@ -131,6 +127,7 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       finishShakeFlow,
       toggleJarZoom,
       triggerJarShake,
+      completeJarShake,
     ],
   );
 
