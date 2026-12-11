@@ -75,7 +75,7 @@ export default function Projects() {
   return (
     <div className="page projects-page">
       {!isPhosphorUnlocked && (
-        <GiftPopup message={themeCopy[themeCopyKey].giftMessage} />
+        <GiftPopup message={themeCopy[themeCopyKey].giftMessage} theme={themeCopyKey} />
       )}
       <header className="page-heading projects-heading">
         <div>

@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
+import type { ThemeName } from "../../data/portfolioData";
 import { GIFT_POPUP_DURATION_MS, GIFT_POPUP_ENTER_MS, GIFT_POPUP_EXIT_MS } from "./giftTiming";
 
 type GiftPopupPhase = "entering" | "visible" | "exiting" | "closed";
 
 interface GiftPopupProps {
   message: string;
+  theme: ThemeName;
 }
 
-export default function GiftPopup({ message }: GiftPopupProps) {
+export default function GiftPopup({ message, theme }: GiftPopupProps) {
   const { pathname } = useLocation();
   const [phase, setPhase] = useState<GiftPopupPhase>("entering");
   const phaseRef = useRef<GiftPopupPhase>("entering");
@@ -63,18 +66,21 @@ export default function GiftPopup({ message }: GiftPopupProps) {
 
   if (pathname !== "/projects" || phase === "closed") return null;
 
-  return (
-    <aside
-      className="gift-popup"
-      data-phase={phase}
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      <p>{message}</p>
-      <button type="button" onClick={beginExit} aria-label="Close gift message">
-        ×
-      </button>
-    </aside>
+  return createPortal(
+    <div className="gift-popup-overlay" data-phase={phase} data-theme={theme}>
+      <aside
+        className="gift-popup"
+        data-phase={phase}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <p>{message}</p>
+        <button type="button" onClick={beginExit} aria-label="Close gift message">
+          ×
+        </button>
+      </aside>
+    </div>,
+    document.body,
   );
 }

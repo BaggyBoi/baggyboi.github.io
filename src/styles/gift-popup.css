@@ -1,38 +1,78 @@
-.projects-page {
-  position: relative;
+.gift-popup-overlay {
+  --gift-popup-bg: var(--paper, #f5f2ea);
+  --gift-popup-ink: var(--ink, #242a25);
+  --gift-popup-border: var(--green, #284e3d);
+  position: fixed;
+  z-index: 12000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgb(0 0 0 / 58%);
+  pointer-events: none;
+}
+
+.gift-popup-overlay[data-theme="pirate"] {
+  --gift-popup-bg: #e8d6ad;
+  --gift-popup-ink: #322316;
+  --gift-popup-border: #24535a;
+}
+
+.gift-popup-overlay[data-theme="child"] {
+  --gift-popup-bg: #fff7e7;
+  --gift-popup-ink: #413456;
+  --gift-popup-border: #458c83;
+}
+
+.gift-popup-overlay[data-theme="cyberpunk"] {
+  --gift-popup-bg: #11131b;
+  --gift-popup-ink: #f2f4f3;
+  --gift-popup-border: #00f0ff;
+}
+
+.gift-popup-overlay[data-theme="fantasy"] {
+  --gift-popup-bg: #181420;
+  --gift-popup-ink: #eee5d0;
+  --gift-popup-border: #e6b15f;
+}
+
+.gift-popup-overlay[data-theme="phosphor"] {
+  --gift-popup-bg: #030a05;
+  --gift-popup-ink: #33ff66;
+  --gift-popup-border: #1f9e45;
 }
 
 .gift-popup {
-  position: absolute;
-  z-index: 12;
-  top: 2px;
-  right: 0;
-  width: min(340px, calc(100% - 8px));
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  padding: 10px 38px 10px 13px;
-  border: 1px solid var(--green);
-  color: var(--ink);
-  background: var(--paper);
-  box-shadow: 0 5px 18px rgb(0 0 0 / 22%);
-  font-size: 16px;
-  line-height: 1.35;
+  position: relative;
+  width: min(620px, calc(100vw - 44px));
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 42px 78px;
+  border: 2px solid var(--gift-popup-border);
+  color: var(--gift-popup-ink);
+  background: var(--gift-popup-bg);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+  font-size: clamp(24px, 3.4vw, 38px);
+  line-height: 1.3;
+  text-align: center;
   pointer-events: none;
 }
 
 .gift-popup p {
+  max-width: 24ch;
   margin: 0;
   color: inherit;
   font: inherit;
+  text-wrap: balance;
 }
 
 .gift-popup button {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 26px;
-  height: 26px;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -40,9 +80,18 @@
   color: inherit;
   background: transparent;
   cursor: pointer;
-  font-size: 19px;
+  font: inherit;
+  font-size: 30px;
   line-height: 1;
   pointer-events: auto;
+}
+
+.gift-popup-overlay[data-phase="entering"] {
+  animation: gift-overlay-fade-in 300ms ease-out both;
+}
+
+.gift-popup-overlay[data-phase="exiting"] {
+  animation: gift-overlay-fade-out 300ms ease-in both;
 }
 
 .gift-popup[data-phase="entering"] {
@@ -53,35 +102,44 @@
   animation: gift-popup-exit 300ms ease-in both;
 }
 
-.theme-phosphor .gift-popup {
-  border-color: var(--phosphor-border);
-  color: var(--phosphor-green);
-  background: var(--phosphor-bg);
-  box-shadow: 0 0 14px var(--phosphor-shadow);
-  text-shadow: 0 0 5px var(--phosphor-shadow);
+@keyframes gift-overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.theme-phosphor .gift-popup button {
-  border-color: var(--phosphor-border);
-  color: var(--phosphor-green);
-  background: var(--phosphor-bg);
+@keyframes gift-overlay-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes gift-popup-enter {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes gift-popup-exit {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-6px); }
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(.98); }
 }
 
 @media (max-width: 580px) {
+  .gift-popup-overlay {
+    padding: 14px;
+  }
+
   .gift-popup {
-    width: min(310px, calc(100% - 4px));
-    padding: 8px 34px 8px 10px;
-    font-size: 15px;
+    width: calc(100vw - 28px);
+    min-height: 190px;
+    padding: 38px 54px;
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .gift-popup button {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 27px;
   }
 }
 
@@ -127,6 +185,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gift-popup-overlay[data-phase="entering"] {
+    animation: gift-overlay-fade-in 300ms ease both;
+  }
+
+  .gift-popup-overlay[data-phase="exiting"] {
+    animation: gift-overlay-fade-out 300ms ease both;
+  }
+
   .gift-popup[data-phase="entering"] {
     animation: gift-popup-fade-in 300ms ease both;
   }
