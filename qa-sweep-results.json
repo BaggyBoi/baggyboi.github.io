@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-12-11T14:25:47.970Z",
+  "baseUrl": "http://127.0.0.1:5173",
+  "widths": [
+    360,
+    390,
+    768,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "themes": [
+    "pirate",
+    "fantasy",
+    "cyberpunk",
+    "child",
+    "phosphor"
+  ],
+  "pageScreenshots": 209,
+  "findings": [
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Unrecognized feature: 'monetization'."
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Unrecognized feature: 'xr'."
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Allow attribute will take precedence over 'allowfullscreen'."
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Connection: Wired"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "\n\n\n== FLAGS : is_mobile(false) dev=false debug_user=false debug_mobile=false ==\n\n\n\n"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "======= IFRAME ========="
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "vtx font: 411 / 52 = 3  Cols: 132 Cons: 10"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "terminal 132 52 {url: https://pygame-web.github.io/cdn/0.9.3/xtermjsixel/xterm-addon-image-worker.js, sixelSupport: true}"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "NO ume unlocker, safari == false"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "TODO: user defined canvas"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Loading python interpreter from https://pygame-web.github.io/cdn/0.9.3/cpython312/main.js"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Event \"focus\" queued : too early"
+    },
+    {
+      "type": "game runtime stuck loading",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Loading, please wait ..."
+    },
+    {
+      "type": "game score UI simulated",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Sent the iframe's documented final-score message to verify the host score result and leaderboard form."
+    }
+  ]
+}
