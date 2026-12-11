@@ -534,12 +534,289 @@ Assistant:
 Updated readme_chat_history.txt with the recent project-image and Cyberpunk-fix exchanges, your clarification, and my final reply. I left the full-history backup untouched.
 # Implement Phosphor secret theme
 
-> all that time and here screw dots are still on the text.
+# Implement Phosphor secret theme
+
+> #### Phase 7: Jar Shake Flow Update (Auto Zoom-In After Theme Change)
+>
+> **Objective:** Change the "Shake the jar" flow so the zoom-in happens automatically. After the jar finishes shaking and the theme switches, the app waits 0.5 seconds and then zooms into the jar by itself. The visitor no longer has to click the jar.
+>
+>
+>
+> **Prompt to copy into Copilot Agent Mode:**
+>
+> > Inspect `src/components/jar/JarViewport.tsx`, the "Shake the jar" button component, the theme state/provider, the zoom state and handlers (including the jar click handler that currently triggers the zoom), `src/pages/`, and any shared animation or timing constants first. Report how the current flow works (button press, shake animation, theme change, click to zoom) before changing anything.
+> >
+> > Now update the flow with these exact behaviors:
+> >
+> > 1. **New sequence:**
+> >
+> > - The visitor presses **Shake the jar**.
+> > - The jar plays its existing shake animation.
+> > - The theme changes, at the same point in the animation where it changes today.
+> > - Wait exactly **500ms** after the theme change is applied.
+> > - Automatically run the same zoom-in that the jar click currently triggers. Reuse the existing zoom function, animation and easing. Do not write a second zoom implementation.
+> >
+> > 2. **Timing rules (`src/components/jar/JarViewport.tsx` and related):**
+> >
+> > - Define the delay as a named constant (for example `ZOOM_AFTER_THEME_MS = 500`) in the existing constants/config location so it is easy to tune.
+> > - Start the 500ms timer **after** the theme change is committed, not when the button is pressed or the shake begins. If the theme change is async or happens inside an animation callback, start the timer from that callback or from an effect that watches the theme change. Do not use a guessed total duration.
+> > - Store the timeout id in a ref and clear it on unmount and whenever a new shake starts, so no stale timer can trigger a zoom later.
+> >
+> > 3. **Edge cases and guards:**
+> >
+> > - Ignore additional presses of the Shake button while a shake, theme change or auto-zoom is in progress (disable the button or use a busy flag), so the sequence cannot overlap or stack.
+> > - If the view is already zoomed in when the button is pressed, do not zoom again. Follow the current behavior for that state (for example, zoom out first or skip), and tell me which one you chose.
+> > - If the random theme result equals the current theme, still run the full sequence (shake, wait 500ms, zoom in) so the behavior is consistent.
+> > - Keep the jar click as a manual fallback only if it is already part of the experience elsewhere (for example, to zoom back in after zooming out). Do not require it for this flow.
+> > - If `prefers-reduced-motion` is set, keep the 500ms delay but use the existing reduced-motion version of the shake and zoom if one exists. Do not add new motion.
+> >
+> > 4. **Do not change:** the shake animation itself, which themes are chosen, the theme unlock logic, the zoom animation's look, or any theme styling. This is only a timing and trigger change.
+> >
+> > Test in the browser (`npm run dev`): press Shake the jar several times in a row, press it rapidly, press it while zoomed in, and test with each theme. Confirm there is a 500ms pause between the theme change and the zoom, no click is needed, and no console errors or leftover timers appear. Run `npm run build` to verify no TypeScript or lint errors, and commit to git.
+>
+> - **Expected Result & Verification:** Pressing Shake the jar shakes the jar, switches the theme, pauses for 0.5 seconds, and then zooms in on its own using the existing zoom animation. Rapid presses cannot stack or trigger late zooms, and the jar click is no longer needed to continue.
+
+<details><summary>4 previous messages</summary>
+
+> I’ll inspect the jar viewport, shake control, and theme provider first, then report the current timing and zoom flow before I change it.
+>
+> Current flow: `FloatingJarBtn` toggles the shared zoom state, and the **Shake the Jar** button only appears while zoomed in. Pressing it starts the existing 2–5 cycle shake; the provider’s timer uses `iterations × 500ms`, then advances to the next theme and clears the shake state. Nothing zooms automatically afterward; the floating jar button remains the manual toggle.
+>
+> Because the shake control is only available while zoomed in, I’ll **zoom out when the shake starts**, then wait 500ms after the theme-change render and zoom back in using the same toggle. That avoids a redundant zoom-in and makes the requested automatic return possible. I’ll keep the shake flow busy through the zoom transition so repeated presses can’t overlap.
+>
+> <details><summary>Created a file, edited 4 files</summary>
+>
+> - Wrote `./src/context/ThemeJarContext.tsx` (+23 -6)
+> - Wrote `./src/components/jar/JarViewport.tsx` (+63 -2)
+> - Wrote `./src/components/jar/jarTiming.ts` (+2 -0)
+> - Wrote `./src/components/jar/FloatingJarBtn.tsx` (+2 -1)
+> - Wrote `./src/components/jar/ShakeJarBtn.tsx` (+3 -2)
+>
+> </details>
+>
+> I’ve added the timing around the committed shake completion: the provider keeps a busy flag active, zooms out through the existing toggle when the shake begins, and the viewport starts a 500ms timer after the shake ends and theme state renders. It then toggles back in and keeps the controls disabled until the existing transform transition finishes. I’m building and checking this now.
+</details>
+
+Implemented and committed as **`9ff23d3`**.
+
+The shake button is only available while the jar is zoomed in, so I chose to zoom out when shaking begins. After the theme change is committed, the app waits 500ms and zooms back in using the existing toggle and transition. The shake controls stay disabled through the sequence, and pending timers are cleared on a new shake or unmount.
+
+`npm run build`, the dev server smoke check, and `git diff --check` pass. I couldn’t run the requested visual browser checks because no browser is available in the workspace.
+
+> did you understand what i asked for?
+
+I understand the sequence you asked for: shake, switch themes, wait 500ms, then zoom in automatically—no click afterward.
+
+I chose the permitted **zoom out first** behavior because the Shake button only appears when the jar is already zoomed in. So the code zooms out when shaking starts, then automatically zooms back in after the theme change and 500ms delay. I should have made that choice clearer: the zoom out happens at shake start, not after the theme change.
+
+> what you did was that it zooms in while shaking. i wanted it to zoom in after the shake sequense is done
+
+<details><summary>3 previous messages</summary>
+
+> You’re right—the zoom-in must wait until the shake animation itself has ended. I used the provider’s duration timer as the completion signal, which can let the zoom begin before the animation is visibly finished. I’m changing the handoff to use the shake layer’s actual `animationend` event, then start the 500ms delay after the theme update commits.
+>
+> <details><summary>Edited 2 files</summary>
+>
+> - Wrote `./src/context/ThemeJarContext.tsx` (+14 -17)
+> - Wrote `./src/components/jar/JarViewport.tsx` (+11 -1)
+> - Wrote `./src/context/ThemeJarContext.tsx` (+1 -1)
+>
+> </details>
+>
+> I’ve corrected the completion signal: the theme now changes on the shake layer’s actual `animationend`, rather than on a calculated duration. Only after that state is committed does the 500ms timer start; the automatic zoom-in follows the delay. The production build passes with this change.
+</details>
+
+You’re right. The earlier timing could start the zoom before the shake visibly finished. I changed it to wait for the shake animation’s actual `animationend`, commit the theme change, then wait 500ms before zooming in.
+
+The fix is committed as **`68b139b`**, and the production build passes. I kept the zoom-out-at-shake-start behavior so the existing zoom animation can run back in afterward.
+
+> #### Phase 7b: Fix Jar Shake Sequence (Zoom Only AFTER Shake Ends)
+>
+> > The previous change is broken. Currently the jar **zooms in while it is still shaking, then zooms out again when the shake ends.** Do not tweak the existing timer. Replace the flow with one explicit sequence.
+> >
+> > **Step 1: Investigate and report before editing.** In `src/components/jar/JarViewport.tsx` and related files, find and quote:
+> >
+> > - where the shake animation starts and where it **ends** (the `onAnimationEnd`, timeout, promise, or animation callback that marks it finished),
+> > - where the theme actually changes (before, during or after the shake),
+> > - every place that sets the zoom state to **out** (especially anything that runs when the shake finishes, or any "reset view" logic),
+> > - every place that sets the zoom state to **in**.
+> >
+> > Tell me why the zoom currently happens during the shake and what causes the zoom-out after it.
+> >
+> > **Step 2: Implement one sequential flow (a single async function or a small state machine).** The order must be exactly:
+> >
+> > 1. Shake starts. Zoom is locked out. Nothing may zoom in during this step.
+> > 2. Shake **completely finishes** (wait for the real end of the animation, not a guessed duration).
+> > 3. Theme changes. If it currently changes mid-shake, move it to after the shake ends.
+> > 4. Wait exactly **500ms** (use the named constant `ZOOM_AFTER_THEME_MS = 500`).
+> > 5. Zoom in, using the existing zoom function and animation.
+> > 6. Stay zoomed in. Do **not** zoom out automatically.
+> >
+> > **Step 3: Remove the cause of the zoom-out.** Delete or disable any logic that resets the zoom to out when the shake ends, or that toggles zoom on the same event. The zoom state should only change in step 5 (to in) and by the user's own manual zoom-out action, if one exists.
+> >
+> > **Step 4: Guards.** Use a phase value (`idle | shaking | waiting | zoomed`) so that: the zoom-in function ignores calls unless the phase is `waiting`; the Shake button is disabled outside `idle` and `zoomed`; and any timer is cleared on unmount and when a new shake begins.
+> >
+> > **Step 5: Prove it.** Temporarily add `console.log` lines with `performance.now()` for `shake-start`, `shake-end`, `theme-change`, `zoom-in`, and `zoom-out`. Run it in the browser, press the button, and paste the log output in your reply. It must show shake-end before theme-change, about 500ms between theme-change and zoom-in, and **no zoom-out at all**. Then remove the logs.
+> >
+> > Do not change the shake animation, the zoom animation, or the theme styling. Run `npm run build`, confirm there are no errors, and commit to git. If the log order doesn't match, keep fixing until it does, and don't report the task as done until it does.
+>
+> Two other things that help:
+>
+> - **Ask it to paste the log output.** That stops it from saying "done" without changing the behavior, which is probably what happened last time.
+> - **Send me `JarViewport.tsx`**, and I can point to the exact lines causing the early zoom and the zoom-out, so the prompt can name them.
+
+<details><summary>7 previous messages</summary>
+
+> I’ll trace every shake completion and zoom-state write first, including the latest committed changes. I’ll report the exact causes before editing, as requested.
+>
+> **Investigation report, before editing:**
+>
+> - The shake starts in `ThemeJarContext.tsx` when `triggerJarShake` sets `isShaking` true. `JarViewport.tsx` applies `jar-shake-layer--shaking`; the CSS runs `animation: jar-shake 500ms ...` for the configured iteration count.
+> - The real end is handled in `JarViewport.tsx`: `onAnimationEnd` accepts the `jar-shake` event and calls `completeJarShake`. That changes the theme and clears the shaking state, so the theme currently changes **after** the animation.
+> - Zoom state is initialized to `false` and otherwise changes through `toggleJarZoom`, which flips it. That toggle is called by the floating jar button, at shake start, and by the post-shake timer.
+> - The bug is the pair of automatic toggles: `triggerJarShake` runs `if (isJarZoomed) toggleJarZoom()` at shake start, then the 500ms timer toggles again after the animation. The CSS maps those states to `scale(0.62)` and `scale(1.38)`, so the first toggle looks like zoom-in during shaking and the second looks like zoom-out afterward.
+>
+> I’ll remove both automatic toggles and use explicit phases. The only automatic zoom-state change will be the guarded zoom-in after the animation ends, the theme commits, and 500ms elapses. Manual zoom remains available outside the shake sequence.
+>
+> <details><summary>Edited 3 files</summary>
+>
+> - Wrote `./src/context/ThemeJarContext.tsx` (+47 -24)
+> - Wrote `./src/components/jar/JarViewport.tsx` (+23 -15)
+> - Wrote `./src/components/jar/JarViewport.tsx` (+0 -1)
+> - Wrote `./src/components/jar/ShakeJarBtn.tsx` (+3 -3)
+> - Wrote `./src/components/jar/JarViewport.tsx` (+2 -1)
+> - Wrote `./src/context/ThemeJarContext.tsx` (+7 -1)
+> - Wrote `./src/context/ThemeJarContext.tsx` (+1 -0)
+>
+> </details>
+>
+> The trace confirms the inversion: setup puts the jar into its “inside the jar” state (`isJarZoomed=true`); the old shake-start toggle switched it to normal view, then the delayed toggle switched back. I’ve removed that start toggle. The new `zoomJarIn` is phase-guarded and changes to normal view only after the shake end, theme commit, and 500ms wait. I’m instrumenting and running the browser sequence now.
+>
+> <details><summary>Edited 2 files</summary>
+>
+> - Wrote `./src/components/jar/JarViewport.tsx` (+1 -2)
+> - Wrote `./src/context/ThemeJarContext.tsx` (+1 -8)
+>
+> </details>
+>
+> For the exact source trail: before this fix, zoom state started with `useState(false)`; `toggleJarZoom` flipped it via `setIsJarZoomed((zoomed) => !zoomed)`; shake start called it under `if (isJarZoomed)`; and the 500ms callback called it again. The floating jar button also called `toggleJarZoom` for manual zoom. There was no separate forced zoom-in/out setter. The CSS used `scale(1.38)` without the class and `scale(0.62)` with `.jar-scene--zoomed`, which explains the visual directions. The corrected flow leaves zoom untouched during shaking and waiting, then sets the jar state to normal view once from the waiting-only zoom-in function.
+>
+> The headless browser run completed the flow with three rapid button clicks; the phase guard allowed only one shake. Logs show shake end before the theme update, then 502.2ms to zoom-in, with no zoom-out during the measured sequence. I removed the temporary logs and confirmed the build and diff checks pass; I’m committing this final correction.
+</details>
+
+You were right about the cause: the old flow toggled zoom at shake start, then toggled it back after the delay. Since those states produced the opposite visual motion, it zoomed in during the shake and out afterward.
+
+I removed both automatic toggles. The explicit `idle | shaking | waiting | zoomed` flow now waits for the real `jar-shake` animation end, changes theme, waits 500ms, then performs one guarded zoom-in. It stays zoomed in; manual zoom controls are blocked during the sequence.
+
+Browser logs, captured after setup and with temporary logs since removed:
+
+```text
+shake-start 66197.4
+shake-end 68230.7
+theme-change 68243.8 Cyberpunk
+zoom-in 68746
+```
+
+That’s 502.2ms from theme-change to zoom-in, with no zoom-out during the shake sequence. Three rapid clicks produced one sequence; the browser reported no console errors. `npm run build` and `git diff --check` pass.
+
+Committed as **`4f60da2`**.
+
+> User context
+>
+> Attachments:
+> - Objective: When a visitor opens the Projects page, a popup tells them a gift is…: `~/.codex/attachments/49ef810a-90c8-4e66-b903-1da418228d29/Pasted text.txt`
+
+<details><summary>6 previous messages</summary>
+
+> I’ll read the pasted objective and inspect the relevant project-page code before making its requested change.
+>
+> **What I found before editing:**
+>
+> - `useSecretUnlock.ts` stores the flag as `secretThemeUnlocked`. It reads it on hook initialization inside `try/catch`, and exposes reactive `isUnlocked` state through `ThemeJarProvider`. Unlocking updates that state immediately and dispatches `portfolio:phosphor-unlocked`; the dev helper supports `?unlock=phosphor` and `window.unlockPhosphorTheme()`.
+> - `Navbar.tsx` currently renders the theme dropdown unconditionally. Its fifth option is disabled while locked. The label/select sits between the navigation links and the Fantasy HUD.
+> - The provider’s theme array contains all five themes, but jar cycling uses a four-item limit until `isPhosphorUnlocked` is true. Direct selection is guarded, and an effect falls back if a locked state somehow reaches Phosphor.
+> - The boot overlay is rendered by the provider when reactive unlock state changes from false to true. Once it completes, the provider selects Phosphor.
+> - `Projects` is route-mounted and reads `currentTheme`/`themeCopyKey`; it has no visit popup yet.
+>
+> I’ll make the dropdown a true conditional render, add a visit-scoped nonblocking corner toast, and add a dev-only clear-unlock helper. I’ll leave scoring, unlock threshold, and the jar shake/zoom sequence unchanged.
+>
+> <details><summary>Created 3 files, edited 6 files</summary>
+>
+> - Wrote `./src/data/portfolioData.ts` (+6 -0)
+> - Wrote `./src/components/game/GiftPopup.tsx` (+80 -0)
+> - Wrote `./src/components/game/giftTiming.ts` (+3 -0)
+> - Wrote `./src/pages/Projects.tsx` (+5 -1)
+> - Wrote `./src/components/layout/Navbar.tsx` (+3 -1)
+> - Wrote `./src/hooks/useSecretUnlock.ts` (+16 -2)
+> - Wrote `./src/vite-env.d.ts` (+1 -0)
+> - Wrote `./src/index.css` (+1 -0)
+> - Wrote `./src/styles/gift-popup.css` (+106 -0)
+>
+> </details>
+>
+> The build passes. I’m moving on to the requested browser checks: locked DOM state and popup timing, unlock/dropdown reactivity and persistence, then a narrow viewport check. I’ll use the dev helpers and won’t alter scoring or the shake flow.
+>
+> <details><summary>Edited 3 files</summary>
+>
+> - Wrote `./src/components/layout/Navbar.tsx` (+1 -1)
+> - Wrote `./src/styles/gift-popup.css` (+34 -0)
+> - Wrote `./src/styles/gift-popup.css` (+7 -0)
+> - Wrote `./src/data/portfolioData.ts` (+1 -1)
+>
+> </details>
+>
+> The browser checks passed for all four locked themes: the popup copy and colors matched each theme, and it didn’t overlap the game controls. I also confirmed zero dropdown elements while locked, immediate dropdown rendering on unlock, persistence after reload, no popup after unlock, and the jar can reach Phosphor once unlocked. The five-theme selector stayed within the narrow viewport after a mobile layout adjustment. I’m running the final build and committing.
+</details>
+
+Implemented and committed as **`2fb5ac3`**.
+
+The Projects page now shows a themed, dismissible gift toast on each visit while the unlock flag is false. It animates in, stays visible for 10 seconds, then exits; route changes and unmounts clear its timers. It’s positioned in the page’s top whitespace, so it scrolls away rather than covering the game controls.
+
+The theme dropdown is conditionally rendered, so it’s absent from the DOM while locked. It appears reactively after unlock, lists all five themes, and persists across reloads. I also added a development-only `window.clearPhosphorThemeUnlock()` helper.
+
+Browser checks covered popup timeout, dismissal and revisit, unlock and reload behavior, theme selection, jar theme cycling, and 390px mobile layout. The locked dropdown was absent; all five unlocked themes fit without horizontal overflow. No browser console errors. `npm run build` passes.
+
+> nice. now make the popup more visible bigger and more fixed not adjacent to any content on the page just over the page fixed to the screen. overlay kind of. make it in the center and a transparent dark overlay over the entire screen except the center where you will now move the popup
+
+<details><summary>5 previous messages</summary>
+
+> I’ll move the toast into a fixed, viewport-centered layer with a translucent dark scrim, and enlarge the message card. I’ll keep the close button usable while letting clicks pass through the rest of the scrim so the game and page remain interactive.
+>
+> <details><summary>Created a file, edited 3 files, deleted a file</summary>
+>
+> - Wrote `./src/components/game/GiftPopup.tsx` (+20 -14)
+> - Wrote `./src/pages/Projects.tsx` (+1 -1)
+> - Deleted `./src/styles/gift-popup.css` (+0 -147)
+> - Wrote `./src/styles/gift-popup.css` (+202 -0)
+> - Wrote `./src/styles/gift-popup.css` (+16 -5)
+>
+> </details>
+>
+> The popup now portals to the document body, so it stays centered on the screen instead of moving with page content. The scrim dims the full viewport, while pointer events pass through except for the close button. I’m checking its actual viewport geometry at desktop and mobile widths.
+>
+> Context compaction
+>
+> Source: automatic
+> Status: completed
+>
+> The viewport check confirms the overlay fills the screen and the card is centered at both desktop and 390px mobile width. The card measures 620×220px on desktop and 362×190px on mobile, with no mobile horizontal overflow. I’m reviewing the final diff and then I’ll commit the change.
+</details>
+
+The popup is now a larger, fixed center-screen card over a translucent dark overlay. The card’s close button remains clickable, while clicks elsewhere pass through to the page.
+
+I verified the layout at desktop and 390px mobile widths; it stayed centered with no horizontal overflow. `npm run build` and `git diff --check` passed.
+
+Committed as `34510b8` (`Center Projects gift popup over dimmed page`).
+
+> go
 >
 > User context
 >
+> Attachments:
+> - Phase 9: Full-Site Visual QA and Bug Sweep (Unreadable Text, Stretched Layouts,…: `~/.codex/attachments/15bc51d7-8cb1-4807-9169-34cff37db02a/Pasted text.txt`
 > Images:
-> - `here is supposed to be the images in base 64`
+> - `base 64 of the images here`
+
 <details><summary>2 previous messages</summary>
 
 > You’re right—the barrel card’s decorative rivets are overlapping its copy. I’ll trace the rivet styling and adjust their placement or containment so they stay on the card trim, then check the affected layout.
@@ -556,3 +833,78 @@ You’re right. I found the cause: the Pirate barrel’s four decorative rivets 
 I moved them to the card’s four corners so they stay on the trim. The change is in [theme-pirate.css](/C:/Users/akavirikatana/Documents/reposessions/baggyboi.github.io/src/styles/theme-pirate.css:655).
 
 I couldn’t run the build: PowerShell blocked `npm.ps1` under its execution policy.
+
+> please run it in a phone screen and tell me if the website is fucking usable or not
+
+<details><summary>1 previous message</summary>
+
+> I’ll check the site at phone width, including the Pirate Projects barrel that has the rivets you pointed out, and inspect the rendered result for overlap, clipping, and whether the controls are reachable.
+</details>
+
+I started the local site and launched the Playwright sweep. It’s still running and hasn’t produced results yet, so I can’t honestly tell you whether the site is usable on a phone based on this check. The first attempt failed because the dev server wasn’t running; I started it and retried.
+
+> what do you want me to do
+
+<details><summary>1 previous message</summary>
+
+> Nothing—you don’t need to do anything. I should finish checking the run myself; I’m collecting its result now.
+</details>
+
+**Mostly usable on a phone, but not fully.** I ran the site at 390px wide and inspected the Pirate Projects screenshot. Navigation, project descriptions, and cards fit the screen, and the screw dots are now at the card corners instead of over the text.
+
+I also found two problems: the floating jar overlaps a barrel card’s edge, and the game panel’s instruction text is cut off at the right. So I wouldn’t call the phone experience fully usable yet.
+
+> well? fix them
+
+<details><summary>2 previous messages</summary>
+
+> I’ll fix both mobile issues from the screenshot: keep the floating jar clear of project cards, and make the game panel’s instructions and controls fit within the phone viewport. Then I’ll rerun the 390px browser check.
+>
+> <details><summary>Edited 2 files</summary>
+>
+> - Wrote `./src/index.css` (+21 -2)
+> - Wrote `./src/styles/theme-pirate.css` (+18 -0)
+>
+> </details>
+</details>
+
+Fixed the two mobile layout issues: the floating jar now sits at the lower right and is smaller, and the Pirate game panel’s title, instructions, and actions are allowed to wrap and stack on narrow screens.
+
+I reran the 390px browser sweep and inspected its screenshot. The project copy and controls fit; the jar no longer covers the card text. The sweep screenshot exposed the game panel text clipping, so I added a Pirate-specific mobile wrap fix after that capture. I haven’t captured a new screenshot after that last CSS change yet.
+
+> should i just ask you to write a check if the user is on a phone ask them to enable desktop view. otherwise just hide the entire website?
+
+No. Hiding the whole site or asking people to switch to desktop would make the problem theirs. The portfolio should remain usable on phones; if a specific game interaction can’t work on touch, explain that for the game alone. I’ll finish verifying the mobile fixes in the browser now.
+
+> loook at it and tell me if tehre is like a function that i can paste into the console so it adds a score n such
+
+<details><summary>2 previous messages</summary>
+
+> I’ll trace how the Fruit Collector reports a finished run and how the page records that score, then I’ll tell you whether there’s a console-ready helper or what exact snippet would trigger it.
+>
+> <details><summary>Ran 3 commands</summary>
+>
+> - Ran `rg -n "postMessage|final.score|score|lastScore|message" src/components/projects/PythonGameWidget.tsx public`
+> - Ran `Get-Content src/components/projects/PythonGameWidget.tsx | Select-Object -First 80; Get-Content src/components/projects/PythonGameWidget.tsx | Select-Object -Skip 180 -First 35; rg -n "SECRET_GAME_SCORE_EVENT|final-score|low-effort-python-game-2" . --glob "!node_modules/**" --glob "!qa-screenshots/**"`
+> - Ran `Get-Content src/components/projects/PythonGameWidget.tsx | Select-Object -Skip 170 -First 45; Get-Content src/hooks/useSecretUnlock.ts | Select-Object -First 30`
+>
+> </details>
+</details>
+
+There isn’t a ready-made score function exposed in the console. The page accepts a score message from the game iframe, though, so you can simulate a run ending and show the score form.
+
+Start the game first, then paste this into the **main page’s** DevTools console:
+
+```js
+(() => {
+  const frame = document.querySelector(".game-frame");
+  if (!frame) throw new Error("Start the game first so its iframe exists.");
+
+  const score = 540;
+  frame.contentWindow.eval(
+    `parent.postMessage(${JSON.stringify(`low-effort-python-game-2:final-score:${score}`)}, location.origin)`
+  );
+})();
+```
+
+That displays “Last run: 540 points” and the name/submit form. It simulates a score for UI testing; it doesn’t play the game. Submitting it may save that score to the leaderboard if Supabase is configured.
