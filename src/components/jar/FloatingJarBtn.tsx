@@ -7,13 +7,14 @@ interface FloatingJarBtnProps {
 export default function FloatingJarBtn({
   isUnlocking = false,
 }: FloatingJarBtnProps) {
-  const { isJarZoomed, toggleJarZoom } = useThemeJar();
+  const { isJarZoomed, isShakeFlowBusy, toggleJarZoom } = useThemeJar();
 
   return (
     <button
       className={`floating-jar-btn${isUnlocking ? " floating-jar-btn--unlocking" : ""}`}
       type="button"
       onClick={toggleJarZoom}
+      disabled={isShakeFlowBusy}
       aria-label={isJarZoomed ? "Return to the normal website view" : "View the website in a jar"}
       aria-pressed={isJarZoomed}
     >

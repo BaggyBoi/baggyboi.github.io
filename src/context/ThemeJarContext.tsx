@@ -27,8 +27,10 @@ interface ThemeJarContextValue {
   isJarZoomed: boolean;
   isShaking: boolean;
   shakeIterations: number;
+  isShakeFlowBusy: boolean;
   isPhosphorUnlocked: boolean;
   selectTheme: (theme: ThemeName) => void;
+  finishShakeFlow: () => void;
   toggleJarZoom: () => void;
   triggerJarShake: () => void;
 }
@@ -41,8 +43,10 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
   const [showPhosphorBoot, setShowPhosphorBoot] = useState(false);
   const [isJarZoomed, setIsJarZoomed] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
+  const [isShakeFlowBusy, setIsShakeFlowBusy] = useState(false);
   const [shakeIterations, setShakeIterations] = useState(0);
   const shakeTimeout = useRef<number | null>(null);
+  const shakeFlowBusyRef = useRef(false);
   const wasPhosphorUnlocked = useRef(isPhosphorUnlocked);
 
   useEffect(() => {
@@ -64,10 +68,23 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
     setThemeIndex(index);
   }, [isPhosphorUnlocked]);
 
+  const toggleJarZoom = useCallback(() => {
+    setIsJarZoomed((zoomed) => !zoomed);
+  }, []);
+
+  const finishShakeFlow = useCallback(() => {
+    if (!shakeFlowBusyRef.current) return;
+    shakeFlowBusyRef.current = false;
+    setIsShakeFlowBusy(false);
+  }, []);
+
   const triggerJarShake = useCallback(() => {
-    if (shakeTimeout.current !== null) return;
+    if (shakeTimeout.current !== null || shakeFlowBusyRef.current) return;
 
     const iterations = Math.floor(Math.random() * 4) + 2;
+    shakeFlowBusyRef.current = true;
+    setIsShakeFlowBusy(true);
+    if (isJarZoomed) toggleJarZoom();
     setShakeIterations(iterations);
     setIsShaking(true);
     shakeTimeout.current = window.setTimeout(() => {
@@ -77,11 +94,7 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       setIsShaking(false);
       shakeTimeout.current = null;
     }, iterations * 500);
-  }, [isPhosphorUnlocked]);
-
-  const toggleJarZoom = useCallback(() => {
-    setIsJarZoomed((zoomed) => !zoomed);
-  }, []);
+  }, [isJarZoomed, isPhosphorUnlocked, toggleJarZoom]);
 
   useEffect(
     () => () => {
@@ -100,8 +113,10 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       isJarZoomed,
       isShaking,
       shakeIterations,
+      isShakeFlowBusy,
       isPhosphorUnlocked,
       selectTheme,
+      finishShakeFlow,
       toggleJarZoom,
       triggerJarShake,
     }),
@@ -110,8 +125,10 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       isJarZoomed,
       isShaking,
       shakeIterations,
+      isShakeFlowBusy,
       isPhosphorUnlocked,
       selectTheme,
+      finishShakeFlow,
       toggleJarZoom,
       triggerJarShake,
     ],

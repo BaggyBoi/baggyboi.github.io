@@ -1,0 +1,2 @@
+export const ZOOM_AFTER_THEME_MS = 500;
+export const JAR_ZOOM_TRANSITION_FALLBACK_MS = 700;

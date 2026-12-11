@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
-import type { PropsWithChildren } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { PropsWithChildren, TransitionEvent } from "react";
 import FloatingJarBtn from "./FloatingJarBtn";
 import ShakeJarBtn from "./ShakeJarBtn";
 import FluidBackground from "../effects/FluidBackground";
 import PirateOceanBg from "../themes/PirateOceanBg";
 import PhosphorBg from "../themes/PhosphorBg";
 import { useThemeJar } from "../../context/ThemeJarContext";
+import { JAR_ZOOM_TRANSITION_FALLBACK_MS, ZOOM_AFTER_THEME_MS } from "./jarTiming";
 
 const jarAchievementStorageKey = "portfolio-jar-achievement-unlocked";
 
@@ -15,10 +16,69 @@ export default function JarViewport({ children }: PropsWithChildren) {
     isJarZoomed,
     isShaking,
     shakeIterations,
+    toggleJarZoom,
+    finishShakeFlow,
   } = useThemeJar();
   const [jarUnlocked, setJarUnlocked] = useState(false);
   const [showJarAchievement, setShowJarAchievement] = useState(false);
   const [showChildFluidWarning, setShowChildFluidWarning] = useState(false);
+  const hadActiveShake = useRef(false);
+  const autoZoomTimer = useRef<number | null>(null);
+  const zoomFallbackTimer = useRef<number | null>(null);
+  const isAutoZooming = useRef(false);
+  const isJarZoomedRef = useRef(isJarZoomed);
+  isJarZoomedRef.current = isJarZoomed;
+
+  useEffect(() => {
+    if (isShaking) {
+      hadActiveShake.current = true;
+      if (autoZoomTimer.current !== null) {
+        window.clearTimeout(autoZoomTimer.current);
+        autoZoomTimer.current = null;
+      }
+      return;
+    }
+
+    if (!hadActiveShake.current) return;
+    hadActiveShake.current = false;
+    autoZoomTimer.current = window.setTimeout(() => {
+      autoZoomTimer.current = null;
+      if (isJarZoomedRef.current) {
+        finishShakeFlow();
+        return;
+      }
+
+      isAutoZooming.current = true;
+      toggleJarZoom();
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      zoomFallbackTimer.current = window.setTimeout(() => {
+        zoomFallbackTimer.current = null;
+        if (!isAutoZooming.current) return;
+        isAutoZooming.current = false;
+        finishShakeFlow();
+      }, reducedMotion ? 50 : JAR_ZOOM_TRANSITION_FALLBACK_MS);
+    }, ZOOM_AFTER_THEME_MS);
+  }, [finishShakeFlow, isShaking, toggleJarZoom]);
+
+  useEffect(() => () => {
+    if (autoZoomTimer.current !== null) window.clearTimeout(autoZoomTimer.current);
+    if (zoomFallbackTimer.current !== null) window.clearTimeout(zoomFallbackTimer.current);
+  }, []);
+
+  const handleJarZoomTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== "transform" ||
+      !isAutoZooming.current
+    ) return;
+
+    isAutoZooming.current = false;
+    if (zoomFallbackTimer.current !== null) {
+      window.clearTimeout(zoomFallbackTimer.current);
+      zoomFallbackTimer.current = null;
+    }
+    finishShakeFlow();
+  };
 
   useEffect(() => {
     let alreadyUnlocked = false;
@@ -81,6 +141,7 @@ export default function JarViewport({ children }: PropsWithChildren) {
       >
         <div
           className={`jar-scene${isJarZoomed ? " jar-scene--zoomed" : ""}`}
+          onTransitionEnd={handleJarZoomTransitionEnd}
         >
           <div
             className={`jar-shake-layer${isShaking ? " jar-shake-layer--shaking" : ""}`}
