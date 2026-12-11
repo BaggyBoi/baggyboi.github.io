@@ -5,7 +5,7 @@ import PixelDitherDissolve, {
 } from "./PixelDitherDissolve";
 import { useThemeJar } from "../../context/ThemeJarContext";
 
-type TransitionPhase = "idle" | "glitching" | "dissolving";
+type TransitionPhase = "idle" | "glitching" | "dissolving" | "channel-switch";
 
 export default function PageTransition({ children }: PropsWithChildren) {
   const location = useLocation();
@@ -23,6 +23,7 @@ export default function PageTransition({ children }: PropsWithChildren) {
   useEffect(() => {
     if (location.pathname === previousPath.current) return;
 
+    const fromPath = previousPath.current;
     previousPath.current = location.pathname;
     const destination = location;
 
@@ -31,7 +32,9 @@ export default function PageTransition({ children }: PropsWithChildren) {
         ? "glitching"
         : themeRef.current === "Fantasy"
           ? "dissolving"
-          : null;
+          : themeRef.current === "Phosphor" && fromPath === "/" && location.pathname === "/projects" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "channel-switch"
+            : null;
 
     if (nextPhase === null) {
       setDisplayLocation(destination);
@@ -41,7 +44,7 @@ export default function PageTransition({ children }: PropsWithChildren) {
 
     setTransitionRun((run) => run + 1);
     const duration =
-      nextPhase === "glitching" ? 500 : PIXEL_DITHER_DURATION_MS;
+      nextPhase === "glitching" ? 500 : nextPhase === "channel-switch" ? 620 : PIXEL_DITHER_DURATION_MS;
     setPhase(nextPhase);
     const routeTimer = window.setTimeout(
       () => setDisplayLocation(destination),
@@ -60,21 +63,22 @@ export default function PageTransition({ children }: PropsWithChildren) {
 
   const isGlitching = phase === "glitching" && currentTheme === "Cyberpunk";
   const isDissolving = phase === "dissolving" && currentTheme === "Fantasy";
-  const isTransitioning = isGlitching || isDissolving;
+  const isChannelSwitching = phase === "channel-switch" && currentTheme === "Phosphor";
+  const isTransitioning = isGlitching || isDissolving || isChannelSwitching;
 
   return (
     <div
       className="page-transition"
       data-theme={currentTheme.toLowerCase()}
       data-phase={
-        isGlitching ? "glitching" : isDissolving ? "dissolving" : "idle"
+        isGlitching ? "glitching" : isDissolving ? "dissolving" : isChannelSwitching ? "channel-switch" : "idle"
       }
       aria-busy={isTransitioning}
     >
       <div className="page-transition__content">
         <Routes
           location={
-            currentTheme === "Cyberpunk" || currentTheme === "Fantasy"
+            currentTheme === "Cyberpunk" || currentTheme === "Fantasy" || currentTheme === "Phosphor"
               ? displayLocation
               : location
           }
@@ -83,6 +87,7 @@ export default function PageTransition({ children }: PropsWithChildren) {
         </Routes>
       </div>
       <PixelDitherDissolve active={isDissolving} run={transitionRun} />
+      {isChannelSwitching && <div className="phosphor-channel-switch" aria-hidden="true" />}
     </div>
   );
 }

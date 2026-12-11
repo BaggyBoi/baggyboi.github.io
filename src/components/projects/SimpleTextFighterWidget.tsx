@@ -44,6 +44,12 @@ const themeEndings: Record<
     defeatTitle: "the dragon defeated you",
     defeatAction: "face the dragon again",
   },
+  phosphor: {
+    victoryTitle: "TARGET TERMINATED",
+    victoryAction: "[ RUN AGAIN ]",
+    defeatTitle: "OPERATOR DOWN",
+    defeatAction: "[ RETRY ]",
+  },
 };
 
 type BattleSide = "player" | "enemy";

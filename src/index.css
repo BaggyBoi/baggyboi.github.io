@@ -3,6 +3,7 @@
 @import "./styles/theme-child.css";
 @import "./styles/theme-cyberpunk.css";
 @import "./styles/theme-fantasy.css";
+@import "./styles/theme-phosphor.css";
 
 :root {
   font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;
@@ -115,6 +116,22 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 34px;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.theme-switcher select {
+  max-width: 130px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
 }
 
 .nav-link {

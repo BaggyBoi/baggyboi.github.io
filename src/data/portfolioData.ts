@@ -2,7 +2,7 @@ import project1Image from "../../project images/project1.png";
 import project2Image from "../../project images/project2.png";
 import project3Image from "../../project images/project3.png";
 
-export type ThemeName = "pirate" | "child" | "cyberpunk" | "fantasy";
+export type ThemeName = "pirate" | "child" | "cyberpunk" | "fantasy" | "phosphor";
 
 export interface ThemeCopy {
   greeting: string;
@@ -82,6 +82,14 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsHeading: "Quest log // artifacts",
     homeButton: "Open the quest log",
     projectsButton: "Accept this quest",
+  },
+  phosphor: {
+    greeting: "SYSTEM ONLINE // HUMBAT",
+    homeHeading: "ACCESS GRANTED. WELCOME, HUMBAT_",
+    aboutHeading: "cat about.txt",
+    projectsHeading: "ls -l // project archive",
+    homeButton: "[ RUN projects.exe ]",
+    projectsButton: "[ OPEN archive ]",
   },
 };
 

@@ -4,6 +4,7 @@ import FloatingJarBtn from "./FloatingJarBtn";
 import ShakeJarBtn from "./ShakeJarBtn";
 import FluidBackground from "../effects/FluidBackground";
 import PirateOceanBg from "../themes/PirateOceanBg";
+import PhosphorBg from "../themes/PhosphorBg";
 import { useThemeJar } from "../../context/ThemeJarContext";
 
 const jarAchievementStorageKey = "portfolio-jar-achievement-unlocked";
@@ -69,11 +70,12 @@ export default function JarViewport({ children }: PropsWithChildren) {
 
   return (
     <div
-      className={`jar-viewport${isJarZoomed ? " jar-viewport--zoomed" : ""}`}
+      className={`jar-viewport${isJarZoomed ? " jar-viewport--zoomed" : ""}${currentTheme === "Phosphor" ? " theme-phosphor" : ""}`}
       data-theme={currentTheme.toLowerCase()}
     >
       {currentTheme === "Pirate" && <PirateOceanBg />}
       {currentTheme === "Child" && <FluidBackground />}
+      {currentTheme === "Phosphor" && <PhosphorBg />}
       <div
         className={`jar-stage${isJarZoomed ? " jar-stage--zoomed" : ""}`}
       >

@@ -9,6 +9,7 @@ export default function Projects() {
   const personalProjects = projects.filter((project) => project.category === "personal");
   const { currentTheme, themeCopyKey } = useThemeJar();
   const isFantasyTheme = currentTheme === "Fantasy";
+  const isPhosphorTheme = currentTheme === "Phosphor";
 
   const renderProjectCard = (project: (typeof projects)[number]) => (
     <article
@@ -25,6 +26,9 @@ export default function Projects() {
         <span className="project-number">{project.number}</span>
       </div>
       <div className="project-card-body">
+        {isPhosphorTheme && (
+          <p className="phosphor-file-meta">-rw-r--r-- 1 humbat users {String(12 + Number(project.number) * 3).padStart(3, " ")}K 2026-12-{String(10 + Number(project.number)).padStart(2, "0")}</p>
+        )}
         {isFantasyTheme && (
           <p className="quest-kicker">
             QUEST {project.number} - GUILD RECORD
@@ -72,14 +76,18 @@ export default function Projects() {
       <header className="page-heading projects-heading">
         <div>
           <p className="eyebrow">
-            {isFantasyTheme
+            {isPhosphorTheme
+              ? "DIRECTORY // SELECTED BUILDS"
+              : isFantasyTheme
               ? "Quest log · active records"
               : "Selected coursework & experiments"}
           </p>
           <h1>{themeCopy[themeCopyKey].projectsHeading}</h1>
         </div>
         <p>
-          {isFantasyTheme
+          {isPhosphorTheme
+            ? "Choose a file from the archive to inspect its contents."
+            : isFantasyTheme
             ? "Choose a quest record to inspect the skills, trials, and rewards earned along the way."
             : "Ain't much but it's honest work... well it isn't because I did only the imagining, not the doing."}
         </p>

@@ -1,4 +1,5 @@
 import { useRef, useState, type AnimationEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate, type LinkProps } from "react-router-dom";
 import { useThemeJar } from "../../context/ThemeJarContext";
@@ -24,8 +25,11 @@ export default function ShipActionLink({
   const navigate = useNavigate();
   const [isLaunching, setIsLaunching] = useState(false);
   const [isCorkPopping, setIsCorkPopping] = useState(false);
+  const [isTerminalRunning, setIsTerminalRunning] = useState(false);
+  const terminalTimer = useRef<number | null>(null);
   const pendingNavigation = useRef<PendingNavigation | null>(null);
   const isPirate = currentTheme === "Pirate";
+  const isPhosphor = currentTheme === "Phosphor";
   const popsCork =
     isPirate && location.pathname === "/" && to === "/projects";
 
@@ -40,6 +44,22 @@ export default function ShipActionLink({
   };
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isPhosphor) {
+      if (
+        event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey
+      ) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      event.preventDefault();
+      if (terminalTimer.current !== null) return;
+      setIsTerminalRunning(true);
+      terminalTimer.current = window.setTimeout(() => {
+        navigate(to);
+        setIsTerminalRunning(false);
+        terminalTimer.current = null;
+      }, 420);
+      return;
+    }
     if (!isPirate) return;
     if (
       event.button !== 0 ||
@@ -61,6 +81,10 @@ export default function ShipActionLink({
     setIsLaunching(true);
     setIsCorkPopping(popsCork);
   };
+
+  useEffect(() => () => {
+    if (terminalTimer.current !== null) window.clearTimeout(terminalTimer.current);
+  }, []);
 
   const handleShipAnimationEnd = (
     event: AnimationEvent<HTMLAnchorElement>,
@@ -86,13 +110,19 @@ export default function ShipActionLink({
         {...linkProps}
         to={to}
         className={
-          isPirate
+          isPhosphor
+            ? `${className} phosphor-command${isTerminalRunning ? " phosphor-command--running" : ""}`
+            : isPirate
             ? `${className} pirate-ship-link${isLaunching ? " pirate-ship-link-launching" : ""}`
             : className
         }
         onClick={handleClick}
         onAnimationEnd={handleShipAnimationEnd}
       >
+        {isPhosphor && <span className="phosphor-command__prefix" aria-hidden="true">&gt;</span>}
+        {isPhosphor
+          ? isTerminalRunning ? `$ ${to === "/projects" ? "RUN projects.exe" : "RUN about.exe"}_` : `[ RUN ${to === "/projects" ? "projects.exe" : "about.exe"} ]`
+          : !isPirate && children}
         {isPirate && (
           <svg
             className="pirate-ship-link-icon"
@@ -127,7 +157,7 @@ export default function ShipActionLink({
             <path d="M16 65h104" stroke="#739496" strokeWidth="3" />
           </svg>
         )}
-        <span className="pirate-ship-link-label">{children}</span>
+        {isPirate && <span className="pirate-ship-link-label">{children}</span>}
       </Link>
       {isCorkPopping &&
         createPortal(

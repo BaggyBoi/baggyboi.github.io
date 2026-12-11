@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { leaderboardSchema } from "../../data/portfolioData";
 import { getSupabaseClient, isSupabaseConfigured } from "../../lib/supabaseClient";
+import { SECRET_GAME_SCORE_EVENT } from "../../hooks/useSecretUnlock";
 
 const gameRepositoryUrl = "https://github.com/BaggyBoi/low-effort-python-game-2";
 const playerIdStorageKey = "low-effort-python-game-2-player-id";
@@ -193,7 +194,9 @@ export default function PythonGameWidget() {
 
       const match = /^low-effort-python-game-2:final-score:(\d+)$/.exec(event.data);
       if (match) {
-        setLastScore(Number(match[1]));
+        const score = Number(match[1]);
+        setLastScore(score);
+        window.dispatchEvent(new CustomEvent(SECRET_GAME_SCORE_EVENT, { detail: score }));
       }
     }
 

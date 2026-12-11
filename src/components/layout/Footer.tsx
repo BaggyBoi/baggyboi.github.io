@@ -1,8 +1,19 @@
 import { portfolioData } from "../../data/portfolioData";
+import { useThemeJar } from "../../context/ThemeJarContext";
 
 export default function Footer() {
+  const { themeCopyKey } = useThemeJar();
   return (
     <footer className="site-footer">
+      {themeCopyKey === "phosphor" && (
+        <button
+          className="phosphor-amber-toggle"
+          type="button"
+          onClick={(event) => event.currentTarget.closest(".theme-phosphor")?.classList.toggle("theme-phosphor--amber")}
+        >
+          [AMBER]
+        </button>
+      )}
       <p>Vibe coded slop by none other than Humbat Allahverdiyev.</p>
       <a
         className="github-link"

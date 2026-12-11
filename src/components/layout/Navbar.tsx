@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { portfolioData } from "../../data/portfolioData";
+import { useThemeJar } from "../../context/ThemeJarContext";
 
 const links = [
   { to: "/", label: "Home", end: true },
@@ -9,6 +10,8 @@ const links = [
 
 export default function Navbar() {
   const { name } = portfolioData;
+  const { currentTheme, themeCopyKey, isPhosphorUnlocked, selectTheme } = useThemeJar();
+  const isPhosphor = themeCopyKey === "phosphor";
 
   return (
     <header className="site-header">
@@ -22,17 +25,34 @@ export default function Navbar() {
         {links.map(({ to, label, end }) => (
           <NavLink
             key={to}
+            aria-label={label}
             className={({ isActive }) =>
               isActive ? "nav-link nav-link-active" : "nav-link"
             }
             to={to}
             end={end}
           >
-            {label}
+            {isPhosphor ? `./${label.toLowerCase()}` : label}
           </NavLink>
         ))}
       </nav>
-      <div className="fantasy-hud" role="group" aria-label="Character status">
+      <label className="theme-switcher" title={isPhosphorUnlocked ? "Choose a theme" : "Phosphor: beat 500 in the game to unlock"}>
+        <span className="theme-switcher__label">Theme</span>
+        <select
+          aria-label="Choose site theme"
+          value={themeCopyKey}
+          onChange={(event) => selectTheme(event.target.value as typeof themeCopyKey)}
+        >
+          <option value="pirate">Pirate</option>
+          <option value="child">Child</option>
+          <option value="cyberpunk">Cyberpunk</option>
+          <option value="fantasy">Fantasy</option>
+          <option value="phosphor" disabled={!isPhosphorUnlocked} title="Beat 500 in the game to unlock">
+            {isPhosphorUnlocked ? "Phosphor" : "🔒 Phosphor · locked"}
+          </option>
+        </select>
+      </label>
+      <div className="fantasy-hud" role="group" aria-label="Character status" hidden={currentTheme !== "Fantasy"}>
         <svg
           className="fantasy-hud__emblem"
           viewBox="0 0 16 24"

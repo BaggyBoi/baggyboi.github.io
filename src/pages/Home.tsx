@@ -3,6 +3,7 @@ import { useThemeJar } from "../context/ThemeJarContext";
 import ShipActionLink from "../components/themes/ShipActionLink";
 import ChildDoodles from "../components/effects/ChildDoodles";
 import DitheredTextCanvas from "../components/effects/DitheredTextCanvas";
+import PhosphorTypedHeadline from "../components/themes/PhosphorTypedHeadline";
 
 export default function Home() {
   const { name, intro, profileImage } = portfolioData;
@@ -10,6 +11,7 @@ export default function Home() {
   const copy = themeCopy[themeCopyKey];
   const isChildTheme = currentTheme === "Child";
   const isFantasyTheme = currentTheme === "Fantasy";
+  const isPhosphorTheme = currentTheme === "Phosphor";
 
   return (
     <div className="page home-page">
@@ -19,13 +21,15 @@ export default function Home() {
             {copy.greeting} {name} <span>✳</span>
           </p>
           <h1 aria-label={isChildTheme ? copy.homeHeading : undefined}>
-            {isChildTheme ? (
+            {isPhosphorTheme ? (
+              <PhosphorTypedHeadline text={copy.homeHeading} />
+            ) : isChildTheme ? (
               <DitheredTextCanvas text={copy.homeHeading} />
             ) : (
               copy.homeHeading
             )}
           </h1>
-          <p className="hero-intro">{intro}</p>
+          <p className="hero-intro">{isPhosphorTheme ? "SITE 1101 // PERSONAL ARCHIVE" : intro}</p>
           <p className="draft-note">{portfolioData.introNote}</p>
           <div className="hero-actions">
             <ShipActionLink className="button button-dark" to="/projects">
@@ -64,7 +68,7 @@ export default function Home() {
             </span>
           </div>
           <span className="portrait-caption">
-            {isChildTheme ? "my very own picture" : "A spot for your photo"}
+            {isPhosphorTheme ? "IMG_001.DAT" : isChildTheme ? "my very own picture" : "A spot for your photo"}
           </span>
           <span className="portrait-stamp" aria-hidden="true">
             {isChildTheme ? "ME" : "SITE"}

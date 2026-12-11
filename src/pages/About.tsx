@@ -6,6 +6,7 @@ export default function About() {
   const { about } = portfolioData;
   const { currentTheme, themeCopyKey } = useThemeJar();
   const isFantasyTheme = currentTheme === "Fantasy";
+  const isPhosphorTheme = currentTheme === "Phosphor";
 
   return (
     <div className="page about-page">
@@ -13,7 +14,7 @@ export default function About() {
         <p className="eyebrow">
           {isFantasyTheme
             ? "Character sheet · adventurer profile"
-            : "A few notes about me"}
+            : isPhosphorTheme ? "FILE // ABOUT.TXT" : "A few notes about me"}
         </p>
         <h1>{themeCopy[themeCopyKey].aboutHeading}</h1>
         <p>
@@ -28,7 +29,7 @@ export default function About() {
         </span>
         <div>
           <p className="eyebrow">
-            {isFantasyTheme ? "Origin & background" : "Background"}
+            {isFantasyTheme ? "Origin & background" : isPhosphorTheme ? "$ cat about.txt" : "Background"}
           </p>
           <h2>
             {isFantasyTheme ? "The path so far." : "Start with the real story."}

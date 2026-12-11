@@ -1,0 +1,686 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+
+.theme-phosphor {
+  --phosphor-bg: #030a05;
+  --phosphor-panel: rgb(3 12 6 / 94%);
+  --phosphor-green: #33ff66;
+  --phosphor-dim: #1f9e45;
+  --phosphor-border: #125d2a;
+  --phosphor-shadow: rgb(51 255 102 / 18%);
+  position: relative;
+  overflow-x: hidden;
+  color: var(--phosphor-green);
+  background: var(--phosphor-bg);
+  font-family: "VT323", "IBM Plex Mono", monospace;
+  isolation: isolate;
+}
+
+.theme-phosphor.theme-phosphor--amber {
+  --phosphor-green: #ffb000;
+  --phosphor-dim: #b77e00;
+  --phosphor-border: #704d00;
+  --phosphor-shadow: rgb(255 176 0 / 18%);
+}
+
+.theme-phosphor,
+.theme-phosphor * {
+  font-family: "VT323", "IBM Plex Mono", monospace;
+  border-radius: 0 !important;
+}
+
+.theme-phosphor .jar-stage,
+.theme-phosphor .jar-scene,
+.theme-phosphor .jar-website {
+  overflow-x: hidden;
+}
+
+.theme-phosphor .jar-website {
+  color: var(--phosphor-green);
+  background: transparent;
+  box-shadow: inset 0 0 70px rgb(0 0 0 / 55%);
+}
+
+.theme-phosphor .site-shell {
+  position: relative;
+  z-index: 1;
+  color: var(--phosphor-green);
+}
+
+.theme-phosphor .site-header {
+  min-height: 58px;
+  border-bottom: 1px solid var(--phosphor-border);
+  background: var(--phosphor-panel);
+  box-shadow: 0 0 16px var(--phosphor-shadow);
+}
+
+.theme-phosphor .fantasy-hud {
+  display: none !important;
+}
+
+.theme-phosphor .wordmark,
+.theme-phosphor .nav-link,
+.theme-phosphor .site-footer,
+.theme-phosphor .site-footer a {
+  color: var(--phosphor-green);
+  text-shadow: 0 0 6px var(--phosphor-shadow);
+}
+
+.theme-phosphor .wordmark {
+  font-size: 22px;
+}
+
+.theme-phosphor .wordmark-mark {
+  width: auto;
+  height: auto;
+  padding: 2px 5px;
+  color: var(--phosphor-bg);
+  background: var(--phosphor-green);
+  font-family: "VT323", monospace;
+  font-style: normal;
+}
+
+.theme-phosphor .main-nav {
+  gap: 18px;
+}
+
+.theme-phosphor .nav-link {
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.theme-phosphor .nav-link:hover,
+.theme-phosphor .nav-link-active {
+  color: #c4ffd0;
+}
+
+.theme-phosphor .nav-link-active::after {
+  height: 1px;
+  background: var(--phosphor-green);
+}
+
+.theme-phosphor .theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--phosphor-dim);
+  font-size: 16px;
+}
+
+.theme-phosphor .theme-switcher select {
+  max-width: 125px;
+  padding: 3px 5px;
+  border: 1px solid var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: var(--phosphor-bg);
+  font-size: 16px;
+}
+
+.theme-phosphor .page {
+  padding-top: 32px;
+  padding-bottom: 48px;
+  animation: phosphor-page-in 300ms steps(5, end) both;
+}
+
+.theme-phosphor h1,
+.theme-phosphor h2,
+.theme-phosphor h3,
+.theme-phosphor .eyebrow {
+  color: var(--phosphor-green);
+  text-shadow: 0 0 8px var(--phosphor-shadow);
+}
+
+.theme-phosphor h1,
+.theme-phosphor h2,
+.theme-phosphor h3 {
+  line-height: 1.2;
+}
+
+.theme-phosphor .eyebrow {
+  color: var(--phosphor-dim);
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.theme-phosphor .home-hero {
+  min-height: 340px;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 25px;
+  padding: 24px;
+  border: 1px solid var(--phosphor-border);
+  background: var(--phosphor-panel);
+  box-shadow: 0 0 20px var(--phosphor-shadow), inset 0 0 24px rgb(0 0 0 / 35%);
+}
+
+.theme-phosphor .hero-copy {
+  max-width: none;
+  padding-top: 25px;
+}
+
+.theme-phosphor .hero-copy::before,
+.theme-phosphor .about-intro::before,
+.theme-phosphor .skill-tree-panel::before,
+.theme-phosphor .game-showcase-main::before,
+.theme-phosphor .leaderboard-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 22px;
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--phosphor-border);
+  color: var(--phosphor-dim);
+  background: #061109;
+  content: "[ humbat@site1101 ~ ]                         +   -   x";
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.theme-phosphor .hero-kicker span,
+.theme-phosphor .hero-decoration,
+.theme-phosphor .portrait-stamp,
+.theme-phosphor .about-spark {
+  display: none;
+}
+
+.theme-phosphor .home-hero h1 {
+  min-height: 1.35em;
+  margin: 12px 0;
+  font-family: "VT323", monospace;
+  font-size: clamp(28px, 4vw, 54px);
+  font-weight: 400;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+
+.theme-phosphor .draft-note {
+  display: none;
+}
+
+.theme-phosphor .hero-intro,
+.theme-phosphor .draft-note,
+.theme-phosphor .home-next p,
+.theme-phosphor .about-page p,
+.theme-phosphor .project-card-body > p,
+.theme-phosphor .game-showcase-copy > p:not(.eyebrow) {
+  color: #a7e9b5;
+  font-size: 19px;
+  line-height: 1.25;
+  text-shadow: 0 0 5px rgb(51 255 102 / 9%);
+}
+
+.theme-phosphor .portrait-card {
+  position: relative;
+  width: auto;
+  padding: 8px;
+  border: 1px solid var(--phosphor-border);
+  background: #050d07;
+}
+
+.theme-phosphor .portrait-frame {
+  width: 100%;
+  height: 185px;
+  border: 1px solid var(--phosphor-border);
+  background: #020603;
+}
+
+.theme-phosphor .portrait-frame img {
+  filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(2.3) contrast(1.15);
+}
+
+.theme-phosphor .portrait-caption {
+  display: block;
+  margin-top: 6px;
+  color: var(--phosphor-dim);
+  font-size: 16px;
+  text-align: center;
+}
+
+.theme-phosphor .portrait-fallback {
+  color: var(--phosphor-green);
+  background: #020603;
+}
+
+.theme-phosphor .home-next {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-top: 24px;
+}
+
+.theme-phosphor .home-next > div {
+  padding: 14px;
+  border: 1px solid var(--phosphor-border);
+  background: var(--phosphor-panel);
+}
+
+.theme-phosphor .home-next h2,
+.theme-phosphor .page-heading h1,
+.theme-phosphor .detail-column h2,
+.theme-phosphor .project-group-heading h2 {
+  font-family: "Press Start 2P", "VT323", monospace;
+  font-size: clamp(11px, 1.25vw, 15px);
+  line-height: 1.8;
+}
+
+.theme-phosphor .section-index {
+  color: var(--phosphor-dim);
+  font-family: "VT323", monospace;
+  font-size: 16px;
+}
+
+.theme-phosphor .button,
+.theme-phosphor .round-link,
+.theme-phosphor .text-link,
+.theme-phosphor .github-link,
+.theme-phosphor .score-submit-button,
+.theme-phosphor .game-launch {
+  border: 1px solid var(--phosphor-green);
+  color: var(--phosphor-green);
+  background: #061109;
+  box-shadow: 0 0 8px var(--phosphor-shadow);
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.theme-phosphor .button:hover,
+.theme-phosphor .round-link:hover,
+.theme-phosphor .github-link:hover {
+  color: var(--phosphor-bg);
+  background: var(--phosphor-green);
+}
+
+.theme-phosphor .phosphor-command {
+  position: relative;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--phosphor-green);
+  color: var(--phosphor-green);
+  background: #061109;
+  text-decoration: none;
+}
+
+.theme-phosphor .phosphor-command.round-link {
+  width: max-content;
+  height: auto;
+  min-width: 0;
+  justify-self: start;
+  padding: 8px 11px;
+}
+
+.theme-phosphor .phosphor-command__prefix {
+  color: var(--phosphor-dim);
+}
+
+.theme-phosphor .phosphor-command--running {
+  color: var(--phosphor-bg);
+  background: var(--phosphor-green);
+}
+
+.theme-phosphor .projects-heading,
+.theme-phosphor .page-heading {
+  padding: 15px;
+  border: 1px solid var(--phosphor-border);
+  background: var(--phosphor-panel);
+}
+
+.theme-phosphor .project-group {
+  margin-top: 26px;
+}
+
+.theme-phosphor .project-group-heading {
+  padding: 10px 12px;
+  border: 1px solid var(--phosphor-border);
+  background: #061109;
+}
+
+.theme-phosphor .project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid var(--phosphor-border);
+  border-top: 0;
+}
+
+.theme-phosphor .project-card {
+  display: block;
+  min-height: 0;
+  border: 0;
+  border-bottom: 1px solid var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: transparent;
+  box-shadow: none;
+  transition: background 120ms linear;
+}
+
+.theme-phosphor .project-card:last-child {
+  border-bottom: 0;
+}
+
+.theme-phosphor .project-card:hover {
+  background: rgb(51 255 102 / 10%);
+}
+
+.theme-phosphor .project-image-wrap {
+  display: none;
+}
+
+.theme-phosphor .project-card-body {
+  padding: 12px;
+}
+
+.theme-phosphor .project-title-line h2 {
+  color: var(--phosphor-green);
+  font-size: 25px;
+}
+
+.theme-phosphor .phosphor-file-meta {
+  margin: 0 0 4px;
+  color: var(--phosphor-dim) !important;
+  font-size: 16px !important;
+}
+
+.theme-phosphor .tag-list li,
+.theme-phosphor .live-tag,
+.theme-phosphor .status-pill {
+  border: 1px solid var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: #061109;
+}
+
+.theme-phosphor .about-intro,
+.theme-phosphor .detail-column,
+.theme-phosphor .skill-tree-panel,
+.theme-phosphor .skill-detail,
+.theme-phosphor .game-showcase-main,
+.theme-phosphor .leaderboard-card,
+.theme-phosphor .content-card {
+  position: relative;
+  padding: 34px 16px 16px;
+  border: 1px solid var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: var(--phosphor-panel);
+  box-shadow: 0 0 14px var(--phosphor-shadow);
+}
+
+.theme-phosphor .about-intro h2,
+.theme-phosphor .detail-column h2,
+.theme-phosphor .skill-tree-heading h2,
+.theme-phosphor .game-showcase-copy h2,
+.theme-phosphor .leaderboard-heading h3 {
+  color: var(--phosphor-green);
+  font-family: "Press Start 2P", "VT323", monospace;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.theme-phosphor .about-details,
+.theme-phosphor .skill-tree-layout {
+  gap: 12px;
+}
+
+.theme-phosphor .about-details {
+  margin-top: 12px;
+}
+
+.theme-phosphor .detail-column {
+  padding-top: 14px;
+}
+
+.theme-phosphor .detail-list li,
+.theme-phosphor .skill-node,
+.theme-phosphor .skill-detail,
+.theme-phosphor .game-showcase-main,
+.theme-phosphor .leaderboard-card,
+.theme-phosphor .battle-combatant,
+.theme-phosphor .battle-log {
+  border-color: var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: #050d07;
+}
+
+.theme-phosphor .list-dot {
+  background: var(--phosphor-green);
+}
+
+.theme-phosphor .tag-list li,
+.theme-phosphor .skill-node h3,
+.theme-phosphor .skill-node p,
+.theme-phosphor .detail-list h3,
+.theme-phosphor .detail-list p {
+  color: var(--phosphor-green);
+}
+
+.theme-phosphor .skill-node-selected,
+.theme-phosphor .skill-node:hover {
+  border-color: var(--phosphor-green);
+  box-shadow: 0 0 10px var(--phosphor-shadow);
+}
+
+.theme-phosphor .game-showcase,
+.theme-phosphor .game-showcase-main {
+  gap: 12px;
+  border-color: var(--phosphor-border);
+  background: var(--phosphor-panel);
+}
+
+.theme-phosphor .game-showcase-main {
+  padding-top: 34px;
+}
+
+.theme-phosphor .game-frame {
+  border: 1px solid var(--phosphor-border);
+}
+
+.theme-phosphor .game-preview {
+  border: 1px solid var(--phosphor-border);
+  filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(2);
+}
+
+.theme-phosphor .score-player-name {
+  border: 1px solid var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: #020603;
+}
+
+.theme-phosphor .leaderboard-list li {
+  border-color: var(--phosphor-border);
+  color: var(--phosphor-green);
+}
+
+.theme-phosphor .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 1px solid var(--phosphor-border);
+}
+
+.theme-phosphor .site-footer p {
+  color: var(--phosphor-dim);
+  font-size: 16px;
+}
+
+.theme-phosphor .phosphor-amber-toggle {
+  padding: 3px 7px;
+  border: 1px solid var(--phosphor-border);
+  color: var(--phosphor-green);
+  background: var(--phosphor-bg);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.phosphor-bg {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.theme-phosphor::after {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgb(0 0 0 / 47%) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 19%) 3px 4px);
+  box-shadow: inset 0 0 9vw rgb(0 0 0 / 55%);
+  content: "";
+  pointer-events: none;
+  animation: phosphor-flicker 7s infinite;
+}
+
+.phosphor-boot {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  padding: 30px;
+  border: 0;
+  color: #33ff66;
+  background: #000;
+  cursor: pointer;
+  text-align: left;
+}
+
+.phosphor-boot__output {
+  width: min(720px, 90vw);
+  white-space: pre-line;
+  font: 26px/1.6 "VT323", monospace;
+  text-shadow: 0 0 9px rgb(51 255 102 / 58%);
+}
+
+.phosphor-boot__cursor {
+  animation: phosphor-cursor 700ms steps(2, start) infinite;
+}
+
+.phosphor-boot__skip {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  color: #1f9e45;
+  font: 14px "VT323", monospace;
+}
+
+.phosphor-boot__scan {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  background: #eaffef;
+  box-shadow: 0 0 24px 8px rgb(51 255 102 / 85%);
+  opacity: 0;
+}
+
+.phosphor-boot--flash .phosphor-boot__scan {
+  animation: phosphor-crt-on 280ms ease-out both;
+}
+
+.phosphor-boot--fade {
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.phosphor-channel-switch {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  animation: phosphor-channel 620ms ease-in-out both;
+}
+
+.page-transition[data-theme="phosphor"] {
+  position: relative;
+}
+
+.theme-phosphor .page-transition[data-phase="channel-switch"] {
+  overflow: hidden;
+}
+
+@keyframes phosphor-cursor {
+  to { visibility: hidden; }
+}
+
+@keyframes phosphor-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: .965; }
+  98% { opacity: .99; }
+}
+
+@keyframes phosphor-page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes phosphor-crt-on {
+  0% { opacity: 1; transform: scaleY(0); }
+  35% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+@keyframes phosphor-channel {
+  0% { opacity: 0; transform: scaleY(0); }
+  24% { opacity: 1; transform: scaleY(.006); }
+  50% { opacity: 1; transform: scaleY(1); }
+  75% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+@media (max-width: 760px) {
+  .theme-phosphor .site-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .theme-phosphor .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .theme-phosphor .theme-switcher__label {
+    display: none;
+  }
+
+  .theme-phosphor .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-phosphor .portrait-card {
+    width: min(210px, 100%);
+    margin-inline: auto;
+  }
+
+  .theme-phosphor .home-next {
+    grid-template-columns: 1fr 44px;
+  }
+
+  .theme-phosphor .about-details,
+  .theme-phosphor .skill-tree-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-phosphor::after {
+    animation: none;
+  }
+
+  .phosphor-boot__cursor {
+    animation: none;
+  }
+
+  .theme-phosphor .page {
+    animation: none;
+  }
+}
