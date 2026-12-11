@@ -404,6 +404,24 @@
   color: #604b31;
 }
 
+@media (max-width: 580px) {
+  .jar-viewport[data-theme="pirate"] .game-showcase-copy h2,
+  .jar-viewport[data-theme="pirate"] .game-showcase-copy > p:not(.eyebrow) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .jar-viewport[data-theme="pirate"] .game-launch,
+  .jar-viewport[data-theme="pirate"] .game-repository-link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-right: 0;
+    white-space: normal;
+  }
+}
+
 .jar-viewport[data-theme="pirate"] .leaderboard-list {
   --leaderboard-first: #78500e;
   --leaderboard-second: #4a5964;

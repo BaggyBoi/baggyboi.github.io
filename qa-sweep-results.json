@@ -1,25 +1,617 @@
 {
-  "generatedAt": "2026-12-11T14:25:47.970Z",
+  "generatedAt": "2026-12-11T15:10:37.521Z",
   "baseUrl": "http://127.0.0.1:5173",
   "widths": [
-    360,
-    390,
-    768,
-    1024,
-    1280,
-    1440,
-    1920,
-    2560
+    390
   ],
   "themes": [
-    "pirate",
-    "fantasy",
-    "cyberpunk",
-    "child",
-    "phosphor"
+    "pirate"
   ],
-  "pageScreenshots": 209,
+  "pageScreenshots": 14,
   "findings": [
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "console warning",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "console warning",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "console warning",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/about",
+      "width": 390,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/about",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/about",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/about",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/about",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/about",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "console warning",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "console warning",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/projects",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "console warning",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/qa-missing-page",
+      "width": 390,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/qa-missing-page",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/qa-missing-page",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/qa-missing-page",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/qa-missing-page",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "failed request",
+      "theme": "pirate",
+      "page": "http://127.0.0.1:5173/#/qa-missing-page",
+      "width": 390,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
     {
       "type": "game console warning",
       "theme": "pirate",
@@ -42,67 +634,140 @@
       "details": "Allow attribute will take precedence over 'allowfullscreen'."
     },
     {
-      "type": "game console warning",
+      "type": "game failed request",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "Connection: Wired"
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
     },
     {
-      "type": "game console warning",
+      "type": "game console error",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "\n\n\n== FLAGS : is_mobile(false) dev=false debug_user=false debug_mobile=false ==\n\n\n\n"
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "type": "game console warning",
+      "type": "game failed request",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "======= IFRAME ========="
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
     },
     {
-      "type": "game console warning",
+      "type": "game console error",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "vtx font: 411 / 52 = 3  Cols: 132 Cons: 10"
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "type": "game console warning",
+      "type": "game failed request",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "terminal 132 52 {url: https://pygame-web.github.io/cdn/0.9.3/xtermjsixel/xterm-addon-image-worker.js, sixelSupport: true}"
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
     },
     {
-      "type": "game console warning",
+      "type": "game console error",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "NO ume unlocker, safari == false"
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "type": "game console warning",
+      "type": "game failed request",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "TODO: user defined canvas"
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
     },
     {
-      "type": "game console warning",
+      "type": "game console error",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "Loading python interpreter from https://pygame-web.github.io/cdn/0.9.3/cpython312/main.js"
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
-      "type": "game console warning",
+      "type": "game failed request",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
-      "details": "Event \"focus\" queued : too early"
+      "details": {
+        "url": "https://pygame-web.github.io/cdn/0.9.3/empty.html",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://pygame-web.github.io/cdn/0.9.3/pythons.js",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game page error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://lktatjorpeonlafckznu.supabase.co/rest/v1/fruit_collector_leaderboard?select=username%2Cscore%2Cachieved_at&order=score.desc%2Cachieved_at.asc&limit=5",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     },
     {
       "type": "game runtime stuck loading",
@@ -112,11 +777,195 @@
       "details": "Loading, please wait ..."
     },
     {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
       "type": "game score UI simulated",
       "theme": "pirate",
       "page": "game",
       "width": 1280,
       "details": "Sent the iframe's documented final-score message to verify the host score result and leaderboard form."
+    },
+    {
+      "type": "game console warning",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Couldn't load preload assets:  ProgressEvent"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Pirata+One&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand:wght@400&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+    },
+    {
+      "type": "game failed request",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": {
+        "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+        "error": "net::ERR_NETWORK_ACCESS_DENIED"
+      }
+    },
+    {
+      "type": "game console error",
+      "theme": "pirate",
+      "page": "game",
+      "width": 1280,
+      "details": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
     }
   ]
 }
