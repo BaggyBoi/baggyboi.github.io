@@ -15,51 +15,58 @@ export default function JarViewport({ children }: PropsWithChildren) {
     currentTheme,
     isJarZoomed,
     isShaking,
+    shakePhase,
     shakeIterations,
-    toggleJarZoom,
-    finishShakeFlow,
+    zoomJarIn,
+    completeJarZoom,
     completeJarShake,
   } = useThemeJar();
   const [jarUnlocked, setJarUnlocked] = useState(false);
   const [showJarAchievement, setShowJarAchievement] = useState(false);
   const [showChildFluidWarning, setShowChildFluidWarning] = useState(false);
-  const hadActiveShake = useRef(false);
   const autoZoomTimer = useRef<number | null>(null);
   const zoomFallbackTimer = useRef<number | null>(null);
   const isAutoZooming = useRef(false);
-  const isJarZoomedRef = useRef(isJarZoomed);
-  isJarZoomedRef.current = isJarZoomed;
-
   useEffect(() => {
-    if (isShaking) {
-      hadActiveShake.current = true;
+    if (shakePhase === "shaking") {
       if (autoZoomTimer.current !== null) {
         window.clearTimeout(autoZoomTimer.current);
         autoZoomTimer.current = null;
       }
+      if (zoomFallbackTimer.current !== null) {
+        window.clearTimeout(zoomFallbackTimer.current);
+        zoomFallbackTimer.current = null;
+      }
+      isAutoZooming.current = false;
       return;
     }
 
-    if (!hadActiveShake.current) return;
-    hadActiveShake.current = false;
+    if (shakePhase !== "waiting") return;
     autoZoomTimer.current = window.setTimeout(() => {
       autoZoomTimer.current = null;
-      if (isJarZoomedRef.current) {
-        finishShakeFlow();
+      const transitionNeeded = zoomJarIn();
+      if (!transitionNeeded) {
+        completeJarZoom();
         return;
       }
 
       isAutoZooming.current = true;
-      toggleJarZoom();
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       zoomFallbackTimer.current = window.setTimeout(() => {
         zoomFallbackTimer.current = null;
         if (!isAutoZooming.current) return;
         isAutoZooming.current = false;
-        finishShakeFlow();
+        completeJarZoom();
       }, reducedMotion ? 50 : JAR_ZOOM_TRANSITION_FALLBACK_MS);
     }, ZOOM_AFTER_THEME_MS);
-  }, [finishShakeFlow, isShaking, toggleJarZoom]);
+
+    return () => {
+      if (autoZoomTimer.current !== null) {
+        window.clearTimeout(autoZoomTimer.current);
+        autoZoomTimer.current = null;
+      }
+    };
+  }, [completeJarZoom, shakePhase, zoomJarIn]);
 
   useEffect(() => () => {
     if (autoZoomTimer.current !== null) window.clearTimeout(autoZoomTimer.current);
@@ -78,7 +85,7 @@ export default function JarViewport({ children }: PropsWithChildren) {
       window.clearTimeout(zoomFallbackTimer.current);
       zoomFallbackTimer.current = null;
     }
-    finishShakeFlow();
+    completeJarZoom();
   };
 
   const handleJarShakeAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {

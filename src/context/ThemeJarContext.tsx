@@ -26,15 +26,19 @@ interface ThemeJarContextValue {
   themeCopyKey: ThemeName;
   isJarZoomed: boolean;
   isShaking: boolean;
+  shakePhase: ShakePhase;
   shakeIterations: number;
   isShakeFlowBusy: boolean;
   isPhosphorUnlocked: boolean;
   selectTheme: (theme: ThemeName) => void;
-  finishShakeFlow: () => void;
   toggleJarZoom: () => void;
+  zoomJarIn: () => boolean;
+  completeJarZoom: () => void;
   triggerJarShake: () => void;
   completeJarShake: () => void;
 }
+
+export type ShakePhase = "idle" | "shaking" | "waiting" | "zoomed";
 
 const ThemeJarContext = createContext<ThemeJarContextValue | null>(null);
 
@@ -43,11 +47,10 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
   const [themeIndex, setThemeIndex] = useState(0);
   const [showPhosphorBoot, setShowPhosphorBoot] = useState(false);
   const [isJarZoomed, setIsJarZoomed] = useState(false);
-  const [isShaking, setIsShaking] = useState(false);
-  const [isShakeFlowBusy, setIsShakeFlowBusy] = useState(false);
+  const [shakePhase, setShakePhase] = useState<ShakePhase>("idle");
   const [shakeIterations, setShakeIterations] = useState(0);
-  const shakeFlowBusyRef = useRef(false);
-  const isShakingRef = useRef(false);
+  const shakePhaseRef = useRef<ShakePhase>("idle");
+  const isJarZoomedRef = useRef(false);
   const wasPhosphorUnlocked = useRef(isPhosphorUnlocked);
 
   useEffect(() => {
@@ -69,36 +72,52 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
     setThemeIndex(index);
   }, [isPhosphorUnlocked]);
 
-  const toggleJarZoom = useCallback(() => {
-    setIsJarZoomed((zoomed) => !zoomed);
+  const updateShakePhase = useCallback((phase: ShakePhase) => {
+    shakePhaseRef.current = phase;
+    setShakePhase(phase);
   }, []);
 
-  const finishShakeFlow = useCallback(() => {
-    if (!shakeFlowBusyRef.current) return;
-    shakeFlowBusyRef.current = false;
-    setIsShakeFlowBusy(false);
+  const toggleJarZoom = useCallback(() => {
+    if (shakePhaseRef.current === "shaking" || shakePhaseRef.current === "waiting") return;
+    const nextZoomState = !isJarZoomedRef.current;
+    isJarZoomedRef.current = nextZoomState;
+    setIsJarZoomed(nextZoomState);
+    if (shakePhaseRef.current === "zoomed") updateShakePhase("idle");
+  }, [updateShakePhase]);
+
+  const zoomJarIn = useCallback(() => {
+    if (shakePhaseRef.current !== "waiting") return false;
+    const transitionNeeded = isJarZoomedRef.current;
+    if (transitionNeeded) {
+      isJarZoomedRef.current = false;
+      setIsJarZoomed(false);
+    }
+    return transitionNeeded;
   }, []);
+
+  const completeJarZoom = useCallback(() => {
+    if (shakePhaseRef.current !== "waiting") return;
+    updateShakePhase("zoomed");
+  }, [updateShakePhase]);
 
   const triggerJarShake = useCallback(() => {
-    if (isShakingRef.current || shakeFlowBusyRef.current) return;
+    if (shakePhaseRef.current !== "idle" && shakePhaseRef.current !== "zoomed") return;
 
     const iterations = Math.floor(Math.random() * 4) + 2;
-    shakeFlowBusyRef.current = true;
-    setIsShakeFlowBusy(true);
-    if (isJarZoomed) toggleJarZoom();
     setShakeIterations(iterations);
-    isShakingRef.current = true;
-    setIsShaking(true);
-  }, [isJarZoomed, toggleJarZoom]);
+    updateShakePhase("shaking");
+  }, [updateShakePhase]);
 
   const completeJarShake = useCallback(() => {
-    if (!isShakingRef.current) return;
-    isShakingRef.current = false;
+    if (shakePhaseRef.current !== "shaking") return;
     setThemeIndex((previousIndex) =>
       (previousIndex + 1) % (isPhosphorUnlocked ? themes.length : themes.length - 1),
     );
-    setIsShaking(false);
-  }, [isPhosphorUnlocked]);
+    updateShakePhase("waiting");
+  }, [isPhosphorUnlocked, updateShakePhase]);
+
+  const isShaking = shakePhase === "shaking";
+  const isShakeFlowBusy = shakePhase === "shaking" || shakePhase === "waiting";
 
   const value = useMemo(
     () => ({
@@ -107,12 +126,14 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       themeCopyKey: themes[themeIndex].copyKey,
       isJarZoomed,
       isShaking,
+      shakePhase,
       shakeIterations,
       isShakeFlowBusy,
       isPhosphorUnlocked,
       selectTheme,
-      finishShakeFlow,
       toggleJarZoom,
+      zoomJarIn,
+      completeJarZoom,
       triggerJarShake,
       completeJarShake,
     }),
@@ -120,12 +141,14 @@ export function ThemeJarProvider({ children }: PropsWithChildren) {
       themeIndex,
       isJarZoomed,
       isShaking,
+      shakePhase,
       shakeIterations,
       isShakeFlowBusy,
       isPhosphorUnlocked,
       selectTheme,
-      finishShakeFlow,
       toggleJarZoom,
+      zoomJarIn,
+      completeJarZoom,
       triggerJarShake,
       completeJarShake,
     ],
