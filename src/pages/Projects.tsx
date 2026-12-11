@@ -2,12 +2,13 @@ import PythonGameWidget from "../components/projects/PythonGameWidget";
 import SimpleTextFighterWidget from "../components/projects/SimpleTextFighterWidget";
 import { portfolioData, themeCopy } from "../data/portfolioData";
 import { useThemeJar } from "../context/ThemeJarContext";
+import GiftPopup from "../components/game/GiftPopup";
 
 export default function Projects() {
   const projects = portfolioData.projects;
   const courseProjects = projects.filter((project) => project.category === "course");
   const personalProjects = projects.filter((project) => project.category === "personal");
-  const { currentTheme, themeCopyKey } = useThemeJar();
+  const { currentTheme, themeCopyKey, isPhosphorUnlocked } = useThemeJar();
   const isFantasyTheme = currentTheme === "Fantasy";
   const isPhosphorTheme = currentTheme === "Phosphor";
 
@@ -73,6 +74,9 @@ export default function Projects() {
 
   return (
     <div className="page projects-page">
+      {!isPhosphorUnlocked && (
+        <GiftPopup message={themeCopy[themeCopyKey].giftMessage} />
+      )}
       <header className="page-heading projects-heading">
         <div>
           <p className="eyebrow">

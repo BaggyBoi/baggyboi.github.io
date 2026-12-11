@@ -29,6 +29,16 @@ export default function useSecretUnlock() {
     window.dispatchEvent(new Event(SECRET_THEME_UNLOCK_EVENT));
   }, []);
 
+  const clearUnlock = useCallback(() => {
+    unlockedRef.current = false;
+    setIsUnlocked(false);
+    try {
+      window.localStorage.removeItem(storageKey);
+    } catch {
+      // The locked state still applies for this visit when storage is unavailable.
+    }
+  }, []);
+
   useEffect(() => {
     function handleGameScore(event: Event) {
       const score = (event as CustomEvent<unknown>).detail;
@@ -49,14 +59,18 @@ export default function useSecretUnlock() {
         unlock();
       }
       window.unlockPhosphorTheme = handleDevUnlock;
+      window.clearPhosphorThemeUnlock = clearUnlock;
     }
 
     return () => {
       window.removeEventListener(SECRET_GAME_SCORE_EVENT, handleGameScore);
       window.removeEventListener("portfolio:request-phosphor-unlock", handleDevUnlock);
-      if (import.meta.env.DEV) delete window.unlockPhosphorTheme;
+      if (import.meta.env.DEV) {
+        delete window.unlockPhosphorTheme;
+        delete window.clearPhosphorThemeUnlock;
+      }
     };
-  }, [unlock]);
+  }, [clearUnlock, unlock]);
 
   return isUnlocked;
 }

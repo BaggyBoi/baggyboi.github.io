@@ -14,7 +14,7 @@ export default function Navbar() {
   const isPhosphor = themeCopyKey === "phosphor";
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isPhosphorUnlocked ? " site-header--theme-picker" : ""}`}>
       <NavLink className="wordmark" to="/" aria-label={`${name}, home`}>
         <span className="wordmark-mark" aria-hidden="true">
           {name.charAt(0).toLowerCase()}.
@@ -36,7 +36,8 @@ export default function Navbar() {
           </NavLink>
         ))}
       </nav>
-      <label className="theme-switcher" title={isPhosphorUnlocked ? "Choose a theme" : "Phosphor: beat 500 in the game to unlock"}>
+      {isPhosphorUnlocked && (
+      <label className="theme-switcher" title="Choose a theme">
         <span className="theme-switcher__label">Theme</span>
         <select
           aria-label="Choose site theme"
@@ -52,6 +53,7 @@ export default function Navbar() {
           </option>
         </select>
       </label>
+      )}
       <div className="fantasy-hud" role="group" aria-label="Character status" hidden={currentTheme !== "Fantasy"}>
         <svg
           className="fantasy-hud__emblem"

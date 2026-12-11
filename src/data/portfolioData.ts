@@ -11,6 +11,7 @@ export interface ThemeCopy {
   projectsHeading: string;
   homeButton: string;
   projectsButton: string;
+  giftMessage: string;
 }
 
 export interface Project {
@@ -58,6 +59,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsHeading: "Barrels of imagination",
     homeButton: "Sail to projects",
     projectsButton: "Chart the map",
+    giftMessage: "\u{1F381} A gift is waiting for anyone who scores 500 or more in the game.",
   },
   child: {
     greeting: "helo, i'm",
@@ -66,6 +68,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsHeading: "look what i imagined!",
     homeButton: "come see!",
     projectsButton: "looky look!",
+    giftMessage: "\u{1F381} there's a gift waiting if you score 500 or more in the game!",
   },
   cyberpunk: {
     greeting: "ACCESS GRANTED:",
@@ -74,6 +77,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsHeading: "Project scan // build log",
     homeButton: "Open project log",
     projectsButton: "Access projects",
+    giftMessage: "\u{1F381} GIFT PENDING // SCORE 500 OR MORE IN THE GAME.",
   },
   fantasy: {
     greeting: "Hail, traveler! I'm",
@@ -82,6 +86,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsHeading: "Quest log // artifacts",
     homeButton: "Open the quest log",
     projectsButton: "Accept this quest",
+    giftMessage: "\u{1F381} A gift awaits any adventurer who scores 500 or more in the game.",
   },
   phosphor: {
     greeting: "SYSTEM ONLINE // HUMBAT",
@@ -90,6 +95,7 @@ export const themeCopy: Record<ThemeName, ThemeCopy> = {
     projectsHeading: "ls -l // project archive",
     homeButton: "[ RUN projects.exe ]",
     projectsButton: "[ OPEN archive ]",
+    giftMessage: "\u{1F381} REWARD PENDING // SCORE 500 OR MORE IN THE GAME.",
   },
 };
 

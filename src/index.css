@@ -4,6 +4,7 @@
 @import "./styles/theme-cyberpunk.css";
 @import "./styles/theme-fantasy.css";
 @import "./styles/theme-phosphor.css";
+@import "./styles/gift-popup.css";
 
 :root {
   font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;

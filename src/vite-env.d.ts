@@ -2,4 +2,5 @@
 
 interface Window {
   unlockPhosphorTheme?: () => void;
+  clearPhosphorThemeUnlock?: () => void;
 }
