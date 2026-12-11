@@ -654,10 +654,10 @@
 
 .jar-viewport[data-theme="pirate"] .project-card::after {
   background:
-    radial-gradient(circle at 8% 23%, #edcf91 0 3px, #493421 4px 5px, transparent 6px),
-    radial-gradient(circle at 92% 23%, #edcf91 0 3px, #493421 4px 5px, transparent 6px),
-    radial-gradient(circle at 8% 77%, #edcf91 0 3px, #493421 4px 5px, transparent 6px),
-    radial-gradient(circle at 92% 77%, #edcf91 0 3px, #493421 4px 5px, transparent 6px);
+    radial-gradient(circle at 6% 6%, #edcf91 0 3px, #493421 4px 5px, transparent 6px),
+    radial-gradient(circle at 94% 6%, #edcf91 0 3px, #493421 4px 5px, transparent 6px),
+    radial-gradient(circle at 6% 94%, #edcf91 0 3px, #493421 4px 5px, transparent 6px),
+    radial-gradient(circle at 94% 94%, #edcf91 0 3px, #493421 4px 5px, transparent 6px);
 }
 
 .jar-viewport[data-theme="pirate"] .project-card > * {
