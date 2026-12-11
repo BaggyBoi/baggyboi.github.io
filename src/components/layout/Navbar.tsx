@@ -15,7 +15,7 @@ export default function Navbar() {
 
   return (
     <header className={`site-header${isPhosphorUnlocked ? " site-header--theme-picker" : ""}`}>
-      <NavLink className="wordmark" to="/" aria-label={`${name}, home`}>
+      <NavLink className="wordmark" to="/">
         <span className="wordmark-mark" aria-hidden="true">
           {name.charAt(0).toLowerCase()}.
         </span>

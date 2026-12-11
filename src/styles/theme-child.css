@@ -139,7 +139,7 @@
   border: 2px solid #db8d58;
   border-radius: 47% 53% 56% 44% / 49% 42% 58% 51%;
   background: #ffda66;
-  color: #795883;
+  color: #75527e;
   font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
   font-size: 18px;
   transform: rotate(-8deg);
@@ -294,7 +294,7 @@
 .jar-viewport[data-theme="child"] .button-dark,
 .jar-viewport[data-theme="child"] .button-dark:hover {
   background: #b6e0ae;
-  color: #3d665f;
+  color: #3b635c;
 }
 
 .jar-viewport[data-theme="child"] .text-link {
@@ -1101,6 +1101,10 @@
 }
 
 @container jar-content (max-width: 580px) {
+  .jar-viewport[data-theme="child"] .child-doodles {
+    display: none;
+  }
+
   .jar-viewport[data-theme="child"] .home-hero {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1219,6 +1223,10 @@
 }
 
 @media (max-width: 580px) {
+  .jar-viewport[data-theme="child"] .child-doodles {
+    display: none;
+  }
+
   .jar-viewport[data-theme="child"] .site-shell {
     width: calc(100% - 34px);
   }

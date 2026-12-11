@@ -335,6 +335,10 @@
   background: #061109;
 }
 
+.theme-phosphor .project-group-heading > p {
+  color: var(--phosphor-dim);
+}
+
 .theme-phosphor .project-grid {
   display: grid;
   grid-template-columns: 1fr;

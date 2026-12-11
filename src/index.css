@@ -1821,13 +1821,13 @@ p {
 }
 
 .jar-viewport[data-theme="fantasy"] {
-  --paper: #f4efff;
-  --ink: #302943;
-  --muted: #77708c;
-  --green: #64528c;
-  --green-light: #e8def7;
-  --coral: #c47c64;
-  --line: #ded5eb;
+  --paper: #181420;
+  --ink: #eee5d0;
+  --muted: #b7aabd;
+  --green: #83b9a2;
+  --green-light: #263c39;
+  --coral: #e39b58;
+  --line: #65566e;
 }
 
 .jar-stage {

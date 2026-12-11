@@ -468,8 +468,22 @@
 }
 
 .jar-viewport[data-theme="pirate"] .projects-heading {
+  width: 100%;
+  max-width: 1120px;
+  display: block;
   padding-bottom: 13px;
   border-bottom: 5px ridge #9b7144;
+}
+
+.jar-viewport[data-theme="pirate"] .projects-heading h1 {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+.jar-viewport[data-theme="pirate"] .projects-heading > p {
+  width: 100%;
+  max-width: 65ch;
+  margin: 16px 0 0;
 }
 
 .jar-viewport[data-theme="pirate"] .project-group-heading {

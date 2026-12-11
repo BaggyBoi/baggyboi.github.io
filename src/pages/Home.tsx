@@ -120,7 +120,7 @@ export default function Home() {
         <ShipActionLink
           className="round-link"
           to="/about"
-          aria-label="Read about me"
+          aria-label={isPhosphorTheme ? undefined : "Read about me"}
         >
           <span aria-hidden="true">↗</span>
         </ShipActionLink>

@@ -424,11 +424,27 @@
 
 .jar-viewport[data-theme="fantasy"] .projects-heading {
   max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(24ch, min(40%, 420px));
+  align-items: end;
+  gap: clamp(18px, 3vw, 40px);
   text-align: left;
+}
+
+.jar-viewport[data-theme="fantasy"] .projects-heading > div {
+  min-width: 0;
 }
 
 .jar-viewport[data-theme="fantasy"] .projects-heading h1 {
   color: #f3d9a1;
+  white-space: normal;
+}
+
+.jar-viewport[data-theme="fantasy"] .projects-heading > p {
+  width: 100%;
+  min-width: 0;
+  max-width: 40ch;
+  margin: 0 0 5px;
 }
 
 .jar-viewport[data-theme="fantasy"] .content-card,
