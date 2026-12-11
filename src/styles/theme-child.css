@@ -1048,6 +1048,10 @@
 }
 
 @container jar-content (max-width: 800px) {
+  .jar-viewport[data-theme="child"] .child-doodles {
+    display: none;
+  }
+
   .jar-viewport[data-theme="child"] .home-hero {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr) 190px;
@@ -1101,10 +1105,6 @@
 }
 
 @container jar-content (max-width: 580px) {
-  .jar-viewport[data-theme="child"] .child-doodles {
-    display: none;
-  }
-
   .jar-viewport[data-theme="child"] .home-hero {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1170,6 +1170,10 @@
 }
 
 @media (max-width: 800px) {
+  .jar-viewport[data-theme="child"] .child-doodles {
+    display: none;
+  }
+
   .jar-viewport[data-theme="child"] .site-shell {
     width: min(100% - 40px, 620px);
   }
@@ -1223,10 +1227,6 @@
 }
 
 @media (max-width: 580px) {
-  .jar-viewport[data-theme="child"] .child-doodles {
-    display: none;
-  }
-
   .jar-viewport[data-theme="child"] .site-shell {
     width: calc(100% - 34px);
   }
